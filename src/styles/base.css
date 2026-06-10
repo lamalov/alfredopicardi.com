@@ -1,0 +1,64 @@
+@font-face {
+  font-family: "AP Barlow Condensed";
+  src: url("../../assets/fonts/BarlowCondensed-Bold.ttf") format("truetype");
+  font-weight: 700;
+}
+
+@font-face {
+  font-family: "AP Mono";
+  src: url("../../assets/fonts/IBMPlexMono-Bold.ttf") format("truetype");
+  font-weight: 700;
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #050506;
+  --fg: rgba(218, 214, 205, .82);
+  --muted: rgba(218, 214, 205, .56);
+  --line: rgba(218, 214, 205, .46);
+  --red: rgba(255, 92, 106, .82);
+  --font-display: "AP Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-mono: "AP Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+main {
+  position: relative;
+}
+
+.hero-readable {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .001ms !important;
+  }
+}
