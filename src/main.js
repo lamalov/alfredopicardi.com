@@ -1,11 +1,16 @@
 import Lenis from "lenis";
-import { sections } from "../content/sections.js";
-import { mountParticleHero } from "./modules/hero-particle.js";
-import { renderSection } from "./modules/section-registry.js";
-import { createScrollStory } from "./modules/scroll-story.js";
+import { sections } from "../content/sections.js?v=20260612c";
+import { mountParticleHero } from "./modules/hero-particle.js?v=20260612c";
+import { renderSection } from "./modules/section-registry.js?v=20260612c";
+import { createScrollStory } from "./modules/scroll-story.js?v=20260612c";
 
 const root = document.querySelector("#story");
 const enabledSections = sections.filter((section) => section.enabled);
+const captureMode = new URLSearchParams(window.location.search).get("capture");
+
+if (captureMode) {
+  document.body.dataset.capture = captureMode;
+}
 
 for (const section of enabledSections) {
   root.append(renderSection(section));
@@ -39,3 +44,10 @@ function frame(time) {
 }
 
 requestAnimationFrame(frame);
+
+if (captureMode === "face") {
+  window.setTimeout(() => {
+    const max = Math.max(1, heroElement.getBoundingClientRect().height - window.innerHeight);
+    window.scrollTo(0, Math.round(max * 0.31));
+  }, 500);
+}

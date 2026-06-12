@@ -1,7 +1,7 @@
 export const siteMeta = {
-  name: "alfredopicardi",
-  roles: ["director", "conceptual designer", "writer", "berlin"],
-  status: "0545gmt+1. currently: meditating.",
+  name: "Alfredo Picardi",
+  roles: ["::Director", "::Conceptual Designer", "::Writer", "::Berlin"],
+  status: ">>> Currently Meditating",
 };
 
 export const heroCopy = {
@@ -9,28 +9,26 @@ export const heroCopy = {
   eyebrow: "Alfredo Picardi",
   blocks: [
     {
-      id: "brand-disappears",
+      id: "rooms",
       lines: [
-        { text: "A piece works when the audience", tone: "thin" },
-        { text: "forgets a brand paid for it.", tone: "heavy" },
+        { text: "Film, sound, light — shaped into rooms,", tone: "heavy" },
+        { text: "virtual and real, for people", tone: "heavy" },
+        { text: "to inhabit and feel.", tone: "heavy" },
+        { text: "To make them forget what they came for.", tone: "heavy" },
       ],
     },
     {
-      id: "twelve-years",
+      id: "trades",
       lines: [
-        { text: "Twelve years of that —", tone: "thin" },
-        {
-          text: "spatial, cinematic, with architects, choreographers, designers, directors",
-          tone: "small",
-        },
+        { text: "I build these rooms with architects,", tone: "heavy" },
+        { text: "choreographers, designers, directors,", tone: "heavy" },
+        { text: "people of many other trades.", tone: "heavy" },
       ],
     },
     {
-      id: "machines",
+      id: "love",
       lines: [
-        { text: "Started with brush and scissors.", tone: "heavy" },
-        { text: "Now I bind creative workflows", tone: "thin" },
-        { text: "to thinking machines.", tone: "heavy" },
+        { text: "That’s what I love.", tone: "heavy" },
       ],
     },
   ],

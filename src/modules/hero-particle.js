@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import { clamp01, smoothstep } from "./scroll-story.js";
+import { clamp01, smoothstep } from "./scroll-story.js?v=20260612c";
 
 const DEFAULTS = {
   targetParticleCount: 85000,
@@ -148,6 +148,7 @@ export async function mountParticleHero({ root, reducedMotion = false, getProgre
 
   const points = new THREE.Points(portrait.geometry, material);
   points.rotation.y = -0.08;
+  group.position.x = portraitXOffset();
   group.add(points);
 
   const clock = new THREE.Clock();
@@ -189,6 +190,7 @@ export async function mountParticleHero({ root, reducedMotion = false, getProgre
     const exit = smoothstep(0.78, 0.98, progress);
     group.rotation.y += (scrollYaw(progress, settings.scrollYawMax) - group.rotation.y) * 0.07;
     group.rotation.x += ((progress * -0.055) - group.rotation.x) * 0.055;
+    group.position.x += (portraitXOffset() - group.position.x) * 0.06;
     group.position.z += ((exit * 0.82) - group.position.z) * 0.055;
     group.position.y += ((exit * 0.34) - group.position.y) * 0.055;
 
@@ -225,6 +227,12 @@ function scrollYaw(progress, max) {
   if (progress < 0.78) return 0;
   if (progress < 0.96) return THREE.MathUtils.lerp(0, -max, smoothstep(0.78, 0.96, progress));
   return -max;
+}
+
+function portraitXOffset() {
+  if (window.innerWidth < 700) return 0.16;
+  if (window.innerWidth < 1000) return 0.38;
+  return 0.86;
 }
 
 function scrollDissolve(progress) {

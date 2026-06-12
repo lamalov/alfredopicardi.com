@@ -1,4 +1,4 @@
-import { heroCopy, siteMeta } from "../../content/sections.js";
+import { heroCopy, siteMeta } from "../../content/sections.js?v=20260612c";
 
 export function renderSection(section) {
   if (section.type === "particleHero") return renderHero(section);
@@ -16,6 +16,11 @@ function renderHero(section) {
   element.innerHTML = `
     <div class="hero-stage">
       <div class="portrait-canvas" aria-hidden="true"></div>
+      <aside class="social-rail" aria-label="Social links">
+        <a class="social-icon social-telegram" href="#" aria-label="Telegram"><span>tg</span></a>
+        <a class="social-icon social-instagram" href="#" aria-label="Instagram"><span>ig</span></a>
+        <a class="social-icon social-email" href="mailto:hello@alfredopicardi.com" aria-label="Email"><span>@</span></a>
+      </aside>
       <header class="topbar" aria-label="Profile metadata">
         <span>${siteMeta.name}</span>
         ${siteMeta.roles.map((role) => `<span>${role}</span>`).join("")}
@@ -28,7 +33,9 @@ function renderHero(section) {
             .map(
               (block, index) => `
                 <section class="copy-block copy-block-${index + 1}" aria-label="${block.id}">
-                  ${block.lines.map((line) => renderRevealLine(line)).join("")}
+                  <div class="copy-roll">
+                    ${block.lines.map((line) => renderRevealLine(line)).join("")}
+                  </div>
                 </section>
               `,
             )

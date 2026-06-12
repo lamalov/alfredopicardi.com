@@ -1,4 +1,16 @@
 @font-face {
+  font-family: "AP Tanker";
+  src: url("../../assets/fonts/Tanker-Regular.woff2") format("woff2");
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "AP Source Code";
+  src: url("../../assets/fonts/SourceCodePro-Regular.ttf") format("truetype");
+  font-weight: 400;
+}
+
+@font-face {
   font-family: "AP Barlow Condensed";
   src: url("../../assets/fonts/BarlowCondensed-Bold.ttf") format("truetype");
   font-weight: 700;
@@ -13,12 +25,12 @@
 :root {
   color-scheme: dark;
   --bg: #050506;
-  --fg: rgba(218, 214, 205, .82);
-  --muted: rgba(218, 214, 205, .56);
+  --fg: rgba(111, 105, 98, .88);
+  --muted: rgba(210, 207, 198, .72);
   --line: rgba(218, 214, 205, .46);
   --red: rgba(255, 92, 106, .82);
-  --font-display: "AP Barlow Condensed", "Arial Narrow", sans-serif;
-  --font-mono: "AP Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-display: "AP Tanker", "AP Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-mono: "AP Source Code", "AP Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 * {
