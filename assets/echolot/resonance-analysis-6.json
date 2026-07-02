@@ -1,0 +1,421 @@
+{
+  "passages": [
+    {
+      "text": "The simple fact of the matter is that",
+      "weight": 0.1,
+      "reason": "Rhetorical throat-clearing; filler phrase that adds no meaning but establishes a tone of plain-spoken authority"
+    },
+    {
+      "text": "trying to be perfectly likable is incompatible with loving relationships.",
+      "weight": 0.85,
+      "reason": "Core thesis stated with clarity and precision; the word 'perfectly' does important work, acknowledging that some likability concern is normal"
+    },
+    {
+      "text": "Sooner or later, for example, you're going to find yourself in a hideous, screaming fight, and you'll hear coming out of your mouth things that you yourself don't like at all, things that shatter your self-image as a fair, kind, cool, attractive, in-control, funny, likable person.",
+      "weight": 0.9,
+      "reason": "Phenomenologically precise; the accumulation of adjectives ('fair, kind, cool, attractive, in-control, funny, likable') enacts the exhausting performance of likability while 'hideous, screaming fight' provides visceral grounding"
+    },
+    {
+      "text": "Something realer than likability has come out in you, and suddenly you're having an actual life.",
+      "weight": 0.8,
+      "reason": "Elegant compression of the argument's stakes; 'actual life' as opposed to performed life carries existentialist resonance without being heavy-handed"
+    },
+    {
+      "text": "Suddenly there's a real choice to be made, not a fake consumer choice between a BlackBerry and an iPhone, but a question: Do I love this person? And, for the other person, does this person love me?",
+      "weight": 0.6,
+      "reason": "The consumer technology example is effective but dated and somewhat easy; the reciprocal structure of the love question is more interesting than the critique of false choices"
+    },
+    {
+      "text": "There is no such thing as a person whose real self you like every particle of.",
+      "weight": 0.75,
+      "reason": "Strong negative claim that sets up the contrast; 'every particle' is a good concrete metaphor for totality"
+    },
+    {
+      "text": "This is why a world of liking is ultimately a lie.",
+      "weight": 0.5,
+      "reason": "The logic is slightly rushed here; the connection between partial liking and systematic deception could be more carefully drawn"
+    },
+    {
+      "text": "But there is such a thing as a person whose real self you love every particle of.",
+      "weight": 0.65,
+      "reason": "Rhetorically parallel but philosophically questionable; does love really require loving 'every particle' or is this romantic overstatement?"
+    },
+    {
+      "text": "And this is why love is such an existential threat to the techno-consumerist order: it exposes the lie.",
+      "weight": 0.55,
+      "reason": "Grand concluding gesture that remains at the level of assertion; 'techno-consumerist order' is a conceptual shorthand that would benefit from unpacking"
+    }
+  ],
+  "concepts": [
+    {
+      "id": "concept-0",
+      "label": "Likability as Performance",
+      "importance": 0.95,
+      "category": "concept",
+      "description": "The text positions likability not as a natural trait but as a curated self-presentation—a performance aimed at social approval. The list of attributes ('fair, kind, cool, attractive, in-control, funny, likable') reveals likability as a composite mask, something assembled and maintained rather than organically expressed. This performance requires constant management and is inherently fragile because it depends on suppressing the 'realer' parts of the self that might disrupt the image. The passage suggests that social media and consumer culture have intensified this performance by making likability quantifiable and publicly visible.",
+      "relatedPassages": [
+        1,
+        2,
+        3
+      ],
+      "expansions": {
+        "relatedIdeas": [
+          {
+            "label": "impression management",
+            "description": ""
+          },
+          {
+            "label": "the false self",
+            "description": ""
+          },
+          {
+            "label": "social media authenticity",
+            "description": ""
+          },
+          {
+            "label": "emotional labor",
+            "description": ""
+          }
+        ],
+        "thinkers": [
+          {
+            "name": "Erving Goffman",
+            "relevance": "His dramaturgical analysis of social life as performance directly illuminates the 'self-image' the text describes shattering",
+            "field": "Sociology"
+          },
+          {
+            "name": "D.W. Winnicott",
+            "relevance": "His distinction between the 'true self' and 'false self' maps onto the text's contrast between the performed likable self and 'something realer'",
+            "field": "Psychoanalysis"
+          },
+          {
+            "name": "Jean Baudrillard",
+            "relevance": "His theory of simulation and hyperreality connects to the idea that likability constitutes a kind of social simulation that replaces authentic relating",
+            "field": "Philosophy / Cultural Theory"
+          },
+          {
+            "name": "Arlie Hochschild",
+            "relevance": "Her concept of emotional labor describes the work required to maintain the likable persona the text critiques",
+            "field": "Sociology"
+          }
+        ],
+        "explanation": "The text positions likability not as a natural trait but as a curated self-presentation—a performance aimed at social approval. The list of attributes ('fair, kind, cool, attractive, in-control, funny, likable') reveals likability as a composite mask, something assembled and maintained rather than organically expressed. This performance requires constant management and is inherently fragile because it depends on suppressing the 'realer' parts of the self that might disrupt the image. The passage suggests that social media and consumer culture have intensified this performance by making likability quantifiable and publicly visible."
+      }
+    },
+    {
+      "id": "concept-1",
+      "label": "Love as Exposure / Vulnerability",
+      "importance": 0.9,
+      "category": "concept",
+      "description": "The text defines love through its capacity to reveal what we would prefer to hide—the 'hideous' parts that contradict our curated self-image. Love is not portrayed as acceptance despite flaws but as a relationship that structurally requires the exposure of those flaws. The 'screaming fight' serves as a limit-case where the performance of likability becomes impossible to sustain, and something authentic—if ugly—emerges. This exposure is framed as both terrifying ('existential threat') and liberating ('suddenly you're having an actual life').",
+      "relatedPassages": [
+        2,
+        3,
+        7
+      ],
+      "expansions": {
+        "relatedIdeas": [
+          {
+            "label": "vulnerability as strength",
+            "description": ""
+          },
+          {
+            "label": "authenticity in relationship",
+            "description": ""
+          },
+          {
+            "label": "the shadow self",
+            "description": ""
+          },
+          {
+            "label": "intimacy and risk",
+            "description": ""
+          }
+        ],
+        "thinkers": [
+          {
+            "name": "Emmanuel Levinas",
+            "relevance": "His ethics of the face-to-face encounter, where the Other's vulnerability makes ethical demands, parallels the text's emphasis on exposed, unperformed selfhood",
+            "field": "Philosophy"
+          },
+          {
+            "name": "Brené Brown",
+            "relevance": "Her research on vulnerability as essential to connection and belonging directly echoes the text's argument about love requiring exposure",
+            "field": "Psychology / Social Work"
+          },
+          {
+            "name": "Jacques Lacan",
+            "relevance": "His formulation that love is 'giving what you do not have' resonates with the idea that love involves offering the unlovable parts of oneself",
+            "field": "Psychoanalysis"
+          },
+          {
+            "name": "Martin Buber",
+            "relevance": "His I-Thou relationship model describes the kind of unmediated encounter the text opposes to the I-It dynamic of consumer choice",
+            "field": "Philosophy / Theology"
+          }
+        ],
+        "explanation": "The text defines love through its capacity to reveal what we would prefer to hide—the 'hideous' parts that contradict our curated self-image. Love is not portrayed as acceptance despite flaws but as a relationship that structurally requires the exposure of those flaws. The 'screaming fight' serves as a limit-case where the performance of likability becomes impossible to sustain, and something authentic—if ugly—emerges. This exposure is framed as both terrifying ('existential threat') and liberating ('suddenly you're having an actual life')."
+      }
+    },
+    {
+      "id": "concept-2",
+      "label": "Consumer Choice vs. Existential Choice",
+      "importance": 0.75,
+      "category": "concept",
+      "description": "The text draws a sharp distinction between the 'fake consumer choice' of brand selection and the 'real choice' of committing to love another person. Consumer choice is characterized by its reversibility, its equivalence of options, and its lack of genuine stakes—one can always return the product or switch brands. Existential choice, by contrast, involves irreversibility, asymmetry, and the genuine possibility of loss. The BlackBerry/iPhone example, while dated, effectively illustrates how consumer culture trains us to experience all decisions as low-stakes preferences rather than defining commitments.",
+      "relatedPassages": [
+        4,
+        8
+      ],
+      "expansions": {
+        "relatedIdeas": [
+          {
+            "label": "the paradox of choice",
+            "description": ""
+          },
+          {
+            "label": "commitment vs. optionality",
+            "description": ""
+          },
+          {
+            "label": "decision fatigue",
+            "description": ""
+          },
+          {
+            "label": "liquid modernity",
+            "description": ""
+          }
+        ],
+        "thinkers": [
+          {
+            "name": "Søren Kierkegaard",
+            "relevance": "His analysis of existential choice and the 'leap of faith' underpins the distinction between consumer selection and genuine commitment",
+            "field": "Philosophy"
+          },
+          {
+            "name": "Zygmunt Bauman",
+            "relevance": "His concept of 'liquid modernity' describes the contemporary condition of non-commitment and endless optionality the text critiques",
+            "field": "Sociology"
+          },
+          {
+            "name": "Herbert Marcuse",
+            "relevance": "His critique of 'repressive tolerance' and false freedom in consumer capitalism aligns with the text's critique of fake choice",
+            "field": "Critical Theory"
+          },
+          {
+            "name": "Barry Schwartz",
+            "relevance": "His work on the paradox of choice documents how consumer abundance can diminish rather than enhance wellbeing and commitment",
+            "field": "Psychology"
+          }
+        ],
+        "explanation": "The text draws a sharp distinction between the 'fake consumer choice' of brand selection and the 'real choice' of committing to love another person. Consumer choice is characterized by its reversibility, its equivalence of options, and its lack of genuine stakes—one can always return the product or switch brands. Existential choice, by contrast, involves irreversibility, asymmetry, and the genuine possibility of loss. The BlackBerry/iPhone example, while dated, effectively illustrates how consumer culture trains us to experience all decisions as low-stakes preferences rather than defining commitments."
+      }
+    },
+    {
+      "id": "concept-3",
+      "label": "The Techno-Consumerist Order",
+      "importance": 0.7,
+      "category": "concept",
+      "description": "The text gestures toward a systemic critique of contemporary capitalism organized around technology and consumption. This 'order' is characterized by the reduction of all relationships to the logic of liking—preference, rating, selection—which social media has literalized through the 'like' button. The order depends on a 'lie': that human satisfaction can be achieved through optimizing preferences rather than risking authentic encounter. Love 'threatens' this order not merely by being different from consumption but by 'exposing' the falseness of the consumerist promise. The concept remains somewhat underdeveloped in this passage.",
+      "relatedPassages": [
+        4,
+        6,
+        8
+      ],
+      "expansions": {
+        "relatedIdeas": [
+          {
+            "label": "platform capitalism",
+            "description": ""
+          },
+          {
+            "label": "the attention economy",
+            "description": ""
+          },
+          {
+            "label": "commodification of relationships",
+            "description": ""
+          },
+          {
+            "label": "algorithmic governance",
+            "description": ""
+          }
+        ],
+        "thinkers": [
+          {
+            "name": "Guy Debord",
+            "relevance": "His 'society of the spectacle' anticipates the critique of mediated, image-based relationships that replace authentic encounter",
+            "field": "Critical Theory"
+          },
+          {
+            "name": "Sherry Turkle",
+            "relevance": "Her research on technology and intimacy documents how digital communication affects the capacity for authentic relationship",
+            "field": "Psychology / Science and Technology Studies"
+          },
+          {
+            "name": "Byung-Chul Han",
+            "relevance": "His critique of the 'burnout society' and 'psychopolitics' analyzes how contemporary capitalism colonizes emotional and relational life",
+            "field": "Philosophy"
+          },
+          {
+            "name": "Eva Illouz",
+            "relevance": "Her work on 'cold intimacies' examines how capitalism has reshaped emotional life and romantic relationships",
+            "field": "Sociology"
+          }
+        ],
+        "explanation": "The text gestures toward a systemic critique of contemporary capitalism organized around technology and consumption. This 'order' is characterized by the reduction of all relationships to the logic of liking—preference, rating, selection—which social media has literalized through the 'like' button. The order depends on a 'lie': that human satisfaction can be achieved through optimizing preferences rather than risking authentic encounter. Love 'threatens' this order not merely by being different from consumption but by 'exposing' the falseness of the consumerist promise. The concept remains somewhat underdeveloped in this passage."
+      }
+    },
+    {
+      "id": "concept-4",
+      "label": "The Real Self",
+      "importance": 0.65,
+      "category": "concept",
+      "description": "The text assumes a distinction between the performed, likable self and a 'real self' that emerges in moments of crisis. This real self is notably characterized by its unattractiveness—it is what 'shatters' the self-image, what we ourselves 'don't like at all.' The text does not romanticize this real self as secretly beautiful; rather, it suggests that authentic relationship requires accepting even the genuinely ugly aspects of another person. This raises interesting questions about whether the 'real self' is simply the unperformed self, or whether it names something more essential beneath all social expression.",
+      "relatedPassages": [
+        2,
+        3,
+        5,
+        7
+      ],
+      "expansions": {
+        "relatedIdeas": [
+          {
+            "label": "essentialism vs. constructivism",
+            "description": ""
+          },
+          {
+            "label": "the unconscious",
+            "description": ""
+          },
+          {
+            "label": "authenticity",
+            "description": ""
+          },
+          {
+            "label": "the abject",
+            "description": ""
+          }
+        ],
+        "thinkers": [
+          {
+            "name": "Charles Taylor",
+            "relevance": "His analysis of modern identity and the 'ethics of authenticity' provides philosophical grounding for the text's implicit valorization of the real self",
+            "field": "Philosophy"
+          },
+          {
+            "name": "Julia Kristeva",
+            "relevance": "Her concept of abjection—that which we expel to constitute identity—illuminates the 'hideous' aspects the text describes emerging in conflict",
+            "field": "Psychoanalysis / Literary Theory"
+          },
+          {
+            "name": "Carl Rogers",
+            "relevance": "His humanistic psychology emphasizes congruence between real and presented self as essential to wellbeing and genuine relating",
+            "field": "Psychology"
+          },
+          {
+            "name": "Judith Butler",
+            "relevance": "Her theory of performativity complicates the real/performed distinction by suggesting all selfhood is constituted through repeated performance",
+            "field": "Philosophy / Gender Studies"
+          }
+        ],
+        "explanation": "The text assumes a distinction between the performed, likable self and a 'real self' that emerges in moments of crisis. This real self is notably characterized by its unattractiveness—it is what 'shatters' the self-image, what we ourselves 'don't like at all.' The text does not romanticize this real self as secretly beautiful; rather, it suggests that authentic relationship requires accepting even the genuinely ugly aspects of another person. This raises interesting questions about whether the 'real self' is simply the unperformed self, or whether it names something more essential beneath all social expression."
+      }
+    }
+  ],
+  "clusters": [
+    {
+      "label": "Authenticity and Performance",
+      "conceptIds": [
+        "concept-0",
+        "concept-1",
+        "concept-2"
+      ]
+    },
+    {
+      "label": "Critique of Consumer Capitalism",
+      "conceptIds": [
+        "concept-0",
+        "concept-1"
+      ]
+    },
+    {
+      "label": "The Nature of Love",
+      "conceptIds": [
+        "concept-0",
+        "concept-1"
+      ]
+    }
+  ],
+  "strongestClaims": [
+    {
+      "claim": "Genuine intimacy requires the collapse of self-presentation; love cannot coexist with the maintenance of a likable persona because love demands access to precisely what we would hide.",
+      "basedOn": "trying to be perfectly likable is incompatible with loving relationships... you'll hear coming out of your mouth things that you yourself don't like at all"
+    },
+    {
+      "claim": "Consumer culture has trained us to experience all choices as equivalent, reversible, and low-stakes, making it difficult to recognize or make genuine commitments that define us.",
+      "basedOn": "not a fake consumer choice between a BlackBerry and an iPhone, but a question: Do I love this person?"
+    },
+    {
+      "claim": "Love constitutes a form of resistance to consumer capitalism because it operates according to a different logic—total acceptance rather than preference optimization—and thereby reveals the inadequacy of the consumerist model of human satisfaction.",
+      "basedOn": "love is such an existential threat to the techno-consumerist order: it exposes the lie"
+    }
+  ],
+  "weakPoints": [
+    {
+      "text": "The simple fact of the matter is that",
+      "issue": "Empty rhetorical preamble that asserts simplicity and obviousness without earning it; a form of preemptive dismissal of potential objections"
+    },
+    {
+      "text": "This is why a world of liking is ultimately a lie.",
+      "issue": "The logical connection is asserted rather than demonstrated; why does the impossibility of liking everything about someone mean the entire 'world of liking' is a lie? The argument jumps scales without justification"
+    },
+    {
+      "text": "And this is why love is such an existential threat to the techno-consumerist order: it exposes the lie.",
+      "issue": "Grand rhetorical flourish that relies on resonance rather than argument; 'existential threat' is dramatic but unsubstantiated, and 'the techno-consumerist order' is a conceptual placeholder rather than a analyzed structure"
+    },
+    {
+      "text": "But there is such a thing as a person whose real self you love every particle of.",
+      "issue": "Philosophically questionable symmetry; does love really require loving every particle, or is this romantic idealization that undermines the earlier, more rigorous point about accepting unlikable aspects?"
+    }
+  ],
+  "textType": "Personal Essay / Cultural Criticism",
+  "evaluation": "This passage operates with considerable rhetorical force, deploying a familiar but well-executed opposition between authentic love and commodified likability. The central insight—that genuine relationship requires the exposure of an unlikable self—is not original (one thinks of Lacan on love as giving what you don't have, or Levinas on the vulnerability of the face), but Franzen articulates it with memorable clarity. The 'hideous, screaming fight' functions as a precise phenomenological anchor, grounding the abstraction in visceral experience. The phrase 'something realer than likability' earns its weight through this specificity.\n\nThe passage falters somewhat in its final movement. The opposition between 'liking' and 'loving' every particle of a person is rhetorically satisfying but philosophically underexamined—does love really mean accepting every particle, or does it mean something more complex about commitment despite knowledge? The phrase 'existential threat to the techno-consumerist order' gestures toward a larger critique but remains at the level of assertion rather than argument. The BlackBerry/iPhone example, while effective as shorthand, dates the piece and substitutes brand-name signaling for deeper analysis of consumer logic. Still, the passage achieves what it sets out to do: it makes the reader feel the stakes of the distinction it draws, even if it doesn't fully earn its most ambitious claims.",
+  "expansions": {
+    "ideas": {},
+    "thinkers": {
+      "Erving Goffman": {
+        "overview": "Erving Goffman's dramaturgical sociology provides perhaps the most rigorous theoretical framework for understanding likability as a performed accomplishment rather than an authentic expression of inner character. In 'The Presentation of Self in Everyday Life' (1959), Goffman argues that social interaction is fundamentally theatrical: individuals are actors who manage impressions through 'fronts'—the expressive equipment, including manner, appearance, and setting, that they employ to define situations for observers. Likability, in this framework, becomes a matter of successful 'impression management,' the ongoing work of controlling how others perceive us. Goffman is careful to note that this does not make such performances 'false'—rather, the distinction between sincere and cynical performance is itself sociologically secondary to the structural requirements of interaction.\n\nCrucially, Goffman introduces the concept of 'face-work' in 'Interaction Ritual' (1967), describing how individuals collaboratively maintain both their own and others' positive social value during encounters. Likability emerges through what he calls the 'ritual order'—the unspoken agreement among interactants to support each other's presented selves. A likable person, in Goffmanian terms, is one who performs deference and demeanor skillfully: showing appropriate respect for others while presenting a self worthy of respect. This is not mere manipulation but a moral obligation embedded in the interaction order itself. To fail at likability is not simply to be disliked but to threaten the fragile consensual reality that makes social life possible.",
+        "keyWorks": [
+          {
+            "title": "The Presentation of Self in Everyday Life (1959)",
+            "relevance": "Establishes the dramaturgical framework where likability becomes a performed 'front' managed through impression management in 'front stage' regions, with 'back stage' areas reserved for preparation and relief from performance demands"
+          },
+          {
+            "title": "Interaction Ritual: Essays on Face-to-Face Behavior (1967)",
+            "relevance": "Develops the concepts of 'face,' 'face-work,' and the ritual order that explain how likability functions as mutual social accomplishment requiring both deference to others and proper demeanor in self-presentation"
+          },
+          {
+            "title": "Stigma: Notes on the Management of Spoiled Identity (1963)",
+            "relevance": "Analyzes how those with discrediting attributes must perform additional work to achieve likability, revealing the unequal distribution of performative labor required for social acceptance"
+          }
+        ],
+        "keyArguments": [
+          "All social interaction involves performance; the question is not whether we perform but how skillfully and with what awareness",
+          "Likability requires successful 'teamwork'—others must be willing to accept and support our performed self, making it inherently collaborative",
+          "The 'front' we present includes both 'manner' (how we act) and 'appearance' (how we look), both of which must be coherently managed for likability",
+          "Face-work involves both 'avoidance processes' (steering clear of threats to face) and 'corrective processes' (repairing face when threatened)",
+          "Performers risk 'breaking frame'—moments where the constructed nature of interaction becomes visible, threatening both likability and the interaction order"
+        ],
+        "intellectualContext": "Goffman worked within the symbolic interactionist tradition descended from George Herbert Mead but pushed it toward structural analysis of interaction's formal properties. His work stands in tension with both psychological approaches that locate likability in personality traits and critical theories that reduce interaction to power relations, insisting instead on the micro-sociological order as a domain with its own logic.",
+        "connections": [
+          "George Herbert Mead",
+          "Émile Durkheim",
+          "Harold Garfinkel",
+          "Randall Collins",
+          "Arlie Hochschild"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,1215 @@
+{
+  "passages": [
+    {
+      "text": "I am not usually comfortable in a bar by myself, but I had been in San Francisco for a week and the apartment I sublet had no chairs in it, just a bed and a couch.",
+      "weight": 0.7,
+      "reason": "Strong opening—the specific material detail (no chairs) immediately establishes the essay's method of using concrete particulars to suggest psychological states. The comma splice creates intimacy."
+    },
+    {
+      "text": "My friends in town were married or worked nights.",
+      "weight": 0.5,
+      "reason": "Economical sociological observation about adult friendship, though somewhat conventional."
+    },
+    {
+      "text": "One Tuesday I had lentil soup for supper standing up at the kitchen counter.",
+      "weight": 0.8,
+      "reason": "Excellent detail—the day of the week, the specific food, the posture all convey loneliness without naming it. Shows rather than tells."
+    },
+    {
+      "text": "After I finished, I moved to the couch in the empty living room and sat under the flat overhead light refreshing feeds on my laptop.",
+      "weight": 0.65,
+      "reason": "The 'flat overhead light' is good sensory writing; 'refreshing feeds' captures the compulsive digital gesture, though the phrasing is now somewhat dated."
+    },
+    {
+      "text": "This was not a way to live.",
+      "weight": 0.3,
+      "reason": "Generic summarizing statement that tells what the previous details already showed. Unnecessary and less precise than surrounding prose."
+    },
+    {
+      "text": "A man would go to a bar alone, I told myself. So I went to a bar alone.",
+      "weight": 0.75,
+      "reason": "Reveals the gendered self-consciousness that will run through the essay. The short declarative creates momentum and slight irony."
+    },
+    {
+      "text": "I sat on a stool at the centre of the bar, ordered a beer, and refreshed the feeds on my mobile.",
+      "weight": 0.5,
+      "reason": "Functional scene-setting; the repetition of 'refreshing feeds' establishes the compulsion but risks redundancy."
+    },
+    {
+      "text": "I waited for something to happen.",
+      "weight": 0.6,
+      "reason": "Simple but effective—captures the passive stance that the essay will examine critically."
+    },
+    {
+      "text": "A basketball game played on several monitors at once. The bar had red fake leather booths, Christmas lights and a female bartender. A lesbian couple cuddled at one end of it.",
+      "weight": 0.55,
+      "reason": "Scene-setting details that establish atmosphere without deeper resonance. Competent but not distinguished."
+    },
+    {
+      "text": "At the other end, around the corner from where I sat, a bespectacled man my age watched the game. As the only man and the only woman alone at the bar, we looked at each other. Then I pretended to watch the game on a monitor that allowed me to look the other way. He turned his back to me to watch the monitor over the pool tables, where the pool players now applauded some exploit.",
+      "weight": 0.75,
+      "reason": "Choreographs the awkward dance of heterosexual approach with precision. The word 'exploit' is slightly off—perhaps deliberately so."
+    },
+    {
+      "text": "I waited to be approached.",
+      "weight": 0.7,
+      "reason": "Honest admission of gendered passivity that echoes the earlier 'a man would go to a bar alone.' Conceptually loaded."
+    },
+    {
+      "text": "A few stools down, two men broke into laughter. One came over to show me why they were laughing. He handed me his mobile and pointed to a Facebook post. I read the post and smiled obligingly. The man returned to his seat. I drank my beer.",
+      "weight": 0.8,
+      "reason": "Miniature portrait of failed connection—the encounter goes nowhere, the obliging smile, the beer as punctuation. Captures the texture of bar loneliness."
+    },
+    {
+      "text": "I allowed myself a moment's longing for my living room and its couch.",
+      "weight": 0.5,
+      "reason": "Transitional sentence, slightly mannered ('allowed myself')."
+    },
+    {
+      "text": "The couch had a woollen blanket woven in a Navajo-inspired pattern, exemplary of a trend in San Francisco that a friend of mine calls 'White People Gone Wild'.",
+      "weight": 0.9,
+      "reason": "Excellent cultural observation—the borrowed phrase does real work, indicting a specific aesthetic-political phenomenon with wit."
+    },
+    {
+      "text": "When I moved in, the receipt for the blanket was on the mantelpiece. It had cost $228.",
+      "weight": 0.85,
+      "reason": "The price tag as evidence. This is essayistic method at its best—material culture as moral indicator."
+    },
+    {
+      "text": "There was a cast-iron gas stove in the fireplace. I had fiddled with the knobs and the gas, but couldn't figure out how to ignite it. At night the room had the temperature and pallor of a corpse. There was no television.",
+      "weight": 0.75,
+      "reason": "'Temperature and pallor of a corpse' risks overwriting but captures the alienation of temporary housing. The failed ignition is a good minor symbol."
+    },
+    {
+      "text": "I returned to my mobile and opened OK Cupid, the free internet dating service. I refreshed the feed that indicated whether other people in the neighbourhood were sitting alone in bars. This service is called OK Cupid Locals.",
+      "weight": 0.6,
+      "reason": "Expository but necessary. The specificity of 'whether other people in the neighbourhood were sitting alone in bars' makes the technology concrete."
+    },
+    {
+      "text": "An OK Cupid Locals invitation has to start with the word 'Let's':",
+      "weight": 0.5,
+      "reason": "Setup for the list that follows. Functional."
+    },
+    {
+      "text": "Let's smoke a joint and hang out\n\nLet's grab a brunch, lunch, beer or some such for some friendly Saturday revelry.\n\nLet's get a drink after Koyaanisqatsi at the Castro.\n\nLet's meet and tickle.\n\nLet's enjoy a cookie.\n\nLet's become friends and explore somewhere.",
+      "weight": 0.85,
+      "reason": "The list functions as found poetry—the range from banal to creepy to wistful ('become friends and explore somewhere') captures the platform's emotional register."
+    },
+    {
+      "text": "'Let's go now you and I' always comes into my mind, but I've never broadcast an OK Cupid chat signal, I just respond.",
+      "weight": 0.8,
+      "reason": "The Prufrock allusion ('Let us go then, you and I') is wry—positioning herself in a tradition of paralyzed longing while also admitting to passivity."
+    },
+    {
+      "text": "That night I scrolled until I found a handsome man who had written a benign invitation: 'Let's get a drink.' I looked at his profile. He was Brazilian. I speak Portuguese. He played the drums. 'Tattoos are a big part of my friends' and family's life,' he wrote.",
+      "weight": 0.6,
+      "reason": "The tattoo quote is good found material; otherwise functional scene-setting."
+    },
+    {
+      "text": "Every era has its own utopian possibilities: ours is the chance to make our lives more bearable through technology.",
+      "weight": 0.7,
+      "reason": "Thesis-like statement, slightly ironic in context. The word 'bearable' rather than 'better' is precise and melancholy."
+    },
+    {
+      "text": "The man generally held responsible for internet dating as we know it today is a native of Illinois called Gary Kremen, but Kremen was out of the internet dating business altogether by 1997, just around the time people were signing up for the internet en masse.",
+      "weight": 0.55,
+      "reason": "Transition to journalistic mode. Competent but the tonal shift is noticeable."
+    },
+    {
+      "text": "Today he runs a solar energy financing company, is an elected official in Los Altos Hills, California and is better known for his protracted legal battle over the ownership of the pornography website sex.com than he is for inventing internet dating.",
+      "weight": 0.65,
+      "reason": "The sex.com detail is good—ironic juxtaposition with the romance business."
+    },
+    {
+      "text": "Like many visionary entrepreneurs, Kremen doesn't have very good management skills. His life has passed through periods of grave disarray.",
+      "weight": 0.5,
+      "reason": "Generic profile language. 'Grave disarray' gestures at something without delivering it."
+    },
+    {
+      "text": "When I met him, at a conference on the internet dating industry in Miami last January, he asked where I was from. 'Ah, Minnesota,' he said: 'Have you ever been to the Zumbro River?' The Zumbro flows south of Minneapolis past Rochester, home of the Mayo Clinic. It turned out that Kremen had once driven, or been driven, into the river. He used to be addicted to speed.",
+      "weight": 0.85,
+      "reason": "Excellent anecdote—the geography, the ambiguity of 'driven, or been driven,' and the abrupt revelation of speed addiction. Shows character through incident."
+    },
+    {
+      "text": "In Miami Kremen recounted the genesis of his ideas about internet dating to a room full of matchmakers. In 1992, he was a 29-year-old computer scientist and one of the many graduates of Stanford Business School running software companies in the Bay Area.",
+      "weight": 0.45,
+      "reason": "Expository setup. Necessary but undistinguished."
+    },
+    {
+      "text": "One afternoon a routine email with a purchase order attached to it arrived in his inbox. But it wasn't routine: the email was from a woman. At the time, emails from women in his line of work were exceedingly rare. He stared at it. He showed the email to his colleagues. He tried to imagine the woman behind it. 'I wonder if she would date me?' Then he had another idea: what if he had a database of all the single women in the world? If he could create such a database and charge a fee to access it, he would most probably turn a profit.",
+      "weight": 0.8,
+      "reason": "Origin myth of internet dating told well. The short sentences ('He stared at it. He showed the email to his colleagues.') create comic rhythm. 'Database of all the single women in the world' captures the entrepreneurial-male gaze."
+    },
+    {
+      "text": "In 1992, that couldn't be done – modems transmitted information too slowly. Then there was the scarcity of women with online access. Because in its early days the internet was prevalent in worlds that had historically excluded women – the military, finance, mathematics and engineering – women were not online in big numbers. As late as 1996 America Online estimated that of its five million users, 79 per cent were men. In more administrative fields, however, a growing number of women had email.",
+      "weight": 0.6,
+      "reason": "Good historical context. The 79 percent statistic is striking. Reads as journalism rather than essay."
+    },
+    {
+      "text": "So Kremen started with email. He left his job, hired some programmers with his credit card, and created an email-based dating service. Subscribers were given anonymous addresses from which to send out their profiles with a photo attached. The photos arrived as hard copy, and Kremen and his employees scanned them in by hand. Interested single people who did not yet have email could participate by fax.",
+      "weight": 0.65,
+      "reason": "The detail of scanning photos by hand and participating by fax is evocative—captures the technological transition moment."
+    },
+    {
+      "text": "By 1994 modems had got faster, so Kremen moved to take his company online. He and four male partners formed Electric Classifieds Inc, a business premised on the idea of re-creating online the classifieds section of newspapers, beginning with the personals. They rented an office in a basement in San Francisco and registered the domain match.com.",
+      "weight": 0.5,
+      "reason": "Factual exposition. The basement detail adds texture but overall functional."
+    },
+    {
+      "text": "'ROMANCE – LOVE – SEX – MARRIAGE AND RELATIONSHIPS' read the headline on an early business plan Electric Classifieds presented to potential investors. 'American business has long understood that people knock the doors down for dignified and effective services that fulfil these most powerful human needs.'",
+      "weight": 0.7,
+      "reason": "The business-plan language is revealing—'dignified and effective services' applied to love. Good found material."
+    },
+    {
+      "text": "Kremen eventually removed 'sex' from his list of needs, but many of the basic parts of most online dating sites were laid out in this early document. Subscribers completed a questionnaire, indicating the kind of relationship they wanted – 'marriage partner, steady date, golf partner or travel companion'. Users posted photos: 'A customer could choose to show himself in various favourite activities and clothing to give the viewing customer a stronger sense of personality and physical character.'",
+      "weight": 0.6,
+      "reason": "The sanitization (removing 'sex') and the language of 'customer' and 'physical character' reveal the commodification logic."
+    },
+    {
+      "text": "The business plan cited a market forecast that suggested 50 per cent of the adult population would be single by 2000 (a 2008 poll found 48 per cent of American adults were single, compared to 28 per cent in 1960).",
+      "weight": 0.65,
+      "reason": "The statistics are striking and do real work—the doubling of singleness as social fact."
+    },
+    {
+      "text": "At the time, single people, particularly those over the age of 30, were still seen as a stigmatised group with which few wanted to associate. But the age at which Americans marry was rising steadily and the divorce rate was high. A more mobile workforce meant that single people often lived in cities they didn't know and the chummy days when a father might set his daughter up with a junior colleague were over.",
+      "weight": 0.7,
+      "reason": "Good social history compressed into a paragraph. 'The chummy days when a father might set his daughter up with a junior colleague' is evocative."
+    },
+    {
+      "text": "Since Kremen started his company little has changed in the industry. Niche dating sites have proliferated, new technology has made new ways of meeting people possible and new gimmicks hit the market every day, but as I knew from my own experience, the fundamental characteristics of the online dating profile have remained static.",
+      "weight": 0.55,
+      "reason": "Transitional summary. 'As I knew from my own experience' reintroduces the personal but somewhat awkwardly."
+    },
+    {
+      "text": "At the same time big cities have a way of shrinking. In her essay about leaving New York Joan Didion tells a man she'll take him to a party where he might meet some 'new faces', and he laughs at her. 'It seemed that the last time he had gone to a party where he had been promised \"new faces\", there had been 15 people in the room, and he had already slept with five of the women and owed money to all but two of the men.' Didion doesn't say, but I've always assumed her friend went to the party anyway.",
+      "weight": 0.85,
+      "reason": "Excellent use of Didion—the extended quotation earns its place, and the writer's addition ('I've always assumed her friend went to the party anyway') reveals her sensibility."
+    },
+    {
+      "text": "I joined OK Cupid at the age of 30, in late November 2011, with the pseudonym 'viewfromspace'.",
+      "weight": 0.6,
+      "reason": "The pseudonym is good—suggests distance, observation. Age and date anchor the narrative."
+    },
+    {
+      "text": "When the time came to write the 'About' section of my profile, I quoted Didion's passage, then added: 'But now we have internet dating. New faces!' The Didion bit sounded unpleasant, so I replaced it with a more optimistic statement, about internet dating restoring the city's possibilities to a life that had become stagnant between work, subway and apartment. Then that sounded depressing, so I finally wrote: 'I like watching nature documentaries and eating pastries.'",
+      "weight": 0.9,
+      "reason": "Brilliant self-reflexive passage—the revision process reveals the impossibility of authentic self-presentation. The final bio is perfect in its deflating banality."
+    },
+    {
+      "text": "From then on I was flooded with suggestions of YouTube videos of endangered species and recommendations for pain au chocolat.",
+      "weight": 0.75,
+      "reason": "Nice payoff—the literal-minded responses to her strategic banality."
+    },
+    {
+      "text": "OK Cupid was founded in 2004 by four maths majors from Harvard who were good at giving away things people were used to paying for (study guides, music). In 2011 they sold the company for $50 million to IAC, the corporation that now owns Match.",
+      "weight": 0.5,
+      "reason": "Expository background. The parenthetical about study guides and music is efficient."
+    },
+    {
+      "text": "Like Match, OK Cupid has its users fill out a questionnaire. The service then calculates a user's 'match percentage' in relation to other users by collecting three values: the user's answer to a question, how she would like someone else to answer the same question, and the importance of the question to her.",
+      "weight": 0.55,
+      "reason": "Technical explanation, clearly rendered but not particularly distinctive."
+    },
+    {
+      "text": "These questions ranged from 'Does smoking disgust you?' to 'How often do you masturbate?' Many questions are specifically intended to gauge one's interest in casual sex: 'Regardless of future plans, what's more interesting to you right now, sex or true love?' 'Would you consider sleeping with someone on the first date?' 'Say you've started seeing someone you really like. As far as you're concerned, how long will it take before you have sex?'",
+      "weight": 0.7,
+      "reason": "The questions as found material—the escalating intimacy and the blunt phrasing reveal the platform's logic."
+    },
+    {
+      "text": "I found these algorithms put me in the same area – social class and level of education – as the people I went on dates with, but otherwise did very little to predict whom I would like.",
+      "weight": 0.75,
+      "reason": "Key empirical observation about what algorithms actually sort for. The class point is sharp."
+    },
+    {
+      "text": "One occurrence in both online and real-life dating was an inexplicable talent on my part for attracting vegetarians. I am not a vegetarian.",
+      "weight": 0.7,
+      "reason": "Comic aside that also gestures at the randomness algorithms can't explain."
+    },
+    {
+      "text": "I should note that I answered all the questions indicating an interest in casual sex in the negative, but that's fairly common for women.",
+      "weight": 0.6,
+      "reason": "Honest aside about gendered presentation; the parenthetical quality suits the essay's rhythm."
+    },
+    {
+      "text": "The more an internet-dating site leads with the traditional signifiers of (male) sexual desire – pictures of women in their knickers, open hints about casual sex – the less likely women are to sign up for it. At a 51/49 male to female ratio, OK Cupid has a near parity many sites would envy.",
+      "weight": 0.65,
+      "reason": "Industry analysis with gendered insight. The statistic anchors the observation."
+    },
+    {
+      "text": "It's not that women are averse to the possibility of a casual encounter (I would have been very happy had the right guy appeared), but they need some sort of alibi before they go looking. Kremen had also noticed this, and set up Match to look neutral and bland, with a heart-shaped logo.",
+      "weight": 0.8,
+      "reason": "The word 'alibi' is excellent—captures the deniability women require. The personal parenthetical is honest."
+    },
+    {
+      "text": "I wanted a boyfriend. I was also badly hung up on someone and wanted to stop thinking about him.",
+      "weight": 0.6,
+      "reason": "Direct statement of motivation. 'Badly hung up' is colloquial and honest but not particularly distinctive."
+    },
+    {
+      "text": "People cheerily list their favourite movies and hope for the best, but darkness simmers beneath the chirpy surface. An extensive accrual of regrets lurks behind even the most well-adjusted profile.",
+      "weight": 0.75,
+      "reason": "Good insight about the gap between profile presentation and interior life. 'Extensive accrual of regrets' is precise."
+    },
+    {
+      "text": "I read 19th-century novels to remind myself that sunny equanimity in the aftermath of heartbreak was not always the order of the day.",
+      "weight": 0.7,
+      "reason": "Wry self-deprecation that also makes a point about contemporary emotional norms."
+    },
+    {
+      "text": "On the other hand, online dating sites are the only places I've been where there's no ambiguity of intention. A gradation of subtlety, sure: from the basic 'You're cute,' to the off-putting 'Hi there, would you like to come over, smoke a joint and let me take nude photos of you in my living room?'",
+      "weight": 0.8,
+      "reason": "The claim about 'no ambiguity of intention' is interesting and contestable. The example of the nude photos invitation is grimly funny."
+    },
+    {
+      "text": "The largest free dating site in America is another algorithm-based service, Plenty of Fish, but in New York everyone I know uses OK Cupid, so that's where I signed up.",
+      "weight": 0.4,
+      "reason": "Expository, somewhat pedestrian."
+    },
+    {
+      "text": "I also signed up to Match, but OK Cupid was the one I favoured, mostly because I got such constant and overwhelming attention from men there.",
+      "weight": 0.55,
+      "reason": "Honest about attention as motivator; sets up the contrast with Match."
+    },
+    {
+      "text": "The square-jawed bankers who reigned over Match, with their pictures of scuba diving in Bali and skiing in Aspen, paid me so little attention it made me feel sorry for myself.",
+      "weight": 0.8,
+      "reason": "Sharp class and lifestyle observation. 'Square-jawed bankers' is efficient typing."
+    },
+    {
+      "text": "The low point came when I sent a digital wink to a man whose profile read, 'I have a dimple on my chin,' and included photos of him playing rugby and standing bare-chested on a deep-sea fishing vessel holding a mahi-mahi the size of a tricycle. He didn't respond to my wink.",
+      "weight": 0.85,
+      "reason": "Excellent comic-pathetic anecdote. The profile details are perfect. 'Mahi-mahi the size of a tricycle' is vivid and absurd."
+    },
+    {
+      "text": "I went to a lecture by the novelist Ned Beauman who compared the OK Cupid experience to Carl Sagan pondering the limits of our ability even to imagine non-carbon-based extraterrestrial life, let alone perceive when it was beaming signals to us. We troll on OK Cupid for what we think we want, but what if we are incapable of seeing the signals being sent to us, let alone interpreting them?",
+      "weight": 0.85,
+      "reason": "Strong conceptual move—the SETI analogy reframes the problem of desire as epistemological. 'Troll' used precisely."
+    },
+    {
+      "text": "OK Cupid gave the almost awe-inspiring impression of Kremen's dream database: unlimited choice. There are drawbacks to this.",
+      "weight": 0.6,
+      "reason": "Setup for the Illouz quotation. 'Almost awe-inspiring' is nice."
+    },
+    {
+      "text": "As the sociologist Eva Illouz writes in Cold Intimacies, 'the experience of romantic love is related to an economy of scarcity, which in turn enables novelty and excitement.' In contrast, 'the spirit presiding over the internet is that of an economy of abundance, where the self must choose and maximise its options and is forced to use techniques of cost-benefit and efficiency.'",
+      "weight": 0.9,
+      "reason": "Key theoretical framework—the scarcity/abundance distinction does significant work. Well-chosen citation."
+    },
+    {
+      "text": "At first it was exciting but after a couple of months the cracks began to show. What Beauman says about our inability to gauge what might be attractive turned out to be true.",
+      "weight": 0.5,
+      "reason": "Transitional; 'cracks began to show' is cliché."
+    },
+    {
+      "text": "Consider the following.",
+      "weight": 0.3,
+      "reason": "Empty transition phrase."
+    },
+    {
+      "text": "I went on a date with a classical composer who invited me to a John Cage concert at Juilliard. After the concert we looked for the bust of Béla Bartók on 57th Street. We couldn't find it, but he told me how Bartók had died there of leukaemia. I wanted to like this man, who was excellent on paper, but I didn't.",
+      "weight": 0.8,
+      "reason": "Good compressed date narrative. The Bartók death detail is perfect—highbrow, morbid, unsexy. 'Excellent on paper' captures the algorithm problem."
+    },
+    {
+      "text": "I gave it another go. We went out for a second time to eat ramen in the East Village. I ended the night early. He next invited me to a concert at Columbia and then to dinner at his house. I said yes but I cancelled at the last minute, claiming illness and adding that I thought our dating had run its course. I was in fact sick, but he was angry with me.",
+      "weight": 0.6,
+      "reason": "Narrative mechanics of a failing connection. The admission of partial truth is honest."
+    },
+    {
+      "text": "My cancellation, he wrote, had cost him a 'ton of time shopping, cleaning and cooking that I didn't really have to spare in the first place a few days before a deadline ...' He punctuated almost exclusively with Pynchonian ellipses.",
+      "weight": 0.75,
+      "reason": "The 'Pynchonian ellipses' is a brilliant detail—writerly observation that reveals character while showing wit."
+    },
+    {
+      "text": "I apologised, then stopped responding. In the months that followed he continued to write, long emails with updates of his life, and I continued not responding until it came to seem as if he was lobbing his sadness into a black hole, where I absorbed it into my own sadness.",
+      "weight": 0.85,
+      "reason": "The black hole metaphor is strong—it captures the asymmetry of digital communication and the writer's complicity in the cruelty."
+    },
+    {
+      "text": "I went on a date with a furniture craftsman. We met at a coffee shop. It was a sunny afternoon in late February, but a strange snowfall began after we arrived, the flakes sparkling in the sun.",
+      "weight": 0.7,
+      "reason": "Weather as atmosphere; the sun-and-snow combination is evocative."
+    },
+    {
+      "text": "The coffee shop was below ground, and we sat at a table by a window that put us just below two chihuahuas tied to a bench on the sidewalk outside. They shivered uncontrollably despite their fitted jackets. They looked down at us through the window, chewing on their leashes.",
+      "weight": 0.95,
+      "reason": "Exceptional detail—the chihuahuas as witnesses, the fitted jackets, the futile observation from below. This is the essay's finest moment of pure observation."
+    },
+    {
+      "text": "The woodworker bought me a coffee and drank tea in a pint glass.",
+      "weight": 0.6,
+      "reason": "Tea in a pint glass is a nice detail of type."
+    },
+    {
+      "text": "Our conversation was strained. He seemed bored. His blue eyes shifted restlessly and he had a moustache. He had gone to a school for graphic design in Arizona. He showed me photos of furniture he made. He had calloused hands and was tall. He was attractive but dour and I wondered why: was it me, or a generalised posture against the world?",
+      "weight": 0.7,
+      "reason": "Good portrait built through accumulation. The question about whether his dourness was specific or general is psychologically acute."
+    },
+    {
+      "text": "We discovered we had been born in the same hospital, Allentown Hospital in Allentown, Pennsylvania, except that I was seven months older. In another era, the era when marriage was dictated by religion, family and the village, we might have had several children by now.",
+      "weight": 0.9,
+      "reason": "Key thematic moment—the coincidence of origin invokes the road not taken, the contingency of modern romantic life versus traditional arrangement."
+    },
+    {
+      "text": "Instead my parents had moved halfway across the country when I was three years old, he had stayed in Allentown until adulthood and now we both lived in bleak Bedford-Stuyvesant and were 30.",
+      "weight": 0.75,
+      "reason": "The convergence and divergence of paths. 'Bleak Bedford-Stuyvesant' is efficient."
+    },
+    {
+      "text": "He thought of himself as defiant, and loved being a craftsman only as much as he had hated working in an office. After drinking his tea, he went to the bathroom, came back and wordlessly put on his coat. I stood up and did the same. We walked up the stairs into the February wind. We said goodbye.",
+      "weight": 0.8,
+      "reason": "The wordless ending is well-rendered—no explanation, just gesture. The 'February wind' is a bit easy but works."
+    },
+    {
+      "text": "I went on a date with a man who turned out to be a hairstylist who had attracted me with his Texas charm: 'A nod and a bow, Ms Space,' he had written.",
+      "weight": 0.65,
+      "reason": "The Southern greeting is good voice. 'Ms Space' recalls the pseudonym."
+    },
+    {
+      "text": "He arrived late to our date in Alphabet City, having accommodated some last-minute clients who wanted unscheduled blow-drys for their own dates.",
+      "weight": 0.7,
+      "reason": "Nice irony—the preparation for dates deferring dates."
+    },
+    {
+      "text": "On either side of his neck he had tattoos of crossed scimitars. I asked him what the tattoos meant. He said they meant nothing. They were mistakes. He pushed up his sleeves and revealed more mistakes.",
+      "weight": 0.85,
+      "reason": "'More mistakes' is excellent—the accumulation of regret made visible."
+    },
+    {
+      "text": "As a teenager in Dallas he had let his friends use him as a training canvas. To call the tattoos mistakes seemed to be different from regretting them. He didn't regret them. He said it was just that his 16-year-old self was giving him the finger. 'You think you've changed,' the 16-year-old version of him was saying through the tattoos: 'Fuck you, I'm still here.'",
+      "weight": 0.95,
+      "reason": "Profound mini-portrait of selfhood over time. The ventriloquized 16-year-old voice is brilliant. Captures the body as archive."
+    },
+    {
+      "text": "OK Cupid had another unintended effect, which was that in posting my profile, however pseudonymously, I had adorned myself with the equivalent of a 'For Sale' sign.",
+      "weight": 0.75,
+      "reason": "'For Sale' sign is blunt but captures the commodification of self-presentation."
+    },
+    {
+      "text": "Those who saw me on OK Cupid whom I knew in real life and who recognised my photo would often contact me: 'I saw you on OK Cupid and I thought I would write.'",
+      "weight": 0.6,
+      "reason": "Captures the leak between online and offline worlds. The generic message is funny."
+    },
+    {
+      "text": "I went for Colombian food in Greenpoint with one of these. When I arrived my date was reading some documents that the National Security Agency had recently declassified to do with John Nash, the schizophrenic genius portrayed in A Beautiful Mind.",
+      "weight": 0.7,
+      "reason": "The NSA/Nash documents are an excellent detail of urban intellectual type."
+    },
+    {
+      "text": "We ordered arepas and beers. I liked this man. He had a job he loved at a blue-chip art gallery and lived in a spacious, high-ceiling apartment overlooking a tree-filled park with benches that formed a serpentine pattern.",
+      "weight": 0.65,
+      "reason": "The 'serpentine pattern' is good but this reads as setup for the next section."
+    },
+    {
+      "text": "We talked about Cascadian black metal bands and the idea of resisting capitalism through unlistenable music and sustainable agriculture.",
+      "weight": 0.8,
+      "reason": "'Resisting capitalism through unlistenable music and sustainable agriculture' is perfect—captures a specific subcultural politics with gentle irony."
+    },
+    {
+      "text": "We walked from Cafecito Bogotá back to his impeccable apartment, where he played ambient records and I petted his two cats.",
+      "weight": 0.55,
+      "reason": "Textured but unremarkable."
+    },
+    {
+      "text": "We decided to conduct an OK Cupid Locals experiment: he broadcast 'Let's lkjdlfjlsjdfijsflsjlj.' I sat next to him on the couch. I refreshed my phone to see if his broadcast came up. It did. We looked at each other. He walked me to the train.",
+      "weight": 0.85,
+      "reason": "The gibberish broadcast is great—they're testing the system together, and the anticlimax ('He walked me to the train') is perfectly rendered."
+    },
+    {
+      "text": "Around this time I met someone in the real world. It didn't work out, but it was a vivid enough reminder of what it feels like to want to sleep with someone and not even know what their favourite books are to make internet dating all but impossible for a while.",
+      "weight": 0.9,
+      "reason": "Key distinction between algorithmic knowledge and embodied attraction. 'Not even know what their favourite books are' inverts the profile logic."
+    },
+    {
+      "text": "The boredom returned, the ex-boyfriend resumed his place in the halls of memory. I went west and the walls of the all but unfurnished apartment in San Francisco loomed over me.",
+      "weight": 0.7,
+      "reason": "Circular return to opening. 'Halls of memory' is slightly purple."
+    },
+    {
+      "text": "Like most people I had started internet dating out of loneliness. I soon discovered, as most do, that it can only speed up the rate and increase the number of encounters with other single people, where each encounter is still a chance encounter.",
+      "weight": 0.8,
+      "reason": "Important clarification—technology doesn't eliminate contingency, only multiplies it. 'Chance encounter' is key."
+    },
+    {
+      "text": "Internet dating destroyed my sense of myself as someone I both know and understand and can also put into words.",
+      "weight": 0.9,
+      "reason": "Major claim about identity and self-representation. The specificity of 'know and understand and can also put into words' is precise."
+    },
+    {
+      "text": "It had a similarly harmful effect on my sense that other people can accurately know and describe themselves.",
+      "weight": 0.85,
+      "reason": "Extends the epistemological critique to others. Important companion to the previous sentence."
+    },
+    {
+      "text": "It left me irritated with the whole field of psychology.",
+      "weight": 0.7,
+      "reason": "Wry overstatement that has conceptual force—the profile is folk psychology exposed as inadequate."
+    },
+    {
+      "text": "I began responding only to people with very short profiles, then began forgoing the profiles altogether, using them only to see that people on OK Cupid Locals had a moderate grasp of the English language and didn't profess rabidly right-wing politics.",
+      "weight": 0.75,
+      "reason": "Behavioral adaptation to the epistemological problem. The minimal criteria are funny and honest."
+    },
+    {
+      "text": "Internet dating alerted me to the fact that our notions of human behaviour and achievement, expressed in the agglomerative text of hundreds of internet dating profiles, are all much the same and therefore boring and not a good way to attract other people.",
+      "weight": 0.85,
+      "reason": "'Agglomerative text' is precise. The insight about sameness as failure of attraction is sharp."
+    },
+    {
+      "text": "The body, I also learned, is not a secondary entity. The mind contains very few truths that the body withholds.",
+      "weight": 0.95,
+      "reason": "Central claim of the essay. Inverts Cartesian priority. Aphoristic but earned by the preceding narrative."
+    },
+    {
+      "text": "There is little of import in an encounter between two bodies that would fail to be revealed rather quickly.",
+      "weight": 0.85,
+      "reason": "Extends the body-mind claim. 'Of import' is slightly formal but the sentence does work."
+    },
+    {
+      "text": "Until the bodies are introduced, seduction is only provisional.",
+      "weight": 0.9,
+      "reason": "Strong closing formulation for this section. 'Provisional' is the right word."
+    },
+    {
+      "text": "In the depths of loneliness, however, internet dating provided me with a lot of opportunities to go to a bar and have a drink with a stranger on nights that would otherwise have been spent unhappy and alone.",
+      "weight": 0.7,
+      "reason": "Modest defense of the practice. 'Depths of loneliness' is slightly clichéd but honest."
+    },
+    {
+      "text": "I met all kinds of people: an X-ray technician, a green tech entrepreneur, a Polish computer programmer with whom I enjoyed a sort of chaste fondness over the course of several weeks. We were both shy and my feelings were tepid (as, I gathered, were his), but we went to the beach, he told me all about mushroom foraging in Poland, he ordered his vegetarian burritos in Spanish, and we shared many mutual dislikes.",
+      "weight": 0.8,
+      "reason": "'Chaste fondness' and 'tepid' are precisely calibrated. The mushroom foraging and Spanish burritos are good details of gentle mismatch."
+    },
+    {
+      "text": "As for that night in San Francisco, I responded to an online beacon, and I went for a drink with a stranger. We kissed, he showed me his special collection of marijuana plants, and we talked about Brazil. Then I went home and never spoke to him again",
+      "weight": 0.75,
+      "reason": "Circular return to opening. The marijuana plants are a good absurd detail. 'Never spoke to him again' is the essay's characteristic note—anticlimax as meaning."
+    }
+  ],
+  "concepts": [
+    {
+      "id": "concept-0",
+      "label": "The Failure of Self-Knowledge Through Language",
+      "importance": 0.95,
+      "category": "concept",
+      "description": "The essay develops a sustained argument that the demand to describe oneself in words—the fundamental premise of online dating profiles—exposes the inadequacy of discursive self-knowledge. The writer's multiple revisions of her 'About' section (from Didion quotation to platitudes about pastries) dramatize this failure. Internet dating 'destroyed my sense of myself as someone I both know and understand and can also put into words.' This is not merely about awkwardness or self-presentation anxiety; it's an epistemological claim that the self is not fully available to linguistic capture, and that the aggregation of preferences, interests, and self-descriptions produces a representation that is both accurate and fundamentally misleading. The 'agglomerative text' of profiles reveals sameness where individuals seek distinction.",
+      "relatedPassages": [
+        40,
+        93,
+        94,
+        95
+      ],
+      "expansions": {
+        "relatedIdeas": [
+          {
+            "label": "the limits of introspection",
+            "description": ""
+          },
+          {
+            "label": "commodification of identity",
+            "description": ""
+          },
+          {
+            "label": "the difference between knowing and articulating",
+            "description": ""
+          },
+          {
+            "label": "romantic love as resistance to categorization",
+            "description": ""
+          }
+        ],
+        "thinkers": [
+          {
+            "name": "Ludwig Wittgenstein",
+            "relevance": "His later work on the limits of language and the impossibility of a private language bears on the essay's skepticism about self-description",
+            "field": "philosophy of language"
+          },
+          {
+            "name": "Erving Goffman",
+            "relevance": "His theory of self-presentation and impression management in 'The Presentation of Self in Everyday Life' directly addresses the performative nature of identity",
+            "field": "sociology"
+          },
+          {
+            "name": "Charles Taylor",
+            "relevance": "His work on identity and the sources of the self examines how selfhood is constituted through language and recognition",
+            "field": "philosophy"
+          },
+          {
+            "name": "Jacques Lacan",
+            "relevance": "His concept of the split subject and the impossibility of full self-presence informs the essay's sense of self-alienation",
+            "field": "psychoanalysis"
+          },
+          {
+            "name": "Sherry Turkle",
+            "relevance": "Her research on identity in digital contexts directly addresses how online self-presentation transforms self-understanding",
+            "field": "science and technology studies"
+          }
+        ],
+        "explanation": "The essay develops a sustained argument that the demand to describe oneself in words—the fundamental premise of online dating profiles—exposes the inadequacy of discursive self-knowledge. The writer's multiple revisions of her 'About' section (from Didion quotation to platitudes about pastries) dramatize this failure. Internet dating 'destroyed my sense of myself as someone I both know and understand and can also put into words.' This is not merely about awkwardness or self-presentation anxiety; it's an epistemological claim that the self is not fully available to linguistic capture, and that the aggregation of preferences, interests, and self-descriptions produces a representation that is both accurate and fundamentally misleading. The 'agglomerative text' of profiles reveals sameness where individuals seek distinction."
+      }
+    },
+    {
+      "id": "concept-1",
+      "label": "The Body as Epistemological Priority",
+      "importance": 0.9,
+      "category": "concept",
+      "description": "Against the implied Cartesianism of the dating profile—which assumes the mind can be known through its expressed preferences, and that attraction will follow from compatibility—the essay asserts the primacy of embodied encounter. 'The mind contains very few truths that the body withholds.' This inversion is arrived at through experience rather than theory: the real-world encounter that reminded her 'what it feels like to want to sleep with someone and not even know what their favourite books are.' The body is not a secondary verification of mental compatibility but the primary site of knowledge about attraction. Until bodies meet, 'seduction is only provisional.' This recuperates something like older romantic ideologies (love at first sight, physical chemistry) within a critique of technological rationality.",
+      "relatedPassages": [
+        88,
+        69
+      ],
+      "expansions": {
+        "relatedIdeas": [
+          {
+            "label": "phenomenology of desire",
+            "description": ""
+          },
+          {
+            "label": "the irreducibility of physical presence",
+            "description": ""
+          },
+          {
+            "label": "tacit knowledge",
+            "description": ""
+          },
+          {
+            "label": "the limits of algorithmic matching",
+            "description": ""
+          }
+        ],
+        "thinkers": [
+          {
+            "name": "Maurice Merleau-Ponty",
+            "relevance": "His phenomenology of embodiment argues that the body is not an object but the condition of experience—directly relevant to the essay's claims",
+            "field": "phenomenology"
+          },
+          {
+            "name": "Michel Foucault",
+            "relevance": "His later work on the body, pleasure, and practices of the self relates to how bodies become sites of knowledge and power",
+            "field": "philosophy/history"
+          },
+          {
+            "name": "Drew Leder",
+            "relevance": "His work 'The Absent Body' examines how the body disappears from attention while structuring experience",
+            "field": "philosophy of medicine"
+          },
+          {
+            "name": "Simone de Beauvoir",
+            "relevance": "Her account of embodied subjectivity and the lived experience of being a woman connects to the essay's gendered bodily experience",
+            "field": "existentialist philosophy"
+          },
+          {
+            "name": "William James",
+            "relevance": "His pragmatist account of emotion as beginning in bodily response challenges cognitivist models of feeling",
+            "field": "psychology/philosophy"
+          }
+        ],
+        "explanation": "Against the implied Cartesianism of the dating profile—which assumes the mind can be known through its expressed preferences, and that attraction will follow from compatibility—the essay asserts the primacy of embodied encounter. 'The mind contains very few truths that the body withholds.' This inversion is arrived at through experience rather than theory: the real-world encounter that reminded her 'what it feels like to want to sleep with someone and not even know what their favourite books are.' The body is not a secondary verification of mental compatibility but the primary site of knowledge about attraction. Until bodies meet, 'seduction is only provisional.' This recuperates something like older romantic ideologies (love at first sight, physical chemistry) within a critique of technological rationality."
+      }
+    },
+    {
+      "id": "concept-2",
+      "label": "Romantic Love and the Economy of Scarcity vs. Abundance",
+      "importance": 0.85,
+      "category": "concept",
+      "description": "Drawing on Eva Illouz, the essay distinguishes between two regimes of romantic life. Traditional romantic love depends on 'an economy of scarcity, which in turn enables novelty and excitement'—the sense that this person is rare, that the encounter is singular. Internet dating operates on 'an economy of abundance, where the self must choose and maximise its options and is forced to use techniques of cost-benefit and efficiency.' This economic framing reveals how market logic colonizes intimate life: the database of potential partners transforms romance into a problem of optimization rather than fate. The 'unlimited choice' that seemed 'almost awe-inspiring' eventually reveals its 'drawbacks'—the paradox of choice, the flattening of singularity, the transformation of persons into options.",
+      "relatedPassages": [
+        64,
+        65,
+        26
+      ],
+      "expansions": {
+        "relatedIdeas": [
+          {
+            "label": "the paradox of choice",
+            "description": ""
+          },
+          {
+            "label": "commodification of intimacy",
+            "description": ""
+          },
+          {
+            "label": "disenchantment",
+            "description": ""
+          },
+          {
+            "label": "the market as organizing metaphor for life",
+            "description": ""
+          }
+        ],
+        "thinkers": [
+          {
+            "name": "Eva Illouz",
+            "relevance": "Directly cited; her book 'Cold Intimacies' provides the theoretical framework for understanding how capitalism transforms emotional life",
+            "field": "sociology"
+          },
+          {
+            "name": "Barry Schwartz",
+            "relevance": "His work 'The Paradox of Choice' examines how abundance of options produces paralysis and dissatisfaction",
+            "field": "psychology"
+          },
+          {
+            "name": "Zygmunt Bauman",
+            "relevance": "His concept of 'liquid love' in late modernity describes the fragility and impermanence of contemporary bonds",
+            "field": "sociology"
+          },
+          {
+            "name": "Arlie Russell Hochschild",
+            "relevance": "Her work on the commercialization of intimate life ('The Managed Heart,' 'The Outsourced Self') addresses similar themes",
+            "field": "sociology"
+          },
+          {
+            "name": "Georg Simmel",
+            "relevance": "His early 20th-century work on the metropolis and money anticipated how exchange relations transform personal life",
+            "field": "sociology"
+          }
+        ],
+        "explanation": "Drawing on Eva Illouz, the essay distinguishes between two regimes of romantic life. Traditional romantic love depends on 'an economy of scarcity, which in turn enables novelty and excitement'—the sense that this person is rare, that the encounter is singular. Internet dating operates on 'an economy of abundance, where the self must choose and maximise its options and is forced to use techniques of cost-benefit and efficiency.' This economic framing reveals how market logic colonizes intimate life: the database of potential partners transforms romance into a problem of optimization rather than fate. The 'unlimited choice' that seemed 'almost awe-inspiring' eventually reveals its 'drawbacks'—the paradox of choice, the flattening of singularity, the transformation of persons into options."
+      }
+    },
+    {
+      "id": "concept-3",
+      "label": "Gendered Passivity and the Choreography of Approach",
+      "importance": 0.8,
+      "category": "concept",
+      "description": "The essay opens with a gendered self-exhortation: 'A man would go to a bar alone.' Throughout, the writer describes waiting to be approached, waiting for something to happen, using OK Cupid Locals to respond rather than broadcast. This is not merely personal shyness but reflects the persistence of gendered scripts in which women receive and men initiate. The essay notes that women need 'some sort of alibi before they go looking'—the platform must provide deniability for female desire. Even in supposedly egalitarian digital spaces, the choreography of approach remains asymmetrical. The scene where two men break into laughter and one shows her a Facebook post captures the randomness and passivity of female availability—she smiles 'obligingly' at something that has nothing to do with her.",
+      "relatedPassages": [
+        5,
+        10,
+        11,
+        54
+      ],
+      "expansions": {
+        "relatedIdeas": [
+          {
+            "label": "gendered performance",
+            "description": ""
+          },
+          {
+            "label": "the double bind of female desire",
+            "description": ""
+          },
+          {
+            "label": "passivity as strategy",
+            "description": ""
+          },
+          {
+            "label": "the persistence of courtship rituals",
+            "description": ""
+          }
+        ],
+        "thinkers": [
+          {
+            "name": "Judith Butler",
+            "relevance": "Her theory of gender performativity illuminates how gendered behaviors are enacted rather than natural",
+            "field": "gender theory"
+          },
+          {
+            "name": "Pierre Bourdieu",
+            "relevance": "His concept of habitus explains how gendered dispositions become embodied and feel natural",
+            "field": "sociology"
+          },
+          {
+            "name": "Simone de Beauvoir",
+            "relevance": "Her analysis of woman as 'Other' and the constraints on female agency in romantic contexts",
+            "field": "philosophy/feminism"
+          },
+          {
+            "name": "Candace West and Don Zimmerman",
+            "relevance": "Their concept of 'doing gender' describes how gender is accomplished through interaction",
+            "field": "sociology"
+          },
+          {
+            "name": "Laura Kipnis",
+            "relevance": "Her work on love, sex, and power in contemporary relationships addresses similar themes with similar wit",
+            "field": "cultural criticism"
+          }
+        ],
+        "explanation": "The essay opens with a gendered self-exhortation: 'A man would go to a bar alone.' Throughout, the writer describes waiting to be approached, waiting for something to happen, using OK Cupid Locals to respond rather than broadcast. This is not merely personal shyness but reflects the persistence of gendered scripts in which women receive and men initiate. The essay notes that women need 'some sort of alibi before they go looking'—the platform must provide deniability for female desire. Even in supposedly egalitarian digital spaces, the choreography of approach remains asymmetrical. The scene where two men break into laughter and one shows her a Facebook post captures the randomness and passivity of female availability—she smiles 'obligingly' at something that has nothing to do with her."
+      }
+    },
+    {
+      "id": "concept-4",
+      "label": "Contingency, Technology, and the Persistence of Chance",
+      "importance": 0.75,
+      "category": "concept",
+      "description": "The essay quietly dismantles the technological promise of optimization. Despite algorithms, match percentages, and Kremen's dream of 'a database of all the single women in the world,' the fundamental randomness of attraction persists. 'It can only speed up the rate and increase the number of encounters with other single people, where each encounter is still a chance encounter.' The couple born seven months apart in the same hospital, who might have married in another era but instead meet as strangers in Bedford-Stuyvesant, embodies this contingency. The Ned Beauman/Carl Sagan riff—that we may be 'incapable of seeing the signals being sent to us'—suggests that even with infinite data, desire exceeds rational apprehension. Technology multiplies chances without eliminating chance.",
+      "relatedPassages": [
+        87,
+        63,
+        69,
+        70
+      ],
+      "expansions": {
+        "relatedIdeas": [
+          {
+            "label": "the limits of rationalization",
+            "description": ""
+          },
+          {
+            "label": "fate versus choice",
+            "description": ""
+          },
+          {
+            "label": "the encounter as event",
+            "description": ""
+          },
+          {
+            "label": "the irreducibility of desire to algorithm",
+            "description": ""
+          }
+        ],
+        "thinkers": [
+          {
+            "name": "Alain Badiou",
+            "relevance": "His account of love as an 'event' that exceeds calculation speaks to the essay's sense of attraction as irreducible to compatibility",
+            "field": "philosophy"
+          },
+          {
+            "name": "Jacques Derrida",
+            "relevance": "His work on the 'to come' and the structure of the event as that which cannot be anticipated",
+            "field": "philosophy"
+          },
+          {
+            "name": "Nassim Nicholas Taleb",
+            "relevance": "His work on randomness, black swans, and the limits of prediction",
+            "field": "probability/philosophy"
+          },
+          {
+            "name": "Hannah Arendt",
+            "relevance": "Her concept of natality—the capacity to begin something new—relates to the irreducibility of human action to prediction",
+            "field": "political philosophy"
+          },
+          {
+            "name": "Ian Hacking",
+            "relevance": "His work on the 'taming of chance' and the history of probability bears on the rationalization of intimate life",
+            "field": "philosophy of science"
+          }
+        ],
+        "explanation": "The essay quietly dismantles the technological promise of optimization. Despite algorithms, match percentages, and Kremen's dream of 'a database of all the single women in the world,' the fundamental randomness of attraction persists. 'It can only speed up the rate and increase the number of encounters with other single people, where each encounter is still a chance encounter.' The couple born seven months apart in the same hospital, who might have married in another era but instead meet as strangers in Bedford-Stuyvesant, embodies this contingency. The Ned Beauman/Carl Sagan riff—that we may be 'incapable of seeing the signals being sent to us'—suggests that even with infinite data, desire exceeds rational apprehension. Technology multiplies chances without eliminating chance."
+      }
+    },
+    {
+      "id": "concept-5",
+      "label": "The Utopian Promise and Melancholy of Technology",
+      "importance": 0.7,
+      "category": "concept",
+      "description": "The essay's ironic thesis—'Every era has its own utopian possibilities: ours is the chance to make our lives more bearable through technology'—frames the entire investigation. The word is 'bearable,' not 'better' or 'fulfilled.' Technology promises to solve loneliness but at best provides 'a lot of opportunities to go to a bar and have a drink with a stranger on nights that would otherwise have been spent unhappy and alone.' This is a modest, melancholic utopia—not connection but the deferral of solitude. Gary Kremen's own arc—from inventor of internet dating to speed addiction, driving into a river, legal battles over sex.com—embodies the gap between technological vision and human mess.",
+      "relatedPassages": [
+        21,
+        23,
+        89
+      ],
+      "expansions": {
+        "relatedIdeas": [
+          {
+            "label": "technological solutionism",
+            "description": ""
+          },
+          {
+            "label": "the privatization of happiness",
+            "description": ""
+          },
+          {
+            "label": "loneliness as structural condition",
+            "description": ""
+          },
+          {
+            "label": "the gap between promise and delivery",
+            "description": ""
+          }
+        ],
+        "thinkers": [
+          {
+            "name": "Evgeny Morozov",
+            "relevance": "His critique of 'solutionism'—the belief that technology can fix social problems—directly addresses the essay's skepticism",
+            "field": "technology criticism"
+          },
+          {
+            "name": "Walter Benjamin",
+            "relevance": "His melancholic messianism and analysis of technology, progress, and loss",
+            "field": "philosophy/criticism"
+          },
+          {
+            "name": "Sherry Turkle",
+            "relevance": "Her later work 'Alone Together' examines how technology promises connection but delivers isolation",
+            "field": "psychology/STS"
+          },
+          {
+            "name": "Jaron Lanier",
+            "relevance": "His humanistic critique of digital culture and its effects on human dignity",
+            "field": "technology/philosophy"
+          },
+          {
+            "name": "Max Weber",
+            "relevance": "His analysis of rationalization and disenchantment provides a long historical frame for the essay's concerns",
+            "field": "sociology"
+          }
+        ],
+        "explanation": "The essay's ironic thesis—'Every era has its own utopian possibilities: ours is the chance to make our lives more bearable through technology'—frames the entire investigation. The word is 'bearable,' not 'better' or 'fulfilled.' Technology promises to solve loneliness but at best provides 'a lot of opportunities to go to a bar and have a drink with a stranger on nights that would otherwise have been spent unhappy and alone.' This is a modest, melancholic utopia—not connection but the deferral of solitude. Gary Kremen's own arc—from inventor of internet dating to speed addiction, driving into a river, legal battles over sex.com—embodies the gap between technological vision and human mess."
+      }
+    }
+  ],
+  "clusters": [
+    {
+      "label": "Epistemology of the Self and Other",
+      "conceptIds": [
+        "concept-0",
+        "concept-1"
+      ]
+    },
+    {
+      "label": "Political Economy of Intimacy",
+      "conceptIds": [
+        "concept-0",
+        "concept-1"
+      ]
+    },
+    {
+      "label": "Structure and Contingency",
+      "conceptIds": [
+        "concept-0",
+        "concept-1"
+      ]
+    }
+  ],
+  "strongestClaims": [
+    {
+      "claim": "Online dating destroys confidence in the possibility of knowing oneself and others through language, because the demand for self-description reveals how conventional and interchangeable our notions of personality are.",
+      "basedOn": "Internet dating destroyed my sense of myself as someone I both know and understand and can also put into words. It had a similarly harmful effect on my sense that other people can accurately know and describe themselves."
+    },
+    {
+      "claim": "Physical presence is epistemologically primary: the body reveals more about compatibility than any amount of textual self-presentation, and until bodies meet, all seduction remains provisional.",
+      "basedOn": "The body, I also learned, is not a secondary entity. The mind contains very few truths that the body withholds... Until the bodies are introduced, seduction is only provisional."
+    },
+    {
+      "claim": "Technology does not eliminate the contingency of romantic encounter; it only multiplies encounters while each remains equally subject to chance, thereby revealing that desire cannot be optimized.",
+      "basedOn": "It can only speed up the rate and increase the number of encounters with other single people, where each encounter is still a chance encounter."
+    },
+    {
+      "claim": "The unlimited choice provided by dating platforms replaces the economy of scarcity that enables romantic excitement with an economy of abundance that forces cost-benefit thinking onto intimate life.",
+      "basedOn": "Eva Illouz quotation on scarcity vs. abundance, and 'OK Cupid gave the almost awe-inspiring impression of Kremen's dream database: unlimited choice. There are drawbacks to this.'"
+    },
+    {
+      "claim": "Women require deniability or an alibi to pursue romantic interests even in digital spaces, revealing the persistence of gendered scripts beneath supposedly egalitarian platforms.",
+      "basedOn": "It's not that women are averse to the possibility of a casual encounter... but they need some sort of alibi before they go looking."
+    }
+  ],
+  "weakPoints": [
+    {
+      "text": "This was not a way to live.",
+      "issue": "Generic summarizing statement that adds nothing to what the preceding details already conveyed. Tells rather than shows."
+    },
+    {
+      "text": "Consider the following.",
+      "issue": "Empty transitional phrase; pure filler with no content."
+    },
+    {
+      "text": "Like many visionary entrepreneurs, Kremen doesn't have very good management skills. His life has passed through periods of grave disarray.",
+      "issue": "Vague and generic phrasing. 'Grave disarray' gestures at content without delivering it. Reads as placeholder for more specific material."
+    },
+    {
+      "text": "At first it was exciting but after a couple of months the cracks began to show.",
+      "issue": "'The cracks began to show' is a cliché that does no specific work."
+    },
+    {
+      "text": "The boredom returned, the ex-boyfriend resumed his place in the halls of memory.",
+      "issue": "'Halls of memory' is a purple, somewhat dead metaphor that doesn't earn its place."
+    },
+    {
+      "text": "The largest free dating site in America is another algorithm-based service, Plenty of Fish, but in New York everyone I know uses OK Cupid, so that's where I signed up.",
+      "issue": "Pedestrian expository sentence that reads as throat-clearing."
+    }
+  ],
+  "textType": "Personal Essay / Literary Journalism",
+  "evaluation": "This essay operates in the tradition of Joan Didion and David Foster Wallace—personal experience refracted through cultural observation, the self as lens for examining larger social phenomena. The writer possesses genuine prose talent: the detail of the chihuahuas 'shivering uncontrollably despite their fitted jackets' looking down through a coffee shop window achieves the kind of precise, slightly absurdist observation that elevates reportage into literature. The Navajo-pattern blanket that cost $228, 'exemplary of a trend in San Francisco that a friend of mine calls White People Gone Wild,' demonstrates an ear for the telling cultural artifact. The essay's structural rhythm—oscillating between the immediate scene of a bar, the history of Gary Kremen, and a series of failed dates—creates a controlled accumulation of evidence for an unstated but palpable thesis about loneliness and technology.\n\nThe intellectual core of the piece lies in its treatment of the body-mind problem as it manifests in online dating. The observation that 'the mind contains very few truths that the body withholds' arrives after sufficient narrative groundwork to feel earned rather than aphoristic. Similarly, the Eva Illouz citation about romantic love requiring 'an economy of scarcity' rather than abundance provides theoretical scaffolding without overwhelming the personal material. The writer is smart enough to let her anecdotes do argumentative work: the furniture craftsman date, with its revelation that they were born in the same hospital seven months apart, quietly indicts the randomness that technology promises to overcome but merely reconfigures.\n\nWhere the essay falters is in its occasional retreat to the generic. Phrases like 'this was not a way to live' and 'I wanted a boyfriend' lack the precision found elsewhere. The historical section on Gary Kremen, while informative, reads more like magazine journalism than the essayistic voice established in the opening—a tonal seam shows. The ending, with its compressed mention of marijuana plants and Brazil followed by 'never spoke to him again,' gestures toward the inconsequentiality that seems to be the point, but it lands with less force than the accumulated weight of the essay deserves. Still, this is accomplished work—genuinely thoughtful about its subject, structurally sophisticated, and written with a sensibility rather than merely a style.",
+  "expansions": {
+    "ideas": {
+      "the double bind of female desire": {
+        "summary": "The double bind of female desire refers to the impossible position women occupy in heterosexual courtship: they must simultaneously signal availability without appearing eager, desire without initiating, and attract without pursuing. This paradox emerges from patriarchal scripts that render active female sexuality threatening or deviant, forcing women to express want through performed reluctance—a structure that confuses consent, pathologizes female agency, and produces desire as always already mediated by its own disavowal.",
+        "keyPoints": [
+          "Women who initiate sexually risk being coded as desperate, aggressive, or morally suspect, while passivity is rewarded as feminine virtue",
+          "This bind produces a 'hermeneutics of ambiguity' where female desire must be decoded rather than declared, placing interpretive burden on partners and obscuring authentic communication",
+          "The structure sustains rape culture by normalizing female 'no' as potential 'yes' and framing male pursuit of resistant women as romantic rather than coercive"
+        ],
+        "connections": [
+          "Gregory Bateson's original double bind theory in schizophrenogenic communication",
+          "Gayle Rubin's 'charmed circle' of acceptable sexuality and its policing of female desire"
+        ],
+        "thinker": {
+          "name": "Jessica Benjamin",
+          "contribution": "Her work on intersubjectivity and domination reveals how the double bind emerges from failures of mutual recognition—women cannot be desiring subjects because the heterosexual contract requires them as objects of male desire, not co-equal agents"
+        }
+      },
+      "the encounter as event": {
+        "summary": "The encounter as event theorizes moments of genuine meeting—between persons, ideas, or forces—as irreducible singularities that cannot be predicted, programmed, or fully rationalized. Drawing from Deleuze's event philosophy and Badiou's theory of the event as truth-procedure, this concept insists that authentic encounters rupture the causal chain, introducing novelty that exceeds any algorithmic anticipation. In an age of recommendation engines and predictive analytics designed to eliminate surprise, the encounter as event becomes a site of resistance where chance reasserts its ontological priority.",
+        "keyPoints": [
+          "Encounters differ from mere interactions: they transform the participants rather than simply exchanging information between stable subjects",
+          "The event-character of encounters means they cannot be reduced to their conditions—something always exceeds the situation that made them possible",
+          "Digital mediation increasingly pre-selects our encounters through filtering, threatening the genuine alterity that makes an event transformative"
+        ],
+        "connections": [
+          "Levinas's ethics of the face-to-face and the infinite demand of the Other",
+          "Serres's philosophy of the parasite and noise as generative interference",
+          "Arendt's concept of natality and action as beginning something unpredictably new"
+        ],
+        "thinker": {
+          "name": "Alain Badiou",
+          "contribution": "Formalized the event as that which supplements a situation from a point invisible to its existing structure, requiring a subject's fidelity to trace its consequences—making the encounter not just occurrence but the origin of transformative truth"
+        }
+      },
+      "the irreducibility of desire to algorithm": {
+        "summary": "This concept challenges the computational thesis that human desire can be fully modeled, predicted, or satisfied through algorithmic processes. Desire, in the Lacanian sense, is constitutively linked to lack and the impossibility of its own fulfillment—it perpetually slides along a metonymic chain that no optimization function can capture. The algorithmic presumption that preferences are stable, rankable, and satisfiable fundamentally misreads desire as demand, collapsing the distinction between what we ask for and the unnameable excess that animates all asking.",
+        "keyPoints": [
+          "Algorithms operate on revealed preferences and behavioral data, but desire is precisely what exceeds and destabilizes any fixed preference structure",
+          "Recommendation systems create feedback loops that mistake the repetition compulsion for authentic want, confusing the symptom with its cause",
+          "The 'glitch' in algorithmic prediction—unexpected choices, inexplicable attractions—marks the eruption of genuine contingency that desire introduces"
+        ],
+        "connections": [
+          "Lacanian psychoanalysis and the distinction between need, demand, and desire",
+          "Bernard Stiegler's critique of algorithmic governmentality and the destruction of desire through hypersynchronization"
+        ],
+        "thinker": {
+          "name": "Jacques Lacan",
+          "contribution": "Theorized desire as fundamentally distinct from biological need or articulable demand—desire is the remainder that cannot be satisfied because it is structured around an originary lack (manque-à-être), making it irreducible to any calculus of fulfillment"
+        }
+      },
+      "gendered performance": {
+        "summary": "Gendered performance refers to the ritualized enactment of femininity and masculinity through socially scripted behaviors, gestures, and modes of self-presentation that are learned, rehearsed, and displayed rather than naturally emanating from biological sex. In the context of romantic approach choreography, this performance manifests as women's cultivation of receptive signals—the averted gaze, the strategic positioning, the performed disinterest—while men perform assertive pursuit, creating an elaborate dance where both parties are simultaneously actors and audience to each other's gender display.",
+        "keyPoints": [
+          "Performance implies both audience and repetition: gender is not expressed but cited, drawing on accumulated cultural scripts that precede any individual enactment",
+          "The 'passivity' of feminine performance is itself an active, skilled labor requiring constant calibration of visibility, availability, and plausible deniability",
+          "Gendered approach rituals serve as mutual credentialing systems where successful performance grants access to heteronormative social recognition and romantic legitimacy"
+        ],
+        "connections": [
+          "Erving Goffman's dramaturgical sociology and the presentation of self in everyday life",
+          "Pierre Bourdieu's concept of habitus and embodied cultural capital in mate selection"
+        ],
+        "thinker": {
+          "name": "Judith Butler",
+          "contribution": "Theorized gender as performative rather than expressive in 'Gender Trouble' (1990), arguing that gendered identity is constituted through the stylized repetition of acts, dissolving the distinction between the 'performer' and the 'performance' itself"
+        }
+      }
+    },
+    "thinkers": {
+      "Judith Butler": {
+        "overview": "Judith Butler's work fundamentally reframes gendered passivity not as a natural disposition but as a performatively constituted effect of regulatory norms. In 'Gender Trouble' (1990) and 'Bodies That Matter' (1993), Butler argues that the appearance of feminine passivity—including the choreographed waiting, receptivity, and stillness expected of women in romantic and sexual encounters—is produced through the repeated citation of gendered norms rather than expressing any interior essence. The 'passive' feminine body that waits to be approached is not discovering its nature but performing a script that heteronormative culture has naturalized through endless repetition. Butler draws on J.L. Austin's speech act theory and Derrida's concept of iterability to show how gendered behaviors only appear stable because they are constantly re-enacted; the choreography of approach—who moves toward whom, who initiates, who yields—is one such iterative performance that constitutes gender rather than reflecting it.\n\nCritically, Butler's account reveals the violence embedded in these choreographies. The regulatory fiction that women are 'naturally' passive in approach scenarios works to discipline bodies that deviate: women who approach too directly risk being marked as aggressive, unfeminine, or sexually suspect. In 'Undoing Gender' (2004), Butler extends this analysis to consider how the choreography of approach is also a choreography of intelligibility—those whose gendered movements don't conform to expected scripts become socially illegible or abject. The passivity expected of femininity is thus not merely a role but a condition of recognition within heteronormative frameworks. Butler's work suggests that disrupting these choreographies—through drag, through queer refusals of gendered approach norms, through bodies that move 'wrong'—can expose the contingency of what appears natural.",
+        "keyWorks": [
+          {
+            "title": "Gender Trouble: Feminism and the Subversion of Identity (1990)",
+            "relevance": "Establishes the theory of gender performativity, arguing that gendered behaviors like passivity are constituted through repeated acts rather than expressing a prior identity"
+          },
+          {
+            "title": "Bodies That Matter: On the Discursive Limits of Sex (1993)",
+            "relevance": "Addresses how regulatory norms materialize sexed bodies, including how 'passive' femininity is produced as a bodily schema through citational practices"
+          },
+          {
+            "title": "Undoing Gender (2004)",
+            "relevance": "Examines how gender norms determine social intelligibility, relevant to understanding how choreographies of approach determine who is recognizable as properly gendered"
+          }
+        ],
+        "keyArguments": [
+          "Gendered passivity is performatively constituted—produced through the repetition of normative acts—rather than being an expression of feminine nature or psychology",
+          "The choreography of who approaches whom in romantic/sexual contexts is a regulatory practice that produces and polices gender difference",
+          "Feminine 'receptivity' functions as a compulsory citation that women must perform to achieve gender intelligibility within heteronormative frameworks",
+          "Subversive repetitions—performances that cite gendered norms wrongly or excessively—can expose the constructed nature of seemingly natural approach behaviors",
+          "The binary of active/passive maps onto masculine/feminine through a heterosexual matrix that naturalizes complementary gender roles in erotic encounter"
+        ],
+        "intellectualContext": "Butler's work emerges from the intersection of post-structuralist philosophy (Foucault, Derrida), feminist theory (Beauvoir, Wittig), and psychoanalysis (Lacan, Kristeva), positioning gendered passivity as neither biological fact nor freely chosen role but as an effect of power operating through discourse and bodily practice.",
+        "connections": [
+          "Simone de Beauvoir",
+          "Michel Foucault",
+          "Monique Wittig",
+          "Erving Goffman",
+          "Sara Ahmed",
+          "Jack Halberstam"
+        ]
+      },
+      "Sherry Turkle": {
+        "overview": "Sherry Turkle's work traces a remarkable arc from technological optimism to profound ambivalence, making her one of the most important chroniclers of our evolving relationship with digital technologies. In her early work, particularly 'The Second Self' (1984) and 'Life on the Screen' (1995), Turkle approached computers and online identity with genuine curiosity about their liberating potential—the ways MUDs and virtual spaces allowed for identity experimentation and psychological exploration. She saw the computer as an 'evocative object' that served as a mirror for human self-reflection. However, her later work marks a decisive turn toward what can only be called technological melancholy. In 'Alone Together' (2011), Turkle documents how the promise of connection has yielded a 'robotic moment' in which we expect more from technology and less from each other, preferring the 'friction-free' relationships offered by devices to the demanding intimacies of human encounter.\n\nTurkle's analysis is fundamentally psychoanalytic in orientation, drawing on object relations theory to understand how technologies become transitional objects that both comfort and diminish us. Her concept of being 'alone together'—physically proximate but psychologically absent, tethered to devices rather than present to one another—has become a defining diagnosis of digital-age alienation. In 'Reclaiming Conversation' (2015), she extends this critique to argue that the flight from conversation represents a flight from the vulnerabilities and empathic demands of face-to-face encounter. The melancholy in Turkle's work is not nostalgic sentimentality but a rigorous accounting of what we have traded away: the capacity for solitude, for boredom, for the slow development of self that requires not being always connected.",
+        "keyWorks": [
+          {
+            "title": "The Second Self: Computers and the Human Spirit (1984)",
+            "relevance": "Documents early optimism about computers as 'evocative objects' for psychological self-exploration and identity formation"
+          },
+          {
+            "title": "Life on the Screen: Identity in the Age of the Internet (1995)",
+            "relevance": "Explores the utopian possibilities of online identity experimentation, treating virtual spaces as laboratories for selfhood"
+          },
+          {
+            "title": "Alone Together: Why We Expect More from Technology and Less from Each Other (2011)",
+            "relevance": "Her pivotal turn toward technological melancholy, documenting how connection technologies produce new forms of isolation and relational impoverishment"
+          },
+          {
+            "title": "Reclaiming Conversation: The Power of Talk in a Digital Age (2015)",
+            "relevance": "Argues that the erosion of face-to-face conversation threatens empathy, intimacy, and the slow processes of human development"
+          },
+          {
+            "title": "The Empathy Diaries (2021)",
+            "relevance": "Memoir that contextualizes her intellectual trajectory and her personal stake in questions of authentic human connection"
+          }
+        ],
+        "keyArguments": [
+          "Technologies are 'evocative objects' that don't just serve functions but reshape how we think about ourselves, others, and what counts as relationship",
+          "We have arrived at a 'robotic moment' where people prefer the predictability and controllability of technological interaction to the demands of human intimacy",
+          "The promise of constant connection has produced a new inability to be alone, which paradoxically undermines our capacity for genuine togetherness",
+          "Multitasking and continuous partial attention are degrading our capacity for the sustained attention that empathy and deep thought require",
+          "Children raised with devices as pacifiers are developing differently—with diminished tolerance for solitude and reduced capacities for self-reflection",
+          "The 'friction' we engineer out of relationships through technology is often precisely what makes relationships meaningful and growth-inducing"
+        ],
+        "intellectualContext": "Turkle occupies a distinctive position as a psychoanalytically-trained scholar within Science and Technology Studies (STS), bringing clinical and developmental perspectives to questions usually addressed through sociological or philosophical frameworks. Her work represents a counterpoint to both cyber-utopians like Howard Rheingold and to more purely critical theorists, grounding critique in ethnographic observation and therapeutic sensibility.",
+        "connections": [
+          "Jean Baudrillard",
+          "Donald Winnicott",
+          "Erik Erikson",
+          "Howard Rheingold",
+          "Donna Haraway",
+          "Nicholas Carr",
+          "Jonathan Crary"
+        ]
+      },
+      "Michel Foucault": {
+        "overview": "Foucault's work represents perhaps the most sustained twentieth-century philosophical investigation into how the body became an object of knowledge and a site where power operates. In 'Discipline and Punish' (1975), he traces the emergence of what he calls 'political anatomy' — the discovery that bodies could be analyzed, trained, and optimized through meticulous techniques of observation and correction. The body here is not simply biological matter but an epistemological surface upon which entire regimes of knowledge inscribe themselves. His concept of 'biopower,' developed in 'The History of Sexuality, Volume 1' (1976), extends this analysis to show how modern states came to govern through the body — managing populations via birth rates, hygiene, sexuality, and public health. Knowledge of bodies became inseparable from power over bodies.\n\nCrucially, Foucault reverses the traditional philosophical privileging of mind over body. Rather than consciousness being the ground of knowledge, he argues that historically specific bodily practices — confession, medical examination, disciplinary drill, sexual categorization — actually produce the subjects who then 'know.' The body is epistemologically prior not because it grounds truth in sensation (as empiricists claimed), but because knowledge-systems require bodies to operate upon and through. In his late lectures on 'parrhesia' and ancient practices of the self, Foucault explored how truth-telling was itself a bodily practice, requiring the physical courage to speak and the corporeal transformation of one's entire mode of existence.",
+        "keyWorks": [
+          {
+            "title": "Discipline and Punish: The Birth of the Prison (1975)",
+            "relevance": "Develops the concept of 'docile bodies' — how modern institutions (prisons, schools, hospitals, factories) create knowledge through bodily surveillance and training. The Panopticon becomes the architectural figure for how visibility of bodies produces both knowledge and subjection."
+          },
+          {
+            "title": "The History of Sexuality, Volume 1: The Will to Knowledge (1976)",
+            "relevance": "Introduces 'biopower' and shows how sexuality became the privileged site where knowledge of bodies and power over populations converged. The body's pleasures, perversions, and reproductive capacities became objects of scientific discourse."
+          },
+          {
+            "title": "The Birth of the Clinic (1963)",
+            "relevance": "Analyzes the emergence of the 'medical gaze' — how clinical observation of bodies created new epistemological frameworks. The body becomes legible, a text to be deciphered by medical knowledge."
+          },
+          {
+            "title": "The Hermeneutics of the Subject (1981-82 lectures)",
+            "relevance": "Explores ancient 'technologies of the self' where bodily practices (diet, exercise, sexual regimen) were inseparable from philosophical knowledge and self-transformation."
+          }
+        ],
+        "keyArguments": [
+          "The body is not a natural given but is produced through historically specific discursive and institutional practices — there is no 'body itself' outside power/knowledge regimes",
+          "Modern power operates not primarily through repression or ideology but through the positive production of bodily capacities, desires, and subjectivities",
+          "The human sciences (medicine, psychiatry, criminology, demography) emerged precisely through making bodies visible, measurable, and classifiable",
+          "Confession and examination — both techniques requiring bodily presence — are the primary mechanisms through which Western subjects come to 'know' themselves",
+          "Resistance to power must occur at the level of bodies and pleasures, not through appeals to a 'true' nature or consciousness supposedly beneath power's reach"
+        ],
+        "intellectualContext": "Foucault's approach emerged from and against phenomenology (particularly Merleau-Ponty's embodied perception), structuralism's erasure of the body, and Marxism's privileging of economic relations over corporeal ones. His work opened the field now called 'body studies' and fundamentally shaped feminist theory, disability studies, and critical race theory's attention to how bodies are differentially produced and governed.",
+        "connections": [
+          "Maurice Merleau-Ponty",
+          "Georges Canguilhem",
+          "Friedrich Nietzsche",
+          "Judith Butler",
+          "Giorgio Agamben"
+        ]
+      },
+      "Pierre Bourdieu": {
+        "overview": "Pierre Bourdieu's analysis of gendered passivity centers on his concept of 'masculine domination,' most fully elaborated in his 1998 work of that title. Bourdieu argued that the binary opposition between male activity and female passivity is not natural but is produced through what he called 'symbolic violence' — a form of domination that is misrecognized by both dominators and dominated as the natural order of things. The choreography of romantic approach, wherein men initiate and women wait to be chosen, exemplifies what Bourdieu termed the 'somatization of social relations': gender hierarchy becomes literally inscribed in bodily hexis, in how men and women hold themselves, move through space, and orient toward one another. Women learn to occupy space modestly, to wait, to be looked at rather than to look desirously — dispositions that feel like personal preference but are in fact the habitus of the dominated.\n\nCrucially, Bourdieu drew on his ethnographic work among the Kabyle of Algeria to show how spatial organization and ritual practice produce gendered bodies. The division between the public/male sphere of approach and initiative versus the domestic/female sphere of receptivity and enclosure is maintained through countless micro-practices that escape conscious reflection. This is why, for Bourdieu, feminist consciousness-raising alone cannot undo gendered passivity — the dispositions are pre-reflexive, lodged in the body's immediate responses. The woman who feels 'unable' to approach a man she desires is experiencing not false consciousness but the genuine operation of a habitus shaped by structural domination.\n\nBourdieu was particularly interested in how sexual and romantic markets reproduce class distinctions through what appears to be free choice. The choreography of approach — who waits, who moves, who speaks first — is simultaneously a gendered and classed performance, with working-class masculinity often marked by more overt forms of pursuit while bourgeois courtship codes obscure initiative through elaborate rituals of apparent mutuality.",
+        "keyWorks": [
+          {
+            "title": "Masculine Domination (La Domination masculine, 1998)",
+            "relevance": "His systematic treatment of how gender hierarchy is reproduced through bodily practice, symbolic violence, and the naturalization of male activity/female passivity"
+          },
+          {
+            "title": "Outline of a Theory of Practice (1972)",
+            "relevance": "Introduces the concepts of habitus and bodily hexis through Kabyle ethnography, showing how gendered spatial organization produces gendered dispositions"
+          },
+          {
+            "title": "Distinction: A Social Critique of the Judgement of Taste (1979)",
+            "relevance": "Analyzes how romantic and sexual 'tastes' — including preferences for active or passive roles — are class-inflected and reproduce social hierarchies"
+          },
+          {
+            "title": "The Logic of Practice (1980)",
+            "relevance": "Elaborates how practical sense operates below conscious intention, explaining why gendered choreographies feel natural rather than imposed"
+          }
+        ],
+        "keyArguments": [
+          "Gendered passivity is a form of 'symbolic violence' — domination that is misrecognized as natural by both men and women, making it resistant to purely cognitive critique",
+          "The male/active vs. female/passive binary is inscribed in 'bodily hexis' — habitual postures, gestures, and orientations that feel like one's own inclinations rather than social impositions",
+          "Romantic markets operate as fields where gendered and classed capitals are exchanged; the choreography of approach reflects and reproduces these unequal distributions",
+          "The 'libido dominandi' (desire to dominate) in men and 'libido dominandi inversa' (desire to be dominated, or to attract domination) in women are not natural drives but products of differential socialization",
+          "True transformation of gendered approach patterns requires not just ideological change but transformation of the institutions (family, school, media) that produce gendered habitus"
+        ],
+        "intellectualContext": "Bourdieu's work on gendered passivity intervenes in feminist debates by offering a non-voluntarist account of gender reproduction — against both biological essentialism and purely discursive constructionism. His framework has been both embraced for its explanatory power regarding the durability of gender norms and criticized by feminists like Judith Butler for undertheorizing resistance and change.",
+        "connections": [
+          "Simone de Beauvoir",
+          "Judith Butler",
+          "Erving Goffman",
+          "Marcel Mauss",
+          "Michel Foucault",
+          "Toril Moi"
+        ]
+      },
+      "Simone de Beauvoir": {
+        "overview": "Simone de Beauvoir's analysis in 'The Second Sex' (1949) provides the foundational philosophical framework for understanding gendered passivity not as biological destiny but as constructed situation. Her famous declaration 'One is not born, but rather becomes, a woman' directly addresses how femininity is choreographed through social scripts that position women as the passive recipients of male action. De Beauvoir argued that woman is constituted as 'the Other' to man's 'Subject,' a structure that manifests spatially and kinetically: man acts, approaches, initiates, while woman waits, is approached, responds. This is not mere social convention but an existential condition—woman is denied transcendence (the active projection toward future possibilities) and confined to immanence (static being-in-itself).\n\nDe Beauvoir meticulously documented how this passivity is inscribed through childhood socialization, erotic initiation, and the institution of marriage. In her chapters on 'The Young Girl' and 'Sexual Initiation,' she describes how women learn to experience their bodies as objects-for-others rather than vehicles of agency. The woman learns to make herself prey, to wait, to attract rather than pursue. This choreography extends to the phenomenology of sexual experience itself: de Beauvoir controversially argued that even female sexual pleasure is often structured around passivity, around 'being taken,' which she viewed with considerable ambivalence as both genuine erotic possibility and symptom of oppression.\n\nCrucially, de Beauvoir insisted this arrangement harms both parties but in asymmetrical ways. The man who approaches performs a kind of freedom, but it is a freedom premised on the unfreedom of the Other. Her analysis influenced subsequent feminist work on the politics of space, movement, and bodily comportment, from Iris Marion Young's phenomenology of feminine motility to contemporary discussions of consent and sexual scripts.",
+        "keyWorks": [
+          {
+            "title": "The Second Sex (Le Deuxième Sexe), 1949",
+            "relevance": "The foundational text analyzing how femininity is constructed through imposed passivity, particularly in sections on childhood formation, sexual initiation, and married life where the choreography of approach is explicitly theorized"
+          },
+          {
+            "title": "Must We Burn Sade?, 1951-52",
+            "relevance": "Explores the erotics of domination and submission, examining how Sade's work reveals the constructed nature of sexual scripts and the philosophical implications of erotic passivity and activity"
+          },
+          {
+            "title": "The Ethics of Ambiguity, 1947",
+            "relevance": "Establishes her existentialist ethics of freedom and situation, providing the philosophical groundwork for understanding how social position constrains authentic self-determination"
+          }
+        ],
+        "keyArguments": [
+          "Feminine passivity is not natural but produced through what she calls 'situation'—the totality of social, economic, and cultural forces that construct woman as Other",
+          "The choreography of courtship reflects deeper metaphysical structures: man is Subject/transcendence while woman is Object/immanence, a dualism that shapes all heterosexual encounter",
+          "Women are taught to experience their bodies as spectacle rather than instrument, leading to a 'double consciousness' in erotic situations where they observe themselves being observed",
+          "Sexual initiation typically confirms rather than liberates women from passivity, as the structure of 'being taken' reinforces object-status even in pleasure",
+          "Authentic mutual recognition in love requires the abolition of the Subject/Other hierarchy, which means restructuring not just attitudes but the material conditions that produce gendered approach patterns"
+        ],
+        "intellectualContext": "De Beauvoir synthesized Hegelian master-slave dialectics, Sartrean existentialism, and Marxist materialism to create the first systematic philosophical analysis of gender as constructed situation. Her work inaugurated 'second-wave' feminism's central insight that the personal is political and that bodily comportment itself is ideologically structured.",
+        "connections": [
+          "Iris Marion Young",
+          "Judith Butler",
+          "Sandra Bartky",
+          "Frantz Fanon",
+          "Maurice Merleau-Ponty"
+        ]
+      },
+      "Laura Kipnis": {
+        "overview": "Laura Kipnis has consistently interrogated the scripts governing heterosexual courtship, arguing that contemporary feminism has paradoxically reinforced rather than dismantled traditional feminine passivity. In her controversial 2017 work 'Unwanted Advances: Sexual Paranoia Comes to Campus,' Kipnis contends that Title IX culture and campus sexual misconduct frameworks have institutionalized a model of female sexuality defined by vulnerability, receptivity, and the need for protection—effectively codifying the very gender asymmetries feminism ostensibly opposes. She argues that the 'choreography of approach' remains structured around male initiation and female gatekeeping, but that this arrangement is now enforced through administrative apparatus rather than challenged as a site of gender inequality.\n\nKipnis's earlier work 'Against Love: A Polemic' (2003) laid groundwork for this critique by examining how romantic conventions discipline desire into predictable, gendered patterns. She treats the rituals of pursuit and surrender not as natural expressions of sexuality but as ideological formations that serve particular social functions—maintaining couple-form domesticity and regulating erotic possibility. Her provocative stance is that women's investment in being approached rather than approaching reflects internalized constraints that feminism has failed to adequately theorize, preferring instead to manage male behavior rather than expand female sexual agency.\n\nCrucially, Kipnis distinguishes her position from conservative nostalgia: she doesn't advocate returning to pre-feminist arrangements but rather criticizes what she sees as feminism's accommodation to existing gender scripts. Her argument is that by focusing on consent protocols and harassment definitions, contemporary gender politics has accepted the premise that women are fundamentally reactive sexual subjects whose role is to permit or refuse male advances, rather than reimagining the choreography entirely.",
+        "keyWorks": [
+          {
+            "title": "Unwanted Advances: Sexual Paranoia Comes to Campus (2017)",
+            "relevance": "Directly addresses how institutional responses to sexual misconduct have codified gendered passivity, treating women as vulnerable subjects requiring protection from male approach rather than as agents capable of initiating or navigating sexual encounters"
+          },
+          {
+            "title": "Against Love: A Polemic (2003)",
+            "relevance": "Analyzes romantic love as an ideological system that disciplines erotic life into gendered patterns, including the conventions of pursuit and receptivity"
+          },
+          {
+            "title": "The Female Thing: Dirt, Envy, Sex, Vulnerability (2006)",
+            "relevance": "Explores female ambivalence about vulnerability and power, arguing that women remain invested in narratives of feminine fragility that constrain sexual agency"
+          },
+          {
+            "title": "'Sexual Paranoia Strikes Academe' (Chronicle of Higher Education, 2015)",
+            "relevance": "The essay that sparked her Title IX investigation, arguing that panic about professor-student relations reflects infantilizing assumptions about female students' capacity for agency"
+          }
+        ],
+        "keyArguments": [
+          "Contemporary feminism has institutionalized rather than challenged the passive-receptive model of female sexuality by focusing on regulating male approach rather than expanding female initiative",
+          "Consent frameworks presuppose and reinforce gender asymmetry: they assume men propose and women dispose, codifying the choreography they claim to reform",
+          "The cultural emphasis on female vulnerability serves regulatory functions, producing subjects who require institutional protection rather than claiming erotic autonomy",
+          "Women's ambivalence about relinquishing the 'approached' position reflects genuine psychic investments that feminism must confront rather than deny",
+          "Campus sexual politics has created what Kipnis calls 'sexual paranoia'—a climate where heterosexual approach itself becomes suspect, paradoxically making genuine sexual agency harder to claim"
+        ],
+        "intellectualContext": "Kipnis writes from within a tradition of feminist cultural criticism indebted to psychoanalysis and ideology critique, sharing terrain with critics like Camille Paglia and Katie Roiphe who challenged what they saw as victim feminism, while drawing more substantively on Frankfurt School approaches to the regulation of desire and the work of theorists like Michel Foucault on sexuality as a domain of power/knowledge.",
+        "connections": [
+          "Camille Paglia",
+          "Katie Roiphe",
+          "Catharine MacKinnon",
+          "Michel Foucault",
+          "Judith Butler",
+          "Janet Halley"
+        ]
+      }
+    }
+  }
+}

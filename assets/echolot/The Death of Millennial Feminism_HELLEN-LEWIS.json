@@ -1,0 +1,1196 @@
+{
+  "passages": [
+    {
+      "text": "Lindy west is the most successful feminist writer of her (and my) generation.",
+      "weight": 0.6,
+      "reason": "Strong declarative claim that establishes stakes and the author's generational positioning, though 'most successful' is asserted rather than argued."
+    },
+    {
+      "text": "In her pomp at Jezebel, she mastered both viral takedowns—sorry, Love Actually—and confessional writing.",
+      "weight": 0.7,
+      "reason": "Efficiently maps West's dual modes with a characteristic parenthetical joke that demonstrates rather than describes the takedown style."
+    },
+    {
+      "text": "She embraced adjectives that were meant to demean her: loud, fat, shrill.",
+      "weight": 0.5,
+      "reason": "Standard biographical summary, though the rhythmic list has some rhetorical force."
+    },
+    {
+      "text": "When Lindy shouted, women listened.",
+      "weight": 0.4,
+      "reason": "Generic admiring coda that could apply to any influential writer."
+    },
+    {
+      "text": "That background is what makes the publication of her new memoir, Adult Braces, such a cultural moment.",
+      "weight": 0.4,
+      "reason": "Transitional sentence establishing the review's occasion."
+    },
+    {
+      "text": "Adult Braces is many things: a paean to the varied landscapes of America, an advert for #vanlife, a reminder to be grateful that your partner hasn't talked you into a throuple with a much thinner woman.",
+      "weight": 0.85,
+      "reason": "Brilliantly constructed sentence where the list's escalation from anodyne to devastating mimics the book's own structure of revelation. 'Much thinner' lands with precision."
+    },
+    {
+      "text": "It is also the tombstone for Millennial Feminism—that swirling brew of Media Twitter, blog snark, the Great Awokening, whaling on Lena Dunham, fat positivity, and boring straight people identifying as queer through accounting tricks.",
+      "weight": 0.9,
+      "reason": "The essay's central thesis articulated with memorable phrasing. 'Accounting tricks' is a devastating coinage that crystallizes a critique of identity as credential."
+    },
+    {
+      "text": "To read Lindy West is to gaze backwards in time, to an era when it was acceptable to write \"welp!\" in copy.",
+      "weight": 0.75,
+      "reason": "Temporal distancing achieved through a precise stylistic detail—the punctuation mark as period artifact."
+    },
+    {
+      "text": "West lived the Millennial writer's dream. She rose from blogging for the Seattle alt-weekly The Stranger to a similar job at the new media darling Jezebel, and went on to write columns for legacy outlets such as The Guardian.",
+      "weight": 0.4,
+      "reason": "Necessary biographical scaffolding, competently executed."
+    },
+    {
+      "text": "On the side, she published a New York Times best-selling memoir, Shrill, and turned it into a television show that ran for three seasons.",
+      "weight": 0.4,
+      "reason": "Continuation of biographical summary establishing West's success."
+    },
+    {
+      "text": "She left Twitter after being bombarded with abuse but remained unbowed.",
+      "weight": 0.5,
+      "reason": "Sets up the authorized narrative that the essay will later complicate."
+    },
+    {
+      "text": "Sure, #MeToo was a witch-hunt, she wrote in the Times: \"I'm a Witch and I'm Hunting You.\"",
+      "weight": 0.7,
+      "reason": "West's original line is genuinely good, and Lewis deploys it fairly to show what made her effective."
+    },
+    {
+      "text": "There was even a fairy-tale ending, with a handsome musician named Ahamefule Oluo who loved her just as she was.",
+      "weight": 0.6,
+      "reason": "The fairy-tale framing is deliberate setup for later disenchantment."
+    },
+    {
+      "text": "\"My wedding was perfect,\" she wrote in 2015, \"and I was fat as hell the whole time.\"",
+      "weight": 0.65,
+      "reason": "Direct quotation that captures West's voice and the fat-positive triumphalism the essay will later critique."
+    },
+    {
+      "text": "Can women have it all? It looked like Lindy West could.",
+      "weight": 0.55,
+      "reason": "Rhetorical setup using a feminist cliché, intentionally ironized."
+    },
+    {
+      "text": "In light of this, Adult Braces makes two big claims.",
+      "weight": 0.3,
+      "reason": "Structural signpost, pure scaffolding."
+    },
+    {
+      "text": "The first is that quite a lot of the above story—the Authorized Version of the Life of Lindy West—was a buffed-up version of the truth.",
+      "weight": 0.75,
+      "reason": "'Authorized Version' (with its biblical echo) and 'buffed-up' economically frame the gap between public narrative and private reality."
+    },
+    {
+      "text": "Getting death threats was not character-building, not some little online brouhaha, but psychologically disturbing in a way that spilled over into her offline life.",
+      "weight": 0.7,
+      "reason": "Genuinely sympathetic register that complicates the essay's critical stance."
+    },
+    {
+      "text": "(\"The trolling was so extreme that Monica Lewinsky reached out,\" she writes.)",
+      "weight": 0.6,
+      "reason": "The Lewinsky detail is both absurd and genuinely poignant—a footnote that carries real weight."
+    },
+    {
+      "text": "She felt like an outsider on Shrill, reduced to hearing other writers discuss whether her (real) dad's death was too much of a downer to include in the series.",
+      "weight": 0.7,
+      "reason": "Devastating detail about creative dispossession—one's own grief judged for narrative convenience."
+    },
+    {
+      "text": "Her fatness wasn't only a joyful expression of her appetites; instead she has now realized that \"I am at my biggest when I am at my saddest.\"",
+      "weight": 0.85,
+      "reason": "The central confession that undoes the fat-positive narrative. Lewis handles it without gloating."
+    },
+    {
+      "text": "Even her relationship wasn't all that it seemed.",
+      "weight": 0.3,
+      "reason": "Transitional sentence."
+    },
+    {
+      "text": "In her 2019 essay collection, The Witches Are Coming, she had written that she and Oluo—her \"best friend\" and a \"once in a generation\" musical talent—had a \"dawn ritual\" where they lay in bed talking for hours.",
+      "weight": 0.6,
+      "reason": "Establishes the idealized narrative that the next passage will demolish."
+    },
+    {
+      "text": "In Adult Braces, she adds that \"what I omitted was that we'd only developed that 'ritual' to mitigate a toxic pattern we'd been stuck in for years: I'd wake up anxious, I'd vomit my anxiety on Aham, he'd snap at me for triggering his anxiety, I'd feel alone and unsupported, I'd stare at him with tears in my eyes until he had a panic attack, he'd zone out for the rest of the day and not listen to a word I said.\"",
+      "weight": 0.9,
+      "reason": "The extended quotation is devastating in its specificity. Lewis lets West's own words do the damage."
+    },
+    {
+      "text": "As it offers a revisionist history of West's 2010s, Adult Braces makes another grand claim: that West is now polyamorous and lovin' it.",
+      "weight": 0.65,
+      "reason": "'Lovin' it' is a pitch-perfect deployment of ironic register."
+    },
+    {
+      "text": "Yes, she might have been upset when a fan texted her with the news that Oluo was out in public kissing another woman.",
+      "weight": 0.7,
+      "reason": "The detail of learning via fan text is humiliating in a way that 'polyamorous and lovin' it' cannot paper over."
+    },
+    {
+      "text": "(Even then, she admits halfway through the book, that wasn't the whole truth: \"I told you Aham was secretly seeing one woman in 2019. He was actually seeing two.\")",
+      "weight": 0.8,
+      "reason": "The parenthetical placement and the book's own structural dishonesty become the point."
+    },
+    {
+      "text": "But really, she absolutely adores her and Oluo's now-mutual girlfriend, Roya, to the extent that through sheer force of will, she has become bisexual.",
+      "weight": 0.85,
+      "reason": "'Through sheer force of will' is doing enormous critical work—it captures the essay's skepticism without stating it outright."
+    },
+    {
+      "text": "It only took driving a van from Seattle to the Florida Keys and back, while also undergoing cosmetic dentistry, to realize this.",
+      "weight": 0.75,
+      "reason": "The juxtaposition of geographic epic and dental work is absurdist deflation."
+    },
+    {
+      "text": "RECOMMENDED READING\nFeet\nWhy Your Leisure Time Is in Danger\nKRZYSZTOF PELC\n\nA battered copy of 'The Macquarie Concise Dictionary'\nThe 'H' In IMHO Does Not Mean Humble or Honest\nROBINSON MEYER\n\nIllustration of an electric-vehicle charging station made of gold\nThe Inconvenient Truth About Electric Vehicles\nANDREW MOSEMAN",
+      "weight": 0,
+      "reason": "Embedded advertising/navigation artifacts, not part of the essay's argument."
+    },
+    {
+      "text": "When I read Adult Braces, my instinctive reaction was: I don't believe you.",
+      "weight": 0.9,
+      "reason": "The essay's pivot point—the critic's voice becomes explicit and evaluative. The short sentence has rhetorical force."
+    },
+    {
+      "text": "To me, it seemed obvious that Oluo, who is mixed race, had successfully used West's desire to be progressive against her: \"He believed that monogamy was, at its root, a system of ownership. I had to admit that perhaps I didn't feel it as keenly, as a white person.\"",
+      "weight": 0.95,
+      "reason": "The quoted passage is extraordinary evidence—West's own words reveal the mechanism of ideological manipulation."
+    },
+    {
+      "text": "Oluo had also rebranded himself as a \"non-binary he/they,\" perhaps to shrug off any suggestion that he was acting like every harem-patrolling patriarch in history.",
+      "weight": 0.85,
+      "reason": "'Rebranded' and 'harem-patrolling patriarch' are pointed, but the argument is clear: identity categories as strategic cover."
+    },
+    {
+      "text": "Now, I know plenty of people who have come to a different understanding of their sexuality as adults—mostly Later-Life Lesbians, or LLLs—but it seems an unlikely coincidence that the first woman West has ever been attracted to was already her husband's girlfriend.",
+      "weight": 0.8,
+      "reason": "The parenthetical acronym is characteristic Lewis wit, but the point is substantive skepticism about convenient coincidence."
+    },
+    {
+      "text": "Not least when the book includes this line: \"Being cool about polyamory felt like a growing imperative in progressive circles.\"",
+      "weight": 0.9,
+      "reason": "West's own confession of social pressure becomes Lewis's evidence. The self-incrimination is complete."
+    },
+    {
+      "text": "Read: The horseshoe theory of polyamory",
+      "weight": 0,
+      "reason": "Editorial hyperlink, not part of the essay's argument."
+    },
+    {
+      "text": "The reaction to the book has been fascinating, by which I mean that basically no one else believes West's account of her polyamorous relationship either.",
+      "weight": 0.75,
+      "reason": "The 'by which I mean' construction is a characteristic move—defining 'fascinating' as universal disbelief."
+    },
+    {
+      "text": "This discourse has become so overwhelming that in a recent Substack post, West expressed annoyance and defensiveness that anyone would question the latest version of her story: \"My life isn't subject to public audit. I already gave you what I wanted to give you.\"",
+      "weight": 0.8,
+      "reason": "West's defensive response becomes further evidence; 'latest version' does quiet work."
+    },
+    {
+      "text": "This might be true, although I would say again that if you don't want people picking over your personal life, avoid writing a memoir.",
+      "weight": 0.7,
+      "reason": "Dry common sense, effectively deployed."
+    },
+    {
+      "text": "Nonetheless, I do feel great sympathy for West.",
+      "weight": 0.5,
+      "reason": "Register shift toward genuine empathy that complicates the critique."
+    },
+    {
+      "text": "How was she to know that the great omertà of Millennial Feminism—that we had to take whatever people said about their life stories at face value—had broken?",
+      "weight": 0.9,
+      "reason": "'Omertà' is inspired—it casts the movement's epistemic norms as a code of silence, with all the mafia resonances."
+    },
+    {
+      "text": "Over the past half decade, our unchallenged deference to people's own declarations about their lives has collapsed.",
+      "weight": 0.85,
+      "reason": "Clear articulation of the epistemological shift the essay is tracking."
+    },
+    {
+      "text": "We saw too many flimsy or obviously politicized accusations sneak under the wire of \"Believe women.\"",
+      "weight": 0.75,
+      "reason": "Direct naming of the slogan's corruption."
+    },
+    {
+      "text": "Just think of Tara Reade, whose unconvincing claims of sexual assault against Joe Biden were seized on by Republicans, and who announced that she had defected to Russia in 2023.",
+      "weight": 0.7,
+      "reason": "Specific example, though 'defected to Russia' is doing heavy lifting as discrediting detail."
+    },
+    {
+      "text": "We have watched as former icons of body positivity shot themselves up with GLP-1s at the first opportunity—suggesting that they did not, in fact, feel happy and healthy at any size.",
+      "weight": 0.85,
+      "reason": "'Shot themselves up' is slightly loaded, but the argument is clear: revealed preferences matter."
+    },
+    {
+      "text": "Some of them, like Lizzo, maintain that they only tried GLP-1s, but have actually lost weight through \"mind-over-matter.\" (If you believe that, I've got a crystal flute to sell you.)",
+      "weight": 0.6,
+      "reason": "The crystal flute callback is an in-joke that rewards readers who follow celebrity news; slightly cheap."
+    },
+    {
+      "text": "The debate around West's book has focused almost exclusively on litigating the happiness of her relationship, but Adult Braces offers another example of the collapse of self-identification.",
+      "weight": 0.7,
+      "reason": "Pivot to ADHD section, framed as part of the same epistemological crisis."
+    },
+    {
+      "text": "At one point, her therapist, Judith, suggests that she might have ADHD.",
+      "weight": 0.3,
+      "reason": "Setup for the ADHD passage."
+    },
+    {
+      "text": "West is skeptical, but she has always been disorganized, though high-achieving, and figures: Why not get a prescription for stimulants?",
+      "weight": 0.55,
+      "reason": "'Why not get a prescription for stimulants?' captures a particular casualness about diagnosis."
+    },
+    {
+      "text": "Sadly, her health provider has other ideas.",
+      "weight": 0.4,
+      "reason": "Transitional sentence with light irony."
+    },
+    {
+      "text": "Dr. Buzzkill tells West that she will need to speak with her mother, because (as the DSM-5 states) ADHD is a disorder that is present from childhood.",
+      "weight": 0.6,
+      "reason": "'Dr. Buzzkill' is editorially loaded, but the DSM-5 citation grounds the point."
+    },
+    {
+      "text": "\"I should have said no,\" West writes. \"I was nearly forty years old at this point. My word on my own life should be sufficient, and under no circumstances should a medical professional need to call my mommy!\"",
+      "weight": 0.9,
+      "reason": "The key quotation that crystallizes the self-identification epistemology the essay critiques."
+    },
+    {
+      "text": "My word on my own life should be sufficient—there it is.",
+      "weight": 0.95,
+      "reason": "The essay's analytical method in miniature: isolating a phrase and declaring it the thesis. Highly effective."
+    },
+    {
+      "text": "This, to put it bluntly, is not how medical diagnoses work, or I would have had a brain tumor 15 times so far.",
+      "weight": 0.8,
+      "reason": "The self-deprecating joke grounds the critique in common sense."
+    },
+    {
+      "text": "But it is the Millennial mantra—I am the captain of my ship, the author of my life, the protagonist of reality.",
+      "weight": 0.85,
+      "reason": "The triple formulation captures the narcissism critique with rhythmic force."
+    },
+    {
+      "text": "Incidentally, this is the same logic that uncritically affirms young children's assertions that they are the opposite sex.",
+      "weight": 0.8,
+      "reason": "The pivot to trans issues is made through the 'self-identification' frame rather than direct attack—structurally necessary but politically charged."
+    },
+    {
+      "text": "That position is also part of the progressive package endorsed by West, despite her writing this about GLP-1 prescriptions for adolescents: \"Wegovy has been approved for children as young as twelve, when we don't even know the long-term physical effects, let alone the mental ones.\"",
+      "weight": 0.85,
+      "reason": "The contradiction is allowed to speak for itself—West's own logic applied inconsistently."
+    },
+    {
+      "text": "Wow, sounds like we should be very careful about powerful, life-altering drugs and probably not accuse anyone who has questions about them of secretly wanting chubby kids to die.",
+      "weight": 0.7,
+      "reason": "The ventriloquism is pointed but slightly labored."
+    },
+    {
+      "text": "The interesting question is why West craved an ADHD diagnosis so badly—apart, presumably, from access to the delicious fruits of Big Pharma.",
+      "weight": 0.65,
+      "reason": "'Delicious fruits' is mild snark; the genuine question follows."
+    },
+    {
+      "text": "\"When Judith introduced the notion I might have ADHD, a weight of shame I didn't even know I carried was vaporized,\" she writes.",
+      "weight": 0.75,
+      "reason": "The quotation reveals the psychological function of diagnosis as absolution."
+    },
+    {
+      "text": "To me, this is a very telling remark about the milieu in which West has found herself.",
+      "weight": 0.6,
+      "reason": "Framing sentence."
+    },
+    {
+      "text": "Perhaps the greatest hallmark of Millennial Feminism was how harshly it treated women.",
+      "weight": 0.9,
+      "reason": "Paradoxical formulation that captures the essay's central irony—a feminism that punished women."
+    },
+    {
+      "text": "We were the ones who were supposed to give up our boundaries, rewrite our sexualities, and defenestrate our heroines.",
+      "weight": 0.85,
+      "reason": "The list escalates effectively; 'defenestrate' is vivid and specific."
+    },
+    {
+      "text": "(Oh, so you admire the suffragists for passing the Nineteenth Amendment? Incorrect, they were \"white feminists.\")",
+      "weight": 0.75,
+      "reason": "The ventriloquized dismissal captures a real rhetorical pattern."
+    },
+    {
+      "text": "And if we were ever fallible, we were supposed to be very, very ashamed.",
+      "weight": 0.7,
+      "reason": "The repeated 'very' captures the exhausting intensity of the shame culture."
+    },
+    {
+      "text": "This is why so many women who considered themselves left-wing—myself included—eventually parted ways with Millennial Feminism.",
+      "weight": 0.65,
+      "reason": "Personal positioning that grounds the critique in experience."
+    },
+    {
+      "text": "At the beginning, the movement felt intoxicating and liberating, but it soon became clear that sticking with Millennial Feminism would have required submitting ourselves to a voluntary lobotomy.",
+      "weight": 0.8,
+      "reason": "'Voluntary lobotomy' is a strong image, though slightly hyperbolic."
+    },
+    {
+      "text": "After all, Lindy West essentially did.",
+      "weight": 0.7,
+      "reason": "The pivot back to West completes the structural loop."
+    },
+    {
+      "text": "The entire ADHD passage in Adult Braces shows a naturally funny writer wrestling with the injunction that huge swaths of life are exempt from even the mildest mockery.",
+      "weight": 0.85,
+      "reason": "Sympathetic reading that identifies the cost of the movement's humorlessness to its practitioners."
+    },
+    {
+      "text": "She concedes that other people might be part of what she calls the \"social media ADHD self-diagnosis boom\" with behavior \"that frays the edges of credibility (not everything can be because of your ADHD, babe!)\".",
+      "weight": 0.7,
+      "reason": "West's own skepticism of others but not herself."
+    },
+    {
+      "text": "But of course this could not apply to her.",
+      "weight": 0.65,
+      "reason": "Dry observation of the exceptionalism."
+    },
+    {
+      "text": "As an aside, it appears that West has learned to manage her disorganization the same way that many men do: She now has a wife.",
+      "weight": 0.9,
+      "reason": "Devastating punchline that reframes the throuple as domestic labor arrangement. Genuinely funny and substantive."
+    },
+    {
+      "text": "In her post defending their relationship, she notes that Roya is excellent at \"watering plants,\" obtaining pet insurance, and \"send[ing] calendar invites.\"",
+      "weight": 0.8,
+      "reason": "The quotations speak for themselves—the mundane specificity of the 'wife' role."
+    },
+    {
+      "text": "For me, writing conduct manuals—that is, instructing readers on the latest points of political etiquette—was no way to live, and both the style and content of my writing has changed over the past decade.",
+      "weight": 0.7,
+      "reason": "Personal reflection that positions the author as having made a different choice."
+    },
+    {
+      "text": "One of the headiest things about Adult Braces is how West's prose style was pickled in the mid-2010s, so her use of caps lock and exclamation marks acted on me as a powerful Proustian madeleine.",
+      "weight": 0.85,
+      "reason": "'Pickled' and 'Proustian madeleine' in the same sentence about caps lock is exactly the right register."
+    },
+    {
+      "text": "Please enjoy this dispatch from Savannah, Georgia, once West discovers that the composer of \"Jingle Bells\" also served in the Confederate Army: \"James L. Pierpont was a little bitch, and I'm GLAD he got into a drifted bank and I'm GLAD he got upsot, tbh! More like Shidnight in the Shartin' of Poop and Peepee!!!!!!!!\"",
+      "weight": 0.75,
+      "reason": "The extended quotation is allowed to be its own argument—the style speaks for itself."
+    },
+    {
+      "text": "You can trace the exact moment that West decided she wanted to remain a progressive in good standing more than she wanted to take the piss.",
+      "weight": 0.9,
+      "reason": "Key thesis about the tradeoff between ideological belonging and intellectual freedom."
+    },
+    {
+      "text": "It happened right after she was brutalized by the social-media backlash to her take-no-prisoners blogging persona at Jezebel.",
+      "weight": 0.7,
+      "reason": "Causal claim linking abuse to ideological retreat."
+    },
+    {
+      "text": "\"It turns out that having thousands of people make fun of you and threaten to rape and murder you can make you feel unsafe in certain spaces for way longer than you expect,\" she writes of this period in Adult Braces.",
+      "weight": 0.75,
+      "reason": "Genuine sympathy for the real cost of online abuse."
+    },
+    {
+      "text": "Much like the liberals driven into the arms of MAGA by a brush with cancellation, West had a taste of vicious misogynistic backlash from internet strangers and retreated into the progressive community of the Pacific Northwest.",
+      "weight": 0.8,
+      "reason": "Structural comparison that illuminates both reactions as trauma responses."
+    },
+    {
+      "text": "She went from comparing Hooters to a slavery-themed restaurant in 2009 to having her stand-in character in the TV series Shrill, Annie, get educated by strippers that their work was actually very empowering.",
+      "weight": 0.85,
+      "reason": "Specific textual evidence of the ideological shift."
+    },
+    {
+      "text": "Read: The end of Hooters",
+      "weight": 0,
+      "reason": "Editorial hyperlink."
+    },
+    {
+      "text": "West herself acknowledged the shift in 2016, although she attributed it to \"learning to be a socially responsible person.\"",
+      "weight": 0.7,
+      "reason": "West's own framing, which Lewis implicitly contests."
+    },
+    {
+      "text": "She added: \"Yeah, please don't read anything of mine from before 2014.\"",
+      "weight": 0.8,
+      "reason": "The quotation reveals embarrassment about her pre-conversion self."
+    },
+    {
+      "text": "Of course, it's one thing to set rigid and unforgiving rules of human conduct. It's quite another to expect anyone to live by them.",
+      "weight": 0.85,
+      "reason": "Aphoristic formulation of the essay's central critique."
+    },
+    {
+      "text": "What killed Millennial Feminism was the gap between what its high priestesses demanded and what they were able to endure themselves.",
+      "weight": 0.9,
+      "reason": "Thesis statement with 'high priestesses' adding a religious dimension to the movement's self-conception."
+    },
+    {
+      "text": "If you insist that accepting polyamory is the price of being a good person, and then write a book about your throuple where the front cover shows you with mascara-streaked tears running down your face, people will spot the dissonance.",
+      "weight": 0.95,
+      "reason": "The cover detail is new information deployed for maximum rhetorical effect—the visual evidence of suffering."
+    },
+    {
+      "text": "Similarly, West's body positivity required her to be superhuman—to be, unlike every other person on the planet, entirely unaffected by waves of strangers criticizing her weight.",
+      "weight": 0.85,
+      "reason": "Sympathetic reframing of the impossible demands."
+    },
+    {
+      "text": "Her fans demanded that she be permanently fat and permanently happy, and guilt-tripped her for any deviation.",
+      "weight": 0.8,
+      "reason": "The double bind made explicit."
+    },
+    {
+      "text": "\"Sometimes, when I am doing better and can find the will to cook and think and move and live, I get smaller,\" she writes in Adult Braces.",
+      "weight": 0.85,
+      "reason": "The quotation is genuinely moving—weight loss as side effect of wellness."
+    },
+    {
+      "text": "\"Once, when I posted a selfie on the far side of a particularly epic depression, I received this comment from a stranger: 'Can we not watch another fat positive body shrink?'\"",
+      "weight": 0.9,
+      "reason": "The cruelty disguised as politics—a stranger policing her recovery."
+    },
+    {
+      "text": "As someone with an overfamiliar relationship with the biscuit tin myself, I see 2010s fat activism as an understandable reaction by larger people to being attacked for having an (at the time) incurable metabolic disease.",
+      "weight": 0.8,
+      "reason": "Personal disclosure and sympathetic framing of the movement's origins."
+    },
+    {
+      "text": "It's not a betrayal to want to be cured of an illness: We don't think statins are for the weak, or that people with high blood pressure just need to learn self-control.",
+      "weight": 0.85,
+      "reason": "Medical analogy that reframes weight loss as healthcare rather than betrayal."
+    },
+    {
+      "text": "Yet both sides of the weight-loss debate became attached to impossibly doctrinaire positions.",
+      "weight": 0.7,
+      "reason": "Balanced framing that critiques both camps."
+    },
+    {
+      "text": "One side argued that no one could possibly be fat and happy, the other that no one was allowed to be unhappy about being fat.",
+      "weight": 0.8,
+      "reason": "Parallel construction that captures the mutual impossibility."
+    },
+    {
+      "text": "In 2017, West interviewed another icon of Millennial Feminism, Roxane Gay, and told her, \"It is important to talk about the fact that weight-loss surgery is dangerous, that people die. It's barbaric that so many people feel pressured to have this surgery that can kill them.\"",
+      "weight": 0.8,
+      "reason": "Setup for the reversal."
+    },
+    {
+      "text": "Gay agreed, describing the treatment as driven by fatphobia, a \"surgery to completely rearrange my body for the rest of my life, and I'm going to be nutrient-deprived for the rest of my life, and I might die doing this, but that's better than spending another day in this body in this world.\"",
+      "weight": 0.85,
+      "reason": "Gay's own words reveal the suffering behind the ideology."
+    },
+    {
+      "text": "Gay had a sleeve gastrectomy in 2018.",
+      "weight": 0.9,
+      "reason": "The one-sentence reversal. Maximum information density."
+    },
+    {
+      "text": "Read: The body-positivity movement is over",
+      "weight": 0,
+      "reason": "Editorial hyperlink."
+    },
+    {
+      "text": "I don't judge her for that: Gay made a rational decision about the risks of a procedure to expand and prolong her life.",
+      "weight": 0.75,
+      "reason": "Explicit non-judgment that models the essay's position."
+    },
+    {
+      "text": "But it isn't purely fatphobia that sees doctors recommend weight-loss treatments.",
+      "weight": 0.7,
+      "reason": "Counter to the ideological framing."
+    },
+    {
+      "text": "It isn't social conservatism that has seen so many readers disbelieve West's rapid-onset bisexuality.",
+      "weight": 0.75,
+      "reason": "'Rapid-onset' echoes a different discourse deliberately."
+    },
+    {
+      "text": "Millennial Feminism failed because it was suffocating, immiserating, and often at odds with observable facts about human nature.",
+      "weight": 0.9,
+      "reason": "Summary thesis in three adjectives."
+    },
+    {
+      "text": "Today, very few traces of it remain.",
+      "weight": 0.65,
+      "reason": "Transitional claim to the coda."
+    },
+    {
+      "text": "Jezebel was sold off and closed.",
+      "weight": 0.6,
+      "reason": "Institutional evidence of collapse."
+    },
+    {
+      "text": "Tumblr has withered.",
+      "weight": 0.5,
+      "reason": "Brief observation."
+    },
+    {
+      "text": "The viral internet no longer reliably delivers traffic to epic takedowns of problematic figures, so hungry young freelancers have largely stopped pitching them.",
+      "weight": 0.75,
+      "reason": "Economic explanation for the genre's decline."
+    },
+    {
+      "text": "The publishing industry's lust for jeremiads about \"white feminism\" is over.",
+      "weight": 0.7,
+      "reason": "'Lust' and 'jeremiads' are doing work."
+    },
+    {
+      "text": "No one has used the word girlboss unironically in years.",
+      "weight": 0.7,
+      "reason": "Linguistic evidence of the shift."
+    },
+    {
+      "text": "A key feminist legal precedent, Roe v. Wade, fell in part because Ruth Bader Ginsburg refused to retire, a fact that makes me wince every time I remember that one of the most-lauded books of Millennial Feminism was Irin Carmon's Notorious RBG.",
+      "weight": 0.85,
+      "reason": "The connection between RBG hagiography and Dobbs is a genuine insight."
+    },
+    {
+      "text": "In 2014, West wrote a farewell post to mark the end of her time at Jezebel, headlined, for reasons best known to herself: \"My Fart Will Go On.\"",
+      "weight": 0.65,
+      "reason": "The aside 'for reasons best known to herself' is characteristic Lewis."
+    },
+    {
+      "text": "(Her Substack is called Butt News, so credit for sticking to a theme.)",
+      "weight": 0.5,
+      "reason": "Minor joke."
+    },
+    {
+      "text": "The post ended with some words of advice for her readers: \"You don't have to be the Cool Girl. You don't have to pander. You can be funny and sharp and responsible and humane all at the same time. But don't be afraid to defend your boundaries. Call a dick a dick. Stuff is changing. We're winning.\"",
+      "weight": 0.75,
+      "reason": "The quotation is set up for ironic reversal."
+    },
+    {
+      "text": "Sadly, there was no time for Millennial Feminism to get tired of all the winning.",
+      "weight": 0.7,
+      "reason": "Echo of Trump rhetoric deployed for dark humor."
+    },
+    {
+      "text": "Nine months later, Donald Trump announced his run for the presidency.",
+      "weight": 0.8,
+      "reason": "The final sentence as punchline—though somewhat cheap, it lands."
+    }
+  ],
+  "concepts": [
+    {
+      "id": "concept-0",
+      "label": "The Collapse of Self-Identification as Epistemology",
+      "importance": 0.95,
+      "category": "concept",
+      "description": "The essay's central argument is that Millennial Feminism operated on an epistemological premise—that individuals' declarations about their own identities, experiences, and conditions were definitionally true and immune to external verification. This manifested in slogans like 'Believe women,' in the uncritical acceptance of self-diagnosis, in the privileging of 'lived experience' over observable patterns. Lewis argues this framework has collapsed under the weight of its own contradictions: too many claims made under its protection proved false, exaggerated, or strategically deployed. The ADHD passage crystallizes this: West's assertion that 'my word on my own life should be sufficient' for a medical diagnosis reveals how the epistemology of self-identification was extended far beyond its reasonable domain. The essay suggests this collapse was inevitable because it conflicted with basic features of human nature and social reality.",
+      "relatedPassages": [
+        31,
+        53,
+        54,
+        55
+      ],
+      "expansions": {
+        "relatedIdeas": [
+          {
+            "label": "epistemic authority",
+            "description": ""
+          },
+          {
+            "label": "the politics of testimony",
+            "description": ""
+          },
+          {
+            "label": "identity as performance vs. essence",
+            "description": ""
+          },
+          {
+            "label": "the limits of first-person knowledge",
+            "description": ""
+          }
+        ],
+        "thinkers": [
+          {
+            "name": "Michel Foucault",
+            "relevance": "His work on confession, truth-telling, and the construction of the subject informs how self-declaration became a privileged form of knowledge",
+            "field": "Philosophy, History of Ideas"
+          },
+          {
+            "name": "Miranda Fricker",
+            "relevance": "Her concept of 'testimonial injustice' was foundational to the epistemology Lewis critiques—the idea that marginalized people's testimony is systematically under-credited",
+            "field": "Philosophy, Epistemology"
+          },
+          {
+            "name": "Ian Hacking",
+            "relevance": "His work on 'making up people'—how diagnostic categories create new kinds of persons—illuminates the ADHD discussion",
+            "field": "Philosophy of Science"
+          },
+          {
+            "name": "José Medina",
+            "relevance": "His work on epistemic resistance and the politics of credibility provides the framework that 'Believe women' drew upon",
+            "field": "Philosophy, Social Epistemology"
+          },
+          {
+            "name": "Erving Goffman",
+            "relevance": "His dramaturgical analysis of self-presentation as performance anticipates the gap between West's public and private narratives",
+            "field": "Sociology"
+          }
+        ],
+        "explanation": "The essay's central argument is that Millennial Feminism operated on an epistemological premise—that individuals' declarations about their own identities, experiences, and conditions were definitionally true and immune to external verification. This manifested in slogans like 'Believe women,' in the uncritical acceptance of self-diagnosis, in the privileging of 'lived experience' over observable patterns. Lewis argues this framework has collapsed under the weight of its own contradictions: too many claims made under its protection proved false, exaggerated, or strategically deployed. The ADHD passage crystallizes this: West's assertion that 'my word on my own life should be sufficient' for a medical diagnosis reveals how the epistemology of self-identification was extended far beyond its reasonable domain. The essay suggests this collapse was inevitable because it conflicted with basic features of human nature and social reality."
+      }
+    },
+    {
+      "id": "concept-1",
+      "label": "The Gap Between Ideology and Livability",
+      "importance": 0.9,
+      "category": "concept",
+      "description": "Lewis's most devastating critique is that Millennial Feminism articulated moral demands that its own adherents could not sustain. West preached body positivity but was saddest at her largest; she insisted polyamory was progressive but appeared on her book cover with tears streaming down her face; Roxane Gay called weight-loss surgery 'barbaric' then had it a year later. This isn't mere hypocrisy—Lewis is careful to extend sympathy—but rather evidence that the ideology required 'superhuman' performance. The demand to be 'permanently fat and permanently happy' or to embrace polyamory as 'the price of being a good person' was impossible to meet. This gap between what was demanded and what was endurable is, Lewis argues, what 'killed' the movement. The essay positions itself as written by someone who made a different choice: who 'parted ways' rather than submit to a 'voluntary lobotomy.'",
+      "relatedPassages": [
+        91,
+        92,
+        93,
+        94
+      ],
+      "expansions": {
+        "relatedIdeas": [
+          {
+            "label": "the sociology of moral demands",
+            "description": ""
+          },
+          {
+            "label": "perfectionism and burnout",
+            "description": ""
+          },
+          {
+            "label": "ideology as performance",
+            "description": ""
+          },
+          {
+            "label": "the costs of authenticity",
+            "description": ""
+          }
+        ],
+        "thinkers": [
+          {
+            "name": "Albert Camus",
+            "relevance": "His distinction between the revolutionary who demands the impossible and the rebel who accepts limits is structurally similar to Lewis's critique",
+            "field": "Philosophy, Literature"
+          },
+          {
+            "name": "Lauren Berlant",
+            "relevance": "Her concept of 'cruel optimism'—attachment to conditions of possibility that are actually obstacles—describes the movement's relationship to its own ideals",
+            "field": "Cultural Studies, Affect Theory"
+          },
+          {
+            "name": "Arlie Hochschild",
+            "relevance": "Her work on emotional labor and feeling rules illuminates the demand that women perform happiness regardless of actual feeling",
+            "field": "Sociology"
+          },
+          {
+            "name": "Susan Sontag",
+            "relevance": "Her critiques of moralism and her own complex relationship to feminist orthodoxy provide a template for Lewis's position",
+            "field": "Cultural Criticism"
+          },
+          {
+            "name": "Max Weber",
+            "relevance": "His analysis of the Protestant ethic's impossible demands and their psychological costs parallels the structure of Lewis's argument",
+            "field": "Sociology"
+          }
+        ],
+        "explanation": "Lewis's most devastating critique is that Millennial Feminism articulated moral demands that its own adherents could not sustain. West preached body positivity but was saddest at her largest; she insisted polyamory was progressive but appeared on her book cover with tears streaming down her face; Roxane Gay called weight-loss surgery 'barbaric' then had it a year later. This isn't mere hypocrisy—Lewis is careful to extend sympathy—but rather evidence that the ideology required 'superhuman' performance. The demand to be 'permanently fat and permanently happy' or to embrace polyamory as 'the price of being a good person' was impossible to meet. This gap between what was demanded and what was endurable is, Lewis argues, what 'killed' the movement. The essay positions itself as written by someone who made a different choice: who 'parted ways' rather than submit to a 'voluntary lobotomy.'"
+      }
+    },
+    {
+      "id": "concept-2",
+      "label": "Identity Categories as Strategic Resources",
+      "importance": 0.85,
+      "category": "concept",
+      "description": "The essay contains a sharp critique of how identity categories—queerness, non-binary status, racial positioning—can be deployed strategically to gain moral authority or deflect criticism. Oluo's use of West's 'desire to be progressive against her' through the claim that monogamy is ownership she can't feel 'as a white person,' his adoption of 'non-binary he/they' that allows him to escape the frame of patriarchal behavior, West's 'rapid-onset bisexuality' conveniently directed at her husband's existing girlfriend—all are presented as moves in a game where identity functions as a trump card. Lewis is careful to note she knows 'plenty of people who have come to a different understanding of their sexuality as adults,' but she identifies a pattern where identity claims serve strategic rather than descriptive purposes. The essay connects this to 'boring straight people identifying as queer through accounting tricks.'",
+      "relatedPassages": [
+        6,
+        32,
+        33,
+        34
+      ],
+      "expansions": {
+        "relatedIdeas": [
+          {
+            "label": "identity politics",
+            "description": ""
+          },
+          {
+            "label": "strategic essentialism",
+            "description": ""
+          },
+          {
+            "label": "the performativity of identity",
+            "description": ""
+          },
+          {
+            "label": "credentialing through marginality",
+            "description": ""
+          }
+        ],
+        "thinkers": [
+          {
+            "name": "Gayatri Spivak",
+            "relevance": "Her concept of 'strategic essentialism'—using identity categories for political purposes while knowing they're constructed—illuminates both the practice and its corruption",
+            "field": "Postcolonial Theory, Literary Criticism"
+          },
+          {
+            "name": "Judith Butler",
+            "relevance": "Her theory of gender performativity provides the intellectual background against which these strategic deployments become possible",
+            "field": "Philosophy, Gender Studies"
+          },
+          {
+            "name": "Wendy Brown",
+            "relevance": "Her critique of 'wounded attachments' in identity politics—where injury becomes a resource—applies directly to Lewis's examples",
+            "field": "Political Theory"
+          },
+          {
+            "name": "Pierre Bourdieu",
+            "relevance": "His concept of cultural capital and its conversion helps explain how identity categories function as credentials",
+            "field": "Sociology"
+          },
+          {
+            "name": "Kenji Yoshino",
+            "relevance": "His work on 'covering' and the demand to perform identity in legible ways illuminates the pressures that create these strategic moves",
+            "field": "Law, Identity Studies"
+          }
+        ],
+        "explanation": "The essay contains a sharp critique of how identity categories—queerness, non-binary status, racial positioning—can be deployed strategically to gain moral authority or deflect criticism. Oluo's use of West's 'desire to be progressive against her' through the claim that monogamy is ownership she can't feel 'as a white person,' his adoption of 'non-binary he/they' that allows him to escape the frame of patriarchal behavior, West's 'rapid-onset bisexuality' conveniently directed at her husband's existing girlfriend—all are presented as moves in a game where identity functions as a trump card. Lewis is careful to note she knows 'plenty of people who have come to a different understanding of their sexuality as adults,' but she identifies a pattern where identity claims serve strategic rather than descriptive purposes. The essay connects this to 'boring straight people identifying as queer through accounting tricks.'"
+      }
+    },
+    {
+      "id": "concept-3",
+      "label": "The Punitive Turn in Feminism",
+      "importance": 0.85,
+      "category": "concept",
+      "description": "One of the essay's most striking claims is that 'perhaps the greatest hallmark of Millennial Feminism was how harshly it treated women.' This inverts the movement's self-understanding as liberatory. Lewis argues that the movement demanded women 'give up our boundaries, rewrite our sexualities, and defenestrate our heroines'—that it required constant self-policing, shame for any deviation, and the abandonment of figures who failed new purity tests (the suffragists as 'white feminists'). The fan who attacked West for losing weight during a depression recovery exemplifies this: politics as surveillance, wellness as betrayal. Lewis suggests this punitive quality is why many left-wing women 'parted ways' with the movement—it had become 'suffocating, immiserating,' requiring intellectual self-lobotomy to maintain good standing.",
+      "relatedPassages": [
+        66,
+        67,
+        68,
+        69
+      ],
+      "expansions": {
+        "relatedIdeas": [
+          {
+            "label": "call-out culture",
+            "description": ""
+          },
+          {
+            "label": "purity politics",
+            "description": ""
+          },
+          {
+            "label": "horizontal hostility",
+            "description": ""
+          },
+          {
+            "label": "the feminism of punishment",
+            "description": ""
+          }
+        ],
+        "thinkers": [
+          {
+            "name": "Jo Freeman",
+            "relevance": "Her 1976 essay 'Trashing' described similar dynamics in second-wave feminism—the destruction of women by other women within the movement",
+            "field": "Feminist Theory, Political Science"
+          },
+          {
+            "name": "Audre Lorde",
+            "relevance": "Her warnings about the 'master's tools' and horizontal violence within movements anticipated these dynamics",
+            "field": "Feminist Theory, Poetry"
+          },
+          {
+            "name": "Loretta Ross",
+            "relevance": "Her recent work distinguishing 'calling in' from 'calling out' responds directly to the punitive culture Lewis describes",
+            "field": "Activism, Human Rights"
+          },
+          {
+            "name": "Eve Kosofsky Sedgwick",
+            "relevance": "Her critique of paranoid reading and her call for reparative approaches anticipated feminist concerns about punitive interpretation",
+            "field": "Queer Theory, Literary Criticism"
+          },
+          {
+            "name": "Roberto Unger",
+            "relevance": "His critique of how progressive movements replicate the hierarchies they oppose applies to the power dynamics within Millennial Feminism",
+            "field": "Legal Theory, Philosophy"
+          }
+        ],
+        "explanation": "One of the essay's most striking claims is that 'perhaps the greatest hallmark of Millennial Feminism was how harshly it treated women.' This inverts the movement's self-understanding as liberatory. Lewis argues that the movement demanded women 'give up our boundaries, rewrite our sexualities, and defenestrate our heroines'—that it required constant self-policing, shame for any deviation, and the abandonment of figures who failed new purity tests (the suffragists as 'white feminists'). The fan who attacked West for losing weight during a depression recovery exemplifies this: politics as surveillance, wellness as betrayal. Lewis suggests this punitive quality is why many left-wing women 'parted ways' with the movement—it had become 'suffocating, immiserating,' requiring intellectual self-lobotomy to maintain good standing."
+      }
+    },
+    {
+      "id": "concept-4",
+      "label": "The Memoir as Genre and Its Discontents",
+      "importance": 0.75,
+      "category": "concept",
+      "description": "The essay implicitly theorizes the contemporary memoir and its relationship to self-construction. West's successive memoirs offer 'Authorized Versions' that are later revealed as 'buffed-up'—the dawn ritual that was actually anxiety management, the happy marriage that was actually polyamory by coercion. Lewis's response—'I don't believe you'—and her observation that if you don't want scrutiny, 'avoid writing a memoir,' raise questions about the genre's contract with readers. The memoir promises authentic self-revelation but delivers strategic self-presentation; it invites intimacy while maintaining control over narrative. West's complaint that her life 'isn't subject to public audit' misunderstands what she sold. The essay suggests the memoir boom was symbiotic with the epistemology of self-identification: both privileged first-person authority, and both have faced a reckoning.",
+      "relatedPassages": [
+        16,
+        23,
+        27,
+        41
+      ],
+      "expansions": {
+        "relatedIdeas": [
+          {
+            "label": "autofiction",
+            "description": ""
+          },
+          {
+            "label": "the autobiographical pact",
+            "description": ""
+          },
+          {
+            "label": "self-fashioning",
+            "description": ""
+          },
+          {
+            "label": "the unreliable narrator",
+            "description": ""
+          }
+        ],
+        "thinkers": [
+          {
+            "name": "Philippe Lejeune",
+            "relevance": "His concept of the 'autobiographical pact'—the reader's expectation of truth in memoir—frames what Lewis sees as West's violation",
+            "field": "Literary Theory"
+          },
+          {
+            "name": "Paul de Man",
+            "relevance": "His argument that autobiography is always a form of fiction, with the self constructed in the writing, complicates simple notions of memoir as truth",
+            "field": "Literary Theory, Deconstruction"
+          },
+          {
+            "name": "Leigh Gilmore",
+            "relevance": "Her work on the 'limits of autobiography' and trauma's challenge to narrative coherence is relevant to West's successive revisions",
+            "field": "Literary Theory, Autobiography Studies"
+          },
+          {
+            "name": "Ben Yagoda",
+            "relevance": "His history of memoir traces the genre's rise and its relationship to cultural narcissism",
+            "field": "Journalism, Literary History"
+          },
+          {
+            "name": "Jill Ker Conway",
+            "relevance": "Her work on women's autobiography and the conventions of female self-presentation illuminates the gendered dimensions of West's narrative strategies",
+            "field": "History, Autobiography Studies"
+          }
+        ],
+        "explanation": "The essay implicitly theorizes the contemporary memoir and its relationship to self-construction. West's successive memoirs offer 'Authorized Versions' that are later revealed as 'buffed-up'—the dawn ritual that was actually anxiety management, the happy marriage that was actually polyamory by coercion. Lewis's response—'I don't believe you'—and her observation that if you don't want scrutiny, 'avoid writing a memoir,' raise questions about the genre's contract with readers. The memoir promises authentic self-revelation but delivers strategic self-presentation; it invites intimacy while maintaining control over narrative. West's complaint that her life 'isn't subject to public audit' misunderstands what she sold. The essay suggests the memoir boom was symbiotic with the epistemology of self-identification: both privileged first-person authority, and both have faced a reckoning."
+      }
+    },
+    {
+      "id": "concept-5",
+      "label": "Online Abuse and Ideological Retreat",
+      "importance": 0.7,
+      "category": "concept",
+      "description": "The essay offers a sympathetic reading of how online harassment shaped West's ideological trajectory. The trolling was 'psychologically disturbing in a way that spilled over into her offline life'; she 'had a taste of vicious misogynistic backlash from internet strangers and retreated into the progressive community of the Pacific Northwest.' Lewis draws a structural parallel to 'liberals driven into the arms of MAGA by a brush with cancellation'—both are trauma responses that lead to intensified commitment to a protective in-group. This suggests the movement's increasingly rigid positions were partly defensive reactions to genuine attack, even as they became self-defeating. West's shift from Hooters critique to sex-work affirmation is traced to this retreat. The observation is genuinely complex: Lewis acknowledges the abuse was real while noting its political consequences.",
+      "relatedPassages": [
+        17,
+        18,
+        83,
+        84
+      ],
+      "expansions": {
+        "relatedIdeas": [
+          {
+            "label": "trauma and radicalization",
+            "description": ""
+          },
+          {
+            "label": "online harassment",
+            "description": ""
+          },
+          {
+            "label": "ideological sorting",
+            "description": ""
+          },
+          {
+            "label": "the psychology of political commitment",
+            "description": ""
+          }
+        ],
+        "thinkers": [
+          {
+            "name": "Danielle Citron",
+            "relevance": "Her legal scholarship on cyber harassment documents the phenomenon Lewis describes",
+            "field": "Law, Technology Policy"
+          },
+          {
+            "name": "Jonathan Haidt",
+            "relevance": "His work on moral psychology and political polarization explains the retreat into protective ideological communities",
+            "field": "Social Psychology"
+          },
+          {
+            "name": "Whitney Phillips",
+            "relevance": "Her ethnographic work on trolling cultures illuminates the ecosystem that targeted West",
+            "field": "Media Studies, Digital Culture"
+          },
+          {
+            "name": "Judith Herman",
+            "relevance": "Her trauma theory helps explain how harassment produces the defensive adaptations Lewis describes",
+            "field": "Psychology, Psychiatry"
+          },
+          {
+            "name": "Sarah Jeong",
+            "relevance": "Her own experience as a target of online harassment and her writing about it provides a parallel case",
+            "field": "Journalism, Technology"
+          }
+        ],
+        "explanation": "The essay offers a sympathetic reading of how online harassment shaped West's ideological trajectory. The trolling was 'psychologically disturbing in a way that spilled over into her offline life'; she 'had a taste of vicious misogynistic backlash from internet strangers and retreated into the progressive community of the Pacific Northwest.' Lewis draws a structural parallel to 'liberals driven into the arms of MAGA by a brush with cancellation'—both are trauma responses that lead to intensified commitment to a protective in-group. This suggests the movement's increasingly rigid positions were partly defensive reactions to genuine attack, even as they became self-defeating. West's shift from Hooters critique to sex-work affirmation is traced to this retreat. The observation is genuinely complex: Lewis acknowledges the abuse was real while noting its political consequences."
+      }
+    },
+    {
+      "id": "concept-6",
+      "label": "The Political Economy of Digital Media",
+      "importance": 0.65,
+      "category": "concept",
+      "description": "The essay contains a materialist undercurrent explaining why Millennial Feminism rose and fell. 'The viral internet no longer reliably delivers traffic to epic takedowns of problematic figures, so hungry young freelancers have largely stopped pitching them.' The genre existed because it generated clicks; it died when the economic incentives changed. Jezebel 'was sold off and closed'; the publishing industry's 'lust for jeremiads about white feminism is over.' This suggests the movement was partly an artifact of a particular media economy—one where outrage was monetizable and identity politics was marketable. West's career trajectory—alt-weekly to Jezebel to Guardian to TV adaptation—mapped onto this economy's peak. Its collapse isn't just ideological exhaustion but economic restructuring.",
+      "relatedPassages": [
+        8,
+        9,
+        104,
+        105
+      ],
+      "expansions": {
+        "relatedIdeas": [
+          {
+            "label": "attention economy",
+            "description": ""
+          },
+          {
+            "label": "the economics of outrage",
+            "description": ""
+          },
+          {
+            "label": "platform capitalism",
+            "description": ""
+          },
+          {
+            "label": "media industry consolidation",
+            "description": ""
+          }
+        ],
+        "thinkers": [
+          {
+            "name": "Jodi Dean",
+            "relevance": "Her concept of 'communicative capitalism'—where communication itself becomes the commodity—explains the incentive structure Lewis describes",
+            "field": "Political Theory, Media Studies"
+          },
+          {
+            "name": "Angela Nagle",
+            "relevance": "Her analysis of online culture wars and their economic drivers in 'Kill All Normies' parallels Lewis's account",
+            "field": "Cultural Studies"
+          },
+          {
+            "name": "Tim Wu",
+            "relevance": "His work on the attention economy provides the framework for understanding why outrage was profitable",
+            "field": "Law, Media Studies"
+          },
+          {
+            "name": "Robert McChesney",
+            "relevance": "His political economy of media approach helps situate Jezebel's rise and fall within broader industry dynamics",
+            "field": "Communication Studies"
+          },
+          {
+            "name": "Nancy Fraser",
+            "relevance": "Her critique of how progressive politics gets co-opted by neoliberal capitalism applies to the commercialization of feminism",
+            "field": "Political Theory, Philosophy"
+          }
+        ],
+        "explanation": "The essay contains a materialist undercurrent explaining why Millennial Feminism rose and fell. 'The viral internet no longer reliably delivers traffic to epic takedowns of problematic figures, so hungry young freelancers have largely stopped pitching them.' The genre existed because it generated clicks; it died when the economic incentives changed. Jezebel 'was sold off and closed'; the publishing industry's 'lust for jeremiads about white feminism is over.' This suggests the movement was partly an artifact of a particular media economy—one where outrage was monetizable and identity politics was marketable. West's career trajectory—alt-weekly to Jezebel to Guardian to TV adaptation—mapped onto this economy's peak. Its collapse isn't just ideological exhaustion but economic restructuring."
+      }
+    }
+  ],
+  "clusters": [
+    {
+      "label": "Epistemology and Authority",
+      "conceptIds": [
+        "concept-0",
+        "concept-1"
+      ]
+    },
+    {
+      "label": "Identity and Strategy",
+      "conceptIds": [
+        "concept-0",
+        "concept-1"
+      ]
+    },
+    {
+      "label": "Ideology and Sustainability",
+      "conceptIds": [
+        "concept-0",
+        "concept-1"
+      ]
+    },
+    {
+      "label": "Material Conditions",
+      "conceptIds": [
+        "concept-0"
+      ]
+    }
+  ],
+  "strongestClaims": [
+    {
+      "claim": "Millennial Feminism collapsed because it demanded performances of belief and identity that were impossible to sustain, and the gap between public doctrine and private experience became impossible to conceal.",
+      "basedOn": "What killed Millennial Feminism was the gap between what its high priestesses demanded and what they were able to endure themselves."
+    },
+    {
+      "claim": "The epistemological framework of self-identification—in which individuals' declarations about their own conditions were treated as definitionally true—has collapsed under the weight of too many claims that proved false, strategic, or at odds with observable reality.",
+      "basedOn": "My word on my own life should be sufficient—there it is. This, to put it bluntly, is not how medical diagnoses work."
+    },
+    {
+      "claim": "The movement's harshest effects were visited upon women, who were required to surrender boundaries, police themselves for ideological deviation, and abandon admired figures who failed new purity tests.",
+      "basedOn": "Perhaps the greatest hallmark of Millennial Feminism was how harshly it treated women. We were the ones who were supposed to give up our boundaries, rewrite our sexualities, and defenestrate our heroines."
+    },
+    {
+      "claim": "Identity categories functioned as strategic resources within progressive circles, deployable to gain moral authority or deflect criticism regardless of their descriptive accuracy.",
+      "basedOn": "Oluo had also rebranded himself as a 'non-binary he/they,' perhaps to shrug off any suggestion that he was acting like every harem-patrolling patriarch in history."
+    },
+    {
+      "claim": "The genre of viral feminist takedown existed because of a particular media economy that rewarded outrage with traffic; when that economy changed, the genre died regardless of ideological commitment.",
+      "basedOn": "The viral internet no longer reliably delivers traffic to epic takedowns of problematic figures, so hungry young freelancers have largely stopped pitching them."
+    }
+  ],
+  "weakPoints": [
+    {
+      "text": "When Lindy shouted, women listened.",
+      "issue": "Generic admiring phrase that could describe any influential figure; adds no specific information."
+    },
+    {
+      "text": "Some of them, like Lizzo, maintain that they only tried GLP-1s, but have actually lost weight through \"mind-over-matter.\" (If you believe that, I've got a crystal flute to sell you.)",
+      "issue": "The 'crystal flute' reference is an in-joke for those who follow celebrity news; relies on assumed shared knowledge rather than argument."
+    },
+    {
+      "text": "Tumblr has withered.",
+      "issue": "Assertion without evidence or analysis; throwaway observation."
+    },
+    {
+      "text": "(Her Substack is called Butt News, so credit for sticking to a theme.)",
+      "issue": "Minor joke that adds nothing to the argument; filler."
+    },
+    {
+      "text": "Sadly, there was no time for Millennial Feminism to get tired of all the winning. Nine months later, Donald Trump announced his run for the presidency.",
+      "issue": "The Trump punchline, while rhetorically satisfying, arrives as a somewhat cheap closure device after sustained analysis; the causal connection between the movement's failures and Trump's rise is implied rather than argued."
+    }
+  ],
+  "textType": "Cultural Criticism / Long-form Essay",
+  "evaluation": "This is a wickedly sharp piece of cultural criticism that uses Lindy West's memoir as a lens through which to autopsy an entire ideological moment. Helen Lewis—the essay bears all her hallmarks—demonstrates mastery of the form: the opening biographical sketch that establishes stakes, the slow accumulation of contradictions, the pivot from individual to systemic critique. The prose has genuine velocity, moving from close reading ('my word on my own life should be sufficient—there it is') to broader cultural diagnosis without losing the thread. The piece earns its length because each section builds toward a coherent thesis about the collapse of 'self-identification' as an epistemological framework.\n\nWhat distinguishes this from lesser polemics is its willingness to grant complexity. Lewis acknowledges the legitimacy of fat activism as 'an understandable reaction by larger people to being attacked for having an (at the time) incurable metabolic disease' even while dismantling its doctrinaire excesses. She extends 'great sympathy' to West even as she eviscerates her. This isn't mere rhetorical hedging but genuine intellectual honesty—the mark of a critic who has thought through her own position's vulnerabilities. The comparison of weight-loss surgery discourse to GLP-1s for adolescents and gender-affirming care is handled with precision rather than gotcha triumphalism.\n\nThe piece does occasionally rely on the very snark it critiques—'More like Shidnight in the Shartin' of Poop and Peepee' is quoted for easy mockery, and the 'crystal flute' jab at Lizzo feels like a wink to the audience rather than an argument. The final paragraph's pivot to Trump, while thematically resonant, arrives as something of a cheap punchline after such sustained analysis. Lewis is also playing to a specific readership that already suspects Millennial Feminism was a con; the essay would be more challenging if it grappled harder with what the movement got right rather than cataloging its hypocrisies. Still, this is criticism operating at a high level—argument-driven, textually grounded, and written with enough style to make its 3,000 words feel urgent rather than exhausting.",
+  "expansions": {
+    "ideas": {},
+    "thinkers": {
+      "Lauren Berlant": {
+        "overview": "Lauren Berlant's work systematically examined how people maintain attachments to fantasies of the good life even when those fantasies actively diminish their capacity to flourish. In 'Cruel Optimism' (2011), Berlant argued that the post-Fordist era has produced a peculiar affective structure: subjects remain bound to normative promises—of upward mobility, job security, political equality, durable intimacy—precisely as the material conditions enabling those promises have eroded. This is not false consciousness in the classical Marxist sense; Berlant insisted that people are often quite aware that their objects of desire are compromised. The cruelty lies in the relational dynamic itself: the very thing you desire becomes an obstacle to your flourishing, yet abandoning it feels like losing the capacity to have a future at all.\n\nBerlant's intervention reframed ideology critique away from belief and toward attachment. Drawing on psychoanalysis and affect theory, they showed how ideological formations persist not because subjects are duped but because affective investments in certain life-building projects feel like the only available idiom for organizing a life. The 'impasse'—a key Berlantian concept—names the historical present as a space where old genres of the good life no longer function but no alternative forms have yet emerged. Subjects in the impasse engage in what Berlant called 'lateral agency': small adjustments, mood management, and survival practices that neither transform conditions nor fully capitulate to them. This theorization fundamentally recast livability as an affective and aesthetic problem, not merely a material one.",
+        "keyWorks": [
+          {
+            "title": "Cruel Optimism (2011)",
+            "relevance": "The foundational text for understanding how attachments to normative ideals persist despite—and because of—their increasing unattainability, theorizing the affective dimension of neoliberal precarity."
+          },
+          {
+            "title": "The Female Complaint: The Unfinished Business of Sentimentality in American Culture (2008)",
+            "relevance": "Examines how women's culture produces 'intimate publics' organized around shared emotional expectations that both acknowledge and manage the gap between ideological promises and lived experience."
+          },
+          {
+            "title": "The Queen of America Goes to Washington City (1997)",
+            "relevance": "Analyzes how citizenship in the Reagan era became increasingly organized around sentimental and privatized modes of belonging rather than substantive political participation."
+          },
+          {
+            "title": "Desire/Love (2012)",
+            "relevance": "Short theoretical work examining how love operates as an ideological form that structures livability through fantasy and attachment."
+          }
+        ],
+        "keyArguments": [
+          "Cruel optimism is a relational structure where your object of desire is actually an obstacle to your flourishing, yet you cannot relinquish it without losing your sense of futurity.",
+          "The present historical moment is best characterized as an 'impasse'—a stretched-out transitional period where normative life-building genres have broken down but no alternatives have consolidated.",
+          "Precarity should be understood as an affective condition, not just an economic one; it describes the loss of reliable genres for composing a life.",
+          "Ideology operates primarily through attachment and affect rather than through belief or cognitive assent.",
+          "The aesthetic sphere—particularly popular and middlebrow culture—is where subjects collectively process the incoherence between ideological promises and material conditions."
+        ],
+        "intellectualContext": "Berlant's work sits at the intersection of queer theory, affect theory, and American studies, extending the Frankfurt School's concern with mass culture and damaged life while breaking decisively with the condescension of classical ideology critique. They were in productive dialogue with scholars like Ann Cvetkovich, Kathleen Stewart, and Sara Ahmed in developing affect theory's political dimensions.",
+        "connections": [
+          "Sara Ahmed",
+          "Ann Cvetkovich",
+          "Kathleen Stewart",
+          "Lee Edelman",
+          "Michael Warner",
+          "Sianne Ngai",
+          "Wendy Brown"
+        ]
+      },
+      "Judith Butler": {
+        "overview": "Judith Butler's work fundamentally reframes identity categories not as descriptions of pre-existing subjects but as performative constructs that simultaneously constrain and enable political action. In 'Gender Trouble' (1990) and its sequel 'Bodies That Matter' (1993), Butler argues that categories like 'woman' do not refer to a stable ontological ground but are produced through repeated stylized acts—what she calls performativity. This creates a paradox for feminist and queer politics: the very categories mobilized to demand rights and recognition are themselves regulatory norms that exclude and discipline. Yet Butler does not advocate abandoning identity categories entirely. Instead, she theorizes their strategic deployment through what she calls 'subversive repetition'—inhabiting categories in ways that expose their contingency and open them to resignification.\n\nButler's engagement with strategic essentialism is notably ambivalent. While she shares with Gayatri Spivak an awareness that marginalized groups may need to invoke collective identities for political efficacy, she is more skeptical about the risks of reifying the very norms that produce subordination. In 'Contingent Foundations' (1992), Butler argues that treating identity as a foundation for politics forecloses the democratic contestation that should remain permanently open. Her alternative is not anti-identity politics but a politics that uses identity categories while maintaining awareness of their constructed, contested, and exclusionary character. The political subject, for Butler, is not the ground of politics but its ongoing effect.\n\nThis framework reaches its most developed expression in Butler's discussions of coalition politics and the category 'women' in feminist theory. She insists that the internal fragmentation of identity categories—the fact that 'women' never captures the full complexity of gendered, racialized, classed experience—is not a weakness but a resource. It keeps the category open to future articulations and prevents any single group from claiming to speak for all. Strategic use of identity thus requires perpetual self-critique: deploying categories while interrogating their boundaries and refusing their naturalization.",
+        "keyWorks": [
+          {
+            "title": "Gender Trouble: Feminism and the Subversion of Identity (1990)",
+            "relevance": "Establishes performativity theory and critiques the foundationalist use of 'woman' as a stable political category while theorizing how gender norms can be subverted through parodic repetition"
+          },
+          {
+            "title": "Bodies That Matter: On the Discursive Limits of Sex (1993)",
+            "relevance": "Responds to critics by clarifying that performativity is not voluntarism; explores how categories materialize bodies and how strategic citation can destabilize regulatory norms"
+          },
+          {
+            "title": "'Contingent Foundations: Feminism and the Question of Postmodernism' (1992)",
+            "relevance": "Directly addresses whether feminism needs a stable subject 'woman' and argues for foundations as permanently contestable rather than fixed"
+          },
+          {
+            "title": "'Imitation and Gender Insubordination' (1991)",
+            "relevance": "Examines lesbian identity as a site where the strategic use of categories can expose the imitative structure of all gender identity"
+          }
+        ],
+        "keyArguments": [
+          "Identity categories are performatively constituted through regulatory repetition, not descriptions of natural kinds—they produce the subjects they claim to represent",
+          "The exclusions inherent in any identity category (what 'woman' leaves out) are not failures but constitutive features that must be politically addressed",
+          "Strategic deployment of identity requires maintaining the category's openness to contestation—using it 'under erasure' rather than as ontological ground",
+          "Subversive repetition and parodic inhabitation of norms (as in drag) can expose contingency and create space for resignification",
+          "Coalition politics should not require shared identity but can proceed through provisional and self-critical alliances around common aims"
+        ],
+        "intellectualContext": "Butler synthesizes Foucauldian analysis of disciplinary power, Derridean deconstruction, speech act theory (Austin, Derrida's critique of Austin), and psychoanalysis (Lacan, Kristeva) to intervene in feminist debates about essentialism initiated by figures like Spivak, Donna Haraway, and the 'French feminists.' Her work represents a decisive turn toward anti-foundationalist politics in gender theory while remaining in tension with both liberal identity politics and earlier radical feminist positions.",
+        "connections": [
+          "Gayatri Chakravorty Spivak",
+          "Michel Foucault",
+          "Jacques Derrida",
+          "Monique Wittig",
+          "Eve Kosofsky Sedgwick",
+          "Wendy Brown",
+          "Ernesto Laclau"
+        ]
+      },
+      "Judith Herman": {
+        "overview": "Judith Herman's foundational work on psychological trauma, particularly her 1992 text 'Trauma and Recovery,' provides critical theoretical scaffolding for understanding online abuse and the phenomenon of ideological retreat, even though her research predates the digital age. Herman's central argument—that psychological trauma occurs when an individual is rendered helpless by overwhelming force and that recovery requires the restoration of power and connection—maps directly onto the dynamics of coordinated online harassment, doxxing, and digital pile-ons. Her concept of 'complex PTSD,' developed to describe the effects of prolonged, repeated trauma (as opposed to single-incident trauma), offers a diagnostic lens for understanding how sustained online abuse campaigns produce cumulative psychological damage that can fundamentally alter a target's relationship to public discourse.\n\nHerman's analysis of the 'dialectic of trauma'—the oscillation between intrusion and constriction, between compulsive re-engagement and numbing withdrawal—illuminates why targets of online abuse often cycle between defending themselves publicly and retreating entirely from ideological engagement. Her argument that traumatic events 'shatter the construction of the self that is formed and sustained in relation to others' speaks directly to how digital harassment, which weaponizes social connection itself, can produce profound ideological withdrawal. When one's ideas become the vector for attack, Herman's framework suggests that retreat from those ideas becomes a survival mechanism, not merely intellectual capitulation.\n\nCrucially, Herman emphasized that trauma is fundamentally political: 'The study of psychological trauma has a curious history—one of episodic amnesia.' She argued that society's willingness to acknowledge trauma depends on political movements that refuse to let victims be silenced. This insight suggests that ideological retreat in the face of online abuse represents not just individual psychological damage but a collective political failure to create conditions where contested ideas can be safely held.",
+        "keyWorks": [
+          {
+            "title": "Trauma and Recovery: The Aftermath of Violence—From Domestic Abuse to Political Terror (1992)",
+            "relevance": "Establishes the theoretical framework of complex trauma, disconnection, and recovery through reconnection that applies to understanding sustained harassment campaigns and their psychological aftermath"
+          },
+          {
+            "title": "Complex PTSD: A Syndrome in Survivors of Prolonged and Repeated Trauma (1992, Journal of Traumatic Stress)",
+            "relevance": "Introduces the diagnostic category that captures the cumulative effects of ongoing abuse, directly applicable to persistent online harassment"
+          },
+          {
+            "title": "Father-Daughter Incest (1981)",
+            "relevance": "Early work establishing Herman's methodology of listening to silenced victims and analyzing power dynamics in abuse—relevant to understanding how online abuse silences dissenting voices"
+          }
+        ],
+        "keyArguments": [
+          "Trauma fundamentally disrupts the victim's sense of self, safety, and connection to others—three elements directly targeted by online harassment campaigns",
+          "Recovery from trauma requires three stages: establishing safety, reconstructing the trauma narrative, and reconnecting with ordinary life—ideological retreat may represent a necessary but incomplete first stage",
+          "The perpetrator's goal is to render the victim helpless and to destroy their sense of autonomy; online mob dynamics replicate this through overwhelming force and unpredictability",
+          "Society systematically oscillates between acknowledging and denying trauma, and this 'forgetting' serves those who benefit from silencing victims",
+          "Bystander passivity and institutional failure to protect victims are themselves traumatizing and enable continued abuse"
+        ],
+        "intellectualContext": "Herman's work synthesized feminist consciousness-raising about domestic violence and sexual abuse with the clinical literature on combat trauma, arguing that the psychological effects of political terror, captivity, and domestic abuse share a common structure. She positioned trauma studies as inherently political, following in the tradition of her mentor, Bessel van der Kolk, while extending the analysis to emphasize gendered power dynamics and the social conditions that enable or prevent recovery.",
+        "connections": [
+          "Bessel van der Kolk",
+          "Lenore Walker",
+          "Danielle Citron",
+          "Kate Manne",
+          "Sarah Schulman"
+        ]
+      }
+    }
+  }
+}
