@@ -9,6 +9,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23030303'/%3E%3Cpath d='M10 10h44v44H10zM18 18v28h28V18z' fill='%23f4efe5'/%3E%3C/svg%3E">
 <style>
   @font-face{font-family:SourceCodeLocal;src:url("./assets/fonts/SourceCodePro-Regular.ttf") format("truetype");font-display:swap}
+  @font-face{font-family:BitcountLocal;src:url("./assets/fonts/BitcountGridSingle-Regular.ttf") format("truetype");font-display:swap}
   @font-face{font-family:SixtyfourLocal;src:url("./assets/fonts/Sixtyfour/Sixtyfour-Regular-VariableFont_BLED,SCAN.ttf") format("truetype");font-display:swap}
   @font-face{font-family:TankerLocal;src:url("./assets/fonts/Tanker-Regular.woff2") format("woff2");font-display:swap}
   :root{ --mono:SourceCodeLocal, ui-monospace, 'SF Mono', Menlo, Consolas, monospace; --display:TankerLocal,"Arial Narrow","Helvetica Neue",Arial,sans-serif; --pixel:SixtyfourLocal, var(--mono); }
@@ -22,13 +23,13 @@
     font-variation-settings:"BLED" 0,"SCAN" 0;text-transform:none;pointer-events:none;
     transition:opacity .45s ease}
   body.door-open #siteTitle{opacity:0}
-  #identity{position:fixed;top:46px;left:3.4vmin;z-index:9;pointer-events:none;
-    font-family:var(--mono);font-size:12px;line-height:1.75;letter-spacing:.02em;
-    color:#6f9298;text-shadow:0 1px 6px rgba(0,3,2,.75);transition:opacity .45s ease}
-  #identity .l1{color:var(--ink)}
+  #identity{position:fixed;top:48px;left:3.4vmin;right:3.4vmin;z-index:9;pointer-events:none;
+    font-family:BitcountLocal,var(--mono);font-size:15px;line-height:2.05;letter-spacing:.03em;
+    color:var(--ink);transition:opacity .45s ease}
+  #identity .l1{color:#c7eeee}
   #identity a{color:inherit;text-decoration:none;pointer-events:auto}
   #identity a:hover{color:#c7eeee;text-decoration:underline}
-  #identity .ch{opacity:0;transition:opacity .05s linear}
+  #identity .ch{opacity:0;transition:opacity .05s linear;background:rgba(0,3,2,.9);padding:3px 0}
   #identity.show .ch{opacity:1}
   body.door-open #identity{opacity:0}
   body.door-open #identity a{pointer-events:none}
@@ -55,6 +56,7 @@
     backdrop-filter:blur(var(--hoverBlur,7px)) brightness(1.55) saturate(1.18);
     -webkit-backdrop-filter:blur(var(--hoverBlur,7px)) brightness(1.55) saturate(1.18)}
   .frame.door.accent{cursor:pointer}
+  .frame.door:focus-visible{outline:none;border-color:rgba(147,205,200,.8)}
   .frame.door .num{position:absolute;left:6px;bottom:5px;color:var(--ink);font-family:var(--mono);
     font-weight:400;font-size:6px;letter-spacing:.06em;opacity:.8;pointer-events:none;transition:opacity .2s}
   .frame.door.accent .num{opacity:0}
@@ -66,12 +68,13 @@
   .frame.door .label .ch{display:inline-block;opacity:0;transition:opacity .06s linear}
   .frame.door .label.show .ch{opacity:1}
   .frame.door .label:not(.show) .ch{transition-delay:0ms!important;transition-duration:0ms}
-  body.door-open .frame.expanding .num,
-  body.door-open .frame.expanding .label{opacity:0}
+  body.door-open .frame .num,
+  body.door-open .frame .label{opacity:0}
   .frame.expanding{z-index:5}
   #rail{position:absolute;left:0;top:0;width:0;height:100%;z-index:8;display:none;cursor:pointer}
-  #rail .slot{position:absolute;left:0;width:100%;background:rgba(20,20,18,.30);
-    border-bottom:1px solid rgba(255,255,255,.10)}
+  #rail .slot{position:absolute;left:0;width:100%;background:rgba(123,158,161,.05);
+    border:1px solid rgba(123,158,161,.16);border-left:0;transition:background .25s}
+  #rail:hover .slot{background:rgba(139,201,196,.12)}
   #railBack{display:none}
   #world{position:absolute;inset:0;z-index:7;display:none;flex-direction:column;justify-content:center;
     padding:6vmin 8vmin 6vmin 14vmin;color:#fbf9f3;opacity:0;transition:opacity .5s ease}
@@ -79,6 +82,7 @@
   #world h2{font-family:var(--display);font-size:clamp(34px,8vmin,104px);font-weight:400;line-height:.86;letter-spacing:0;margin-bottom:14px;text-transform:uppercase;
     text-shadow:0 2px 14px rgba(0,0,0,.4)}
   #world p{max-width:46ch;font-size:14px;line-height:1.6;color:#e9e5db;text-shadow:0 1px 8px rgba(0,0,0,.4)}
+  #world .wip{margin-top:16px;font-family:var(--mono);font-size:11px;letter-spacing:.05em;color:#6f9298}
   #world.embed{display:block;padding:0;background:#000302}
   #world.embed iframe{display:block;width:100%;height:100%;border:0;background:#000302}
   .embedFade{position:absolute;inset:0;z-index:3;background:#000302;opacity:1;
@@ -95,7 +99,7 @@
   .hud b{font-weight:600}
   @media (max-width:760px){
     #siteTitle{top:7px;left:10px;font-size:16px;line-height:24px}
-    #identity{top:40px;left:12px;font-size:10px;line-height:1.65}
+    #identity{top:40px;left:12px;right:12px;font-size:12px;line-height:1.9}
     #backControl{font-size:18px}
     #stage{left:10px;right:10px;top:34px;bottom:10px}
     .hud{left:20px;right:20px;bottom:16px;font-size:9px;line-height:1.35}
@@ -116,7 +120,7 @@
   </div>
   <button id="backControl" type="button" aria-label="Back">)</button>
   <div id="stage"><canvas id="bg"></canvas><div id="frames"></div><div id="world"></div><div id="rail"><div id="railBack">&larr;</div></div></div>
-  <div class="hud"><b>grid engine</b> &nbsp; roll over / slide = highlight square · click / tap = enter &nbsp;·&nbsp; <span id="status"></span></div>
+  <div class="hud"><b>fieldwork</b> &nbsp; roll over / slide = look · click / tap = enter &nbsp;·&nbsp; <span id="status"></span></div>
 
 <script src="content/works.js"></script>
 <script>
@@ -135,6 +139,8 @@ const P = { SQ_FRAC:0.24, HOTZONE:0.95, RADIUS:90, JIT:0.04, PHI_NEAR:0.34, PHI_
             EASE:0.075, MAXCELLS:12, MIN_PX:25, churnMs:3100, driftMag:0.14,
             SWARM_N:76000, DOT_PX:1, SPEED:0.5, FLOW_SCALE:0.8, FLOW_SPEED:0.4,
             DENS_SCALE:1.3, CONTRAST:0.9, MUTE:0.55, HOVER_BLUR:7 };
+const REDUCED_MOTION=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(REDUCED_MOTION) P.EASE=1; // reflow snaps instead of gliding
 let nextId=0;
 const leaf=()=>({id:nextId++}); const isLeaf=n=>n.id!==undefined;
 const clamp=(v,a,b)=>v<a?a:v>b?b:v; const kmul=()=>0.85+Math.random()*0.3; const jitU=()=>Math.random()-0.5;
@@ -176,7 +182,7 @@ seed();
 
 // ---- doors: stable, content-bearing cells (rest stay inert placeholders) ---
 // Content comes from the WORKS registry in content/works.js.
-const DOORS_CONTENT=WORKS.map(w=>({title:w.title, body:w.teaser, embed:w.embed}));
+const DOORS_CONTENT=WORKS.map(w=>({title:w.title, body:w.teaser, embed:w.embed, slug:w.id}));
 const doors=new Map(), doorIds=new Set(), doorNum=new Map();
 function assignDoors(){ doors.clear(); doorIds.clear(); doorNum.clear();
   const R=compute(), leaves=leavesOf(root).map(l=>({id:l.id,a:R[l.id].w*R[l.id].h}))
@@ -187,11 +193,15 @@ function assignDoors(){ doors.clear(); doorIds.clear(); doorNum.clear();
 }
 assignDoors();
 const wrapChars=s=>s.split('').map((c,i)=>`<span class="ch" style="transition-delay:${i*16}ms">${c===' '?'&nbsp;':c}</span>`).join('');
+const teaserShort=s=>{ if(s.length<=36)return s;
+  const cut=s.slice(0,36), sp=cut.lastIndexOf(' ');
+  return (sp>12?cut.slice(0,sp):cut).replace(/[,;:·—–-]+$/,'')+' …'; };
 
 // ---- identity block: types on under the wordmark, stays as quiet header ----
 (function(){
   const el=document.getElementById('identity');
-  const wrap=(s,base)=>s.split('').map((c,i)=>`<span class="ch" style="transition-delay:${base+i*18}ms">${c===' '?'&nbsp;':c}</span>`).join('');
+  // real spaces so long lines can wrap on narrow screens (strips stay intact per line)
+  const wrap=(s,base)=>s.split('').map((c,i)=>`<span class="ch" style="transition-delay:${base+i*18}ms">${c}</span>`).join('');
   const email='hello@alfredopicardi.com';
   el.querySelector('.l1').innerHTML=wrap('in progress, on purpose.',350);
   el.querySelector('.l2').innerHTML=wrap('film · installation · writing · machines that think back',1150);
@@ -215,7 +225,7 @@ const stageEl=document.getElementById('stage');
 function exIds(){const s=new Set(injectedFillers);if(hoveredId!=null)s.add(hoveredId);return s;}
 function exNodes(){if(hoveredId==null)return[];const h=leavesOf(root).find(l=>l.id===hoveredId);return h?(pathTo(root,h)||[]).map(p=>p.node):[];}
 function doorNodes(){const s=new Set();doorIds.forEach(id=>{const h=leavesOf(root).find(l=>l.id===id);if(h)(pathTo(root,h)||[]).forEach(p=>s.add(p.node));});return s;}
-function boardChurn(){ if(state!=='grid')return; const sr=stageEl.getBoundingClientRect(),SW=sr.width,SH=sr.height,R=compute();
+function boardChurn(){ if(REDUCED_MOTION||state!=='grid')return; const sr=stageEl.getBoundingClientRect(),SW=sr.width,SH=sr.height,R=compute();
   const ei=new Set([...exIds(),...doorIds]),en=new Set([...exNodes(),...doorNodes()]);
   if(hoveredId==null){ internals(root).forEach(n=>{ if(!n.merge&&!n.filler&&Math.random()<0.30)
     n.base=clamp(n.base+(Math.random()-0.5)*P.driftMag,0.22,0.78); }); }
@@ -232,11 +242,18 @@ let churnTimer; (function tick(){boardChurn();churnTimer=setTimeout(tick,P.churn
 // ---- flow-field grain — dense stipple over an evolving "cloudy" density field ----
 const bgC=document.getElementById('bg'),bx=bgC.getContext('2d');
 let BW=2,BH=2,IMG=null,IBUF=null, GW=80,GH=60, COSF=null,SINF=null,DENF=null, CRF=null,CGF=null,CBF=null;
+// grain budget: desktop keeps the tuned count; coarse-pointer devices scale by
+// canvas area so phones get a calm field instead of dense static.
+const COARSE=matchMedia('(pointer: coarse)').matches;
+const SWARM_MAX=P.SWARM_N, SWARM_REF_AREA=1600*1000;
+function swarmBudget(){ if(!COARSE) return SWARM_MAX;
+  return Math.round(clamp(SWARM_MAX*(BW*BH/SWARM_REF_AREA)*0.5, 2500, SWARM_MAX)); }
 function sizeBg(){const r=stageEl.getBoundingClientRect();BW=bgC.width=Math.max(2,r.width|0);BH=bgC.height=Math.max(2,r.height|0);
   IMG=bx.createImageData(BW,BH); IBUF=IMG.data;
   GH=Math.max(2,Math.round(GW*BH/BW)); COSF=new Float32Array(GW*GH); SINF=new Float32Array(GW*GH); DENF=new Float32Array(GW*GH);
-  CRF=new Float32Array(GW*GH); CGF=new Float32Array(GW*GH); CBF=new Float32Array(GW*GH);}
-addEventListener('resize',sizeBg); sizeBg();
+  CRF=new Float32Array(GW*GH); CGF=new Float32Array(GW*GH); CBF=new Float32Array(GW*GH);
+  P.SWARM_N=swarmBudget();}
+addEventListener('resize',()=>{sizeBg();rebuildSwarm();if(REDUCED_MOTION)bgT=0;}); sizeBg();
 bgC.style.filter='none';
 document.documentElement.style.setProperty('--hoverBlur',P.HOVER_BLUR+'px');
 // palette: no white; no near-black. RGB tuples + a muted variant rebuilt when MUTE changes.
@@ -332,6 +349,7 @@ const gridDen=(nx,ny)=>DENF[(((ny*(GH-1))|0)*GW)+((nx*(GW-1))|0)];   // sample d
 let bgT=0, respawnPtr=0;
 function bgLoop(){
   if(document.hidden){ requestAnimationFrame(bgLoop); return; }
+  if(REDUCED_MOTION&&bgT>1.6){ requestAnimationFrame(bgLoop); return; } // settle into a still field
   if(state!=='grid'){ bx.clearRect(0,0,BW,BH); requestAnimationFrame(bgLoop); return; } // door open = clean dark slate
   bgT+=0.016; const t=bgT, spd=P.SPEED, dot=(P.DOT_PX|0)||1, n=SWM.length, buf=IBUF;
   moveBgLights();
@@ -398,9 +416,11 @@ function loop(){ if(state!=='grid'){requestAnimationFrame(loop);return;}
     if(!d){ d=document.createElement('div');d.className='frame';d.dataset.id=id;framesEl.appendChild(d);divs[id]=d;
       const dc=doors.get(+id);
       if(dc){ d.classList.add('door');
+        d.tabIndex=0; d.setAttribute('role','link'); d.setAttribute('aria-label',dc.title+' — '+dc.body);
+        d.addEventListener('keydown',ev=>{ if(ev.key==='Enter'||ev.key===' '){ev.preventDefault(); if(state==='grid')openDoor(+id);} });
         const num=document.createElement('div');num.className='num';num.textContent=doorNum.get(+id);d.appendChild(num);
         const lbl=document.createElement('div');lbl.className='label';
-        lbl.innerHTML=`<span class="t">${wrapChars(dc.title)}</span><span class="s">${wrapChars(dc.body.slice(0,28)+'…')}</span>`;
+        lbl.innerHTML=`<span class="t">${wrapChars(dc.title)}</span><span class="s">${wrapChars(teaserShort(dc.body))}</span>`;
         d.appendChild(lbl); } }
     const r=R[id];d.style.left=r.x+'%';d.style.top=r.y+'%';d.style.width=r.w+'%';d.style.height=r.h+'%';
     const isHov=hov&&+id===hov.id; d.classList.toggle('accent',isHov);
@@ -434,17 +454,26 @@ function enter(e){ if(state!=='grid')return;
   openDoor(id);
 }
 stageEl.addEventListener('pointermove',highlight);
-stageEl.addEventListener('pointerleave',()=>{if(state==='grid'){clearInjected();hoveredId=null;}});
+// touch: the highlighted square sticks for a few seconds after the finger
+// lifts, so a slide-to-look can be followed by a tap-to-enter.
+const STICKY_MS=3500; let stickyTimer=null;
+function scheduleStickyClear(){ clearTimeout(stickyTimer);
+  stickyTimer=setTimeout(()=>{ if(state==='grid'&&down==null&&hoveredId!=null){clearInjected();hoveredId=null;} },STICKY_MS); }
+stageEl.addEventListener('pointerleave',e=>{ if(state!=='grid')return;
+  if(e.pointerType==='touch'&&hoveredId!=null){ scheduleStickyClear(); return; }
+  clearInjected();hoveredId=null; });
 let down=null;
 stageEl.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];highlight(e);});
 stageEl.addEventListener('pointerup',e=>{ if(!down)return; const moved=Math.hypot(e.clientX-down[0],e.clientY-down[1]);
-  highlight(e); if(moved<14) enter(e); down=null; });
+  highlight(e); if(moved<14) enter(e);
+  if(e.pointerType==='touch') scheduleStickyClear();
+  down=null; });
 
 // ---- expand / collapse: ENTER = grow to fill stage, rest collapse to a left rail
 const worldEl=document.getElementById('world'),railEl=document.getElementById('rail'),backControl=document.getElementById('backControl');
 const easeInOut=t=>t<0.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
 function animateFrames(targets,duration,onDone){
-  const ids=Object.keys(targets),start={}; ids.forEach(id=>{const d=divs[id];
+  const ids=Object.keys(targets).filter(id=>divs[id]),start={}; ids.forEach(id=>{const d=divs[id];
     start[id]={x:parseFloat(d.style.left),y:parseFloat(d.style.top),w:parseFloat(d.style.width),h:parseFloat(d.style.height),
       o:d.style.opacity===''?1:parseFloat(d.style.opacity)};});
   const t0=performance.now();
@@ -457,24 +486,29 @@ function animateFrames(targets,duration,onDone){
 }
 let openId=null, openRect=null, otherStart={};
 const RAIL_W=7;
-function openDoor(id){ if(state!=='grid')return; state='opening'; openId=id;
+function openDoor(id,fromHistory){ if(state!=='grid')return; state='opening'; openId=id;
+  const dc0=doors.get(id);
+  if(!fromHistory&&dc0&&dc0.slug&&location.hash!=='#'+dc0.slug){ try{history.pushState(null,'','#'+dc0.slug);}catch(e){} }
   document.body.classList.add('door-open');
   statusEl.textContent='↵ enter cell '+id;
   const R=compute(); openRect=R[id]; otherStart={}; Object.keys(R).forEach(k=>otherStart[k]=R[k]);
   const others=Object.keys(R).filter(k=>+k!==id).sort((a,b)=>R[a].y-R[b].y);
   const totalH=others.reduce((s,k)=>s+R[k].h,0)||1; let cum=0;
   const targets={}; targets[id]={x:0,y:0,w:100,h:100,o:1};
-  others.forEach(k=>{ const h=R[k].h/totalH*100; targets[k]={x:0,y:cum,w:RAIL_W,h,o:0}; cum+=h; });
-  railEl.style.display='block';
+  railEl.querySelectorAll('.slot').forEach(s=>s.remove());
+  others.forEach(k=>{ const h=R[k].h/totalH*100; targets[k]={x:0,y:cum,w:RAIL_W,h,o:0};
+    const s=document.createElement('div');s.className='slot';s.style.top=cum+'%';s.style.height=h+'%';railEl.appendChild(s);
+    cum+=h; });
+  railEl.style.display='block'; railEl.style.width=RAIL_W+'%';
   document.querySelectorAll('.frame.door .label').forEach(l=>l.classList.toggle('show', +l.closest('.frame').dataset.id===id));
   divs[id].classList.add('expanding');
-  animateFrames(targets,650,()=>{ state='open'; railEl.style.width=RAIL_W+'%';
+  animateFrames(targets,REDUCED_MOTION?1:650,()=>{ state='open';
     const dc=doors.get(id);
     worldEl.classList.toggle('embed', !!dc.embed);
     worldEl.classList.remove('loaded');
     worldEl.innerHTML=dc.embed
       ? loadEmbedMarkup(dc)
-      : `<h2>${dc.title}</h2><p>${dc.body}</p>`;
+      : `<h2>${dc.title}</h2><p>${dc.body}</p><p class="wip">in progress — nothing behind this door yet.</p>`;
     const frame=worldEl.querySelector('iframe');
     if(frame) frame.addEventListener('load',()=>worldEl.classList.add('loaded'),{once:true});
     worldEl.style.display='flex'; requestAnimationFrame(()=>worldEl.classList.add('show')); });
@@ -484,25 +518,35 @@ function closeDoor(){ if(state!=='open')return; state='closing';
   setTimeout(()=>{ worldEl.classList.remove('show');
     worldEl.style.display='none'; worldEl.classList.remove('embed'); worldEl.innerHTML=''; railEl.style.width='0';
     const targets={}; Object.keys(otherStart).forEach(k=>{ const r=otherStart[k]; targets[k]={x:r.x,y:r.y,w:r.w,h:r.h,o:1}; });
-    animateFrames(targets,600,()=>{ railEl.style.display='none'; divs[openId]&&divs[openId].classList.remove('expanding');
+    animateFrames(targets,REDUCED_MOTION?1:600,()=>{ railEl.style.display='none';
+      railEl.querySelectorAll('.slot').forEach(s=>s.remove());
+      divs[openId]&&divs[openId].classList.remove('expanding');
       document.body.classList.remove('door-open');
       state='grid'; openId=null;
       clearTimeout(churnTimer); (function tick(){boardChurn();churnTimer=setTimeout(tick,P.churnMs);})(); });
   },620);
 }
-railEl.addEventListener('pointerup',e=>{e.stopPropagation(); closeDoor();});
+// closing from the UI also clears the #slug the door pushed; the browser
+// back button goes through popstate instead.
+function uiClose(){ if(state!=='open')return; closeDoor();
+  if(location.hash){ try{history.replaceState(null,'',location.pathname+location.search);}catch(e){} } }
+function openBySlug(slug){ let t=null; doors.forEach((dc,id)=>{ if(dc.slug===slug)t=id; });
+  if(t!=null&&state==='grid') openDoor(t,true); }
+addEventListener('popstate',()=>{ const slug=location.hash.slice(1);
+  if(state==='open'){ const cur=doors.get(openId); if(!cur||cur.slug!==slug) closeDoor(); }
+  else if(slug&&state==='grid') openBySlug(slug); });
+railEl.addEventListener('pointerup',e=>{e.stopPropagation(); uiClose();});
 railEl.addEventListener('pointerdown',e=>e.stopPropagation());
-backControl.addEventListener('pointerup',e=>{e.stopPropagation(); closeDoor();});
+backControl.addEventListener('pointerup',e=>{e.stopPropagation(); uiClose();});
 backControl.addEventListener('pointerdown',e=>e.stopPropagation());
 worldEl.addEventListener('wheel',e=>{
   if(state!=='open'||!worldEl.classList.contains('embed')||e.deltaY>=0)return;
   const frame=worldEl.querySelector('iframe');
   const doc=frame?.contentDocument;
   const y=doc?.scrollingElement?.scrollTop??doc?.documentElement?.scrollTop??0;
-  if(y<=2){ e.preventDefault(); closeDoor(); }
+  if(y<=2){ e.preventDefault(); uiClose(); }
 },{passive:false});
 // ---- attract mode: after idle, the grid dreams its own doors open ----------
-const REDUCED_MOTION=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const ATTRACT_IDLE=8000, ATTRACT_HOLD=3400, ATTRACT_GAP=5200;
 let lastActivity=performance.now(), attractId=null, attractNextAt=0, attractStep=0;
 function endAttract(clearHover){ lastActivity=performance.now(); if(attractId==null)return;
@@ -524,7 +568,7 @@ addEventListener('keydown',()=>endAttract(true),true);
 })();
 
 addEventListener('keydown',e=>{
-  if(e.key==='Escape') closeDoor();
+  if(e.key==='Escape') uiClose();
   if(e.key==='Enter'&&state==='open'){
     const link=worldEl.querySelector('a[href]');
     if(link) link.click();
@@ -545,6 +589,9 @@ function respawn(){ clearInjected(); hoveredId=null;
   for(const id in divs){divs[id].remove();delete divs[id];}
 }
 respawn(); // normalize initial board to MAXCELLS
+// deep link: #slug opens that door once the frames exist (first painted frame)
+if(location.hash.length>1){ const slug=location.hash.slice(1);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>openBySlug(slug))); }
 </script>
 </body>
 </html>
