@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>mosaic can reveal test</title>
+<style>
+  @font-face{
+    font-family:Tanker;
+    src:url("../assets/fonts/Tanker-Regular.woff2") format("woff2");
+    font-weight:400;
+  }
+  @font-face{
+    font-family:SourceCode;
+    src:url("../assets/fonts/SourceCodePro-Regular.ttf") format("truetype");
+    font-weight:400;
+  }
+
+  :root{
+    --paper:#f1f1ed;
+    --ink:#050505;
+    --line:rgba(255,255,255,.26);
+    --red:#ff4b48;
+    --blue:#2731ff;
+    --cyan:#8fe9ff;
+  }
+
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0}
+  body{
+    min-height:100%;
+    display:grid;
+    place-items:center;
+    overflow:hidden;
+    background:
+      radial-gradient(circle at 22% 18%, rgba(143,233,255,.16), transparent 30%),
+      linear-gradient(135deg, #060606 0%, #111 42%, #deded8 42.2%, #f6f6f3 100%);
+    color:var(--paper);
+    font-family:SourceCode, ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  .test-shell{
+    width:min(96vw, 1180px);
+    height:min(94vh, 880px);
+    display:grid;
+    grid-template-columns:minmax(280px, 520px) minmax(220px, 1fr);
+    align-items:center;
+    gap:clamp(20px, 4vw, 64px);
+    padding:clamp(14px, 2.5vw, 32px);
+  }
+
+  .image-div{
+    position:relative;
+    width:min(100%, 520px);
+    aspect-ratio:9/16;
+    overflow:hidden;
+    background:#080808;
+    box-shadow:0 26px 70px rgba(0,0,0,.42);
+    isolation:isolate;
+  }
+
+  .mosaic-canvas,
+  .grain-canvas{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    display:block;
+  }
+
+  .grain-canvas{
+    z-index:2;
+    opacity:.18;
+    mix-blend-mode:overlay;
+    pointer-events:none;
+  }
+
+  .scan-grid{
+    position:absolute;
+    inset:0;
+    z-index:3;
+    pointer-events:none;
+    background:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size:64px 64px;
+    opacity:.38;
+    mix-blend-mode:screen;
+  }
+
+  .type-layer{
+    position:absolute;
+    inset:0;
+    z-index:4;
+    pointer-events:none;
+  }
+
+  .kicker{
+    position:absolute;
+    top:6.6%;
+    left:7%;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    color:#101010;
+    mix-blend-mode:multiply;
+  }
+
+  .kicker span:first-child{
+    width:46px;
+    height:8px;
+    background:var(--red);
+    box-shadow:0 0 18px rgba(255,75,72,.8);
+  }
+
+  .kicker span:last-child{
+    font-size:10px;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+  }
+
+  .headline{
+    position:absolute;
+    left:6.5%;
+    right:6.5%;
+    bottom:10%;
+    font-family:Tanker, Impact, sans-serif;
+    font-size:clamp(62px, 13vw, 116px);
+    line-height:.76;
+    letter-spacing:0;
+    text-transform:uppercase;
+    color:#fff;
+    text-shadow:0 0 18px rgba(255,255,255,.34), 0 10px 36px rgba(0,0,0,.44);
+  }
+
+  .headline em{
+    display:block;
+    font-style:normal;
+    color:var(--red);
+    mix-blend-mode:screen;
+  }
+
+  .caption{
+    position:absolute;
+    left:7%;
+    right:7%;
+    bottom:4.8%;
+    display:flex;
+    justify-content:space-between;
+    gap:12px;
+    font-size:10px;
+    letter-spacing:.08em;
+    color:rgba(255,255,255,.78);
+  }
+
+  .side-type{
+    min-width:0;
+    align-self:stretch;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    padding:clamp(6px, 1vw, 14px) 0;
+  }
+
+  .side-type h1{
+    max-width:580px;
+    margin:0;
+    font-family:Tanker, Impact, sans-serif;
+    font-size:clamp(72px, 12vw, 162px);
+    line-height:.78;
+    letter-spacing:0;
+    text-transform:uppercase;
+    color:#f7f7f2;
+  }
+
+  .side-type h1 span{
+    display:block;
+    color:var(--blue);
+    text-shadow:0 0 26px rgba(39,49,255,.34);
+  }
+
+  .meta-stack{
+    max-width:460px;
+    display:grid;
+    gap:16px;
+    color:#111;
+  }
+
+  .meta-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    border-top:1px solid rgba(0,0,0,.28);
+    padding-top:10px;
+    font-size:11px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+  }
+
+  .meter{
+    width:min(260px, 42vw);
+    height:8px;
+    background:rgba(0,0,0,.14);
+    overflow:hidden;
+  }
+
+  .meter i{
+    display:block;
+    width:var(--meter, 0%);
+    height:100%;
+    background:var(--red);
+  }
+
+  .controls{
+    position:fixed;
+    left:50%;
+    bottom:18px;
+    z-index:20;
+    transform:translateX(-50%);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:10px 12px;
+    background:rgba(6,6,6,.72);
+    border:1px solid rgba(255,255,255,.18);
+    backdrop-filter:blur(12px);
+  }
+
+  button{
+    appearance:none;
+    border:1px solid rgba(255,255,255,.36);
+    background:#f3f3ef;
+    color:#070707;
+    height:32px;
+    min-width:32px;
+    padding:0 10px;
+    font:700 11px SourceCode, monospace;
+    letter-spacing:.06em;
+    cursor:pointer;
+  }
+
+  input[type="range"]{
+    width:180px;
+    accent-color:var(--red);
+  }
+
+  .readout{
+    min-width:86px;
+    font-size:10px;
+    letter-spacing:.12em;
+    color:rgba(255,255,255,.78);
+    text-transform:uppercase;
+  }
+
+  @media (max-width:780px){
+    body{overflow:auto}
+    .test-shell{
+      min-height:100%;
+      height:auto;
+      grid-template-columns:1fr;
+      gap:20px;
+      padding-top:74px;
+      padding-bottom:32px;
+    }
+    .image-div{
+      width:min(100%, 460px);
+      justify-self:center;
+    }
+    .side-type{
+      min-height:240px;
+    }
+    .side-type h1{
+      font-size:clamp(64px, 21vw, 132px);
+    }
+    .controls{
+      width:calc(100vw - 24px);
+      justify-content:center;
+      top:12px;
+      bottom:auto;
+    }
+    input[type="range"]{
+      width:112px;
+      flex:0 0 112px;
+    }
+    .readout{display:none}
+  }
+</style>
+</head>
+<body>
+  <main class="test-shell">
+    <div class="image-div" id="stage">
+      <canvas class="mosaic-canvas" id="mosaic"></canvas>
+      <canvas class="grain-canvas" id="grain"></canvas>
+      <div class="scan-grid"></div>
+      <div class="type-layer">
+        <div class="kicker"><span></span><span>sleep protocol</span></div>
+        <div class="headline">Love <em>Signals</em></div>
+        <div class="caption">
+          <span>mosaic render</span>
+          <span id="tileReadout">tile 128</span>
+        </div>
+      </div>
+    </div>
+
+    <section class="side-type">
+      <h1>Can<br/><span>Decode</span></h1>
+      <div class="meta-stack">
+        <div class="meta-row"><span>resolution</span><div class="meter"><i id="meter"></i></div></div>
+        <div class="meta-row"><span>mode</span><span>coarse to fine</span></div>
+        <div class="meta-row"><span>layer</span><span>type over image</span></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="controls">
+    <button id="toggle" type="button">PAUSE</button>
+    <button id="restart" type="button">RESET</button>
+    <input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Reveal progress"/>
+    <span class="readout" id="readout">tile 128</span>
+  </div>
+
+<script>
+(() => {
+  const imageSrc = "../assets/prototypes/dream-can-source.jpg";
+  const stage = document.getElementById("stage");
+  const canvas = document.getElementById("mosaic");
+  const grain = document.getElementById("grain");
+  const ctx = canvas.getContext("2d", { alpha: false });
+  const grainCtx = grain.getContext("2d", { alpha: true });
+  const toggle = document.getElementById("toggle");
+  const restart = document.getElementById("restart");
+  const scrub = document.getElementById("scrub");
+  const readout = document.getElementById("readout");
+  const tileReadout = document.getElementById("tileReadout");
+  const meter = document.getElementById("meter");
+
+  const img = new Image();
+  const source = document.createElement("canvas");
+  const sourceCtx = source.getContext("2d", { willReadFrequently: true });
+
+  let sourceData;
+  let renderW = 1;
+  let renderH = 1;
+  let start = performance.now();
+  let paused = false;
+  let manual = false;
+  let manualProgress = 0;
+  let raf = 0;
+
+  const settings = {
+    duration: 7600,
+    coarse: 132,
+    fine: 3,
+    gap: 0,
+    alpha: 1,
+    finalImageFadeStart: .86,
+    blockJitter: .22
+  };
+
+  const progressParam = new URLSearchParams(window.location.search).get("progress");
+  if(progressParam !== null){
+    manual = true;
+    paused = true;
+    manualProgress = clamp(Number(progressParam), 0, 1);
+    toggle.textContent = "PLAY";
+    scrub.value = Math.round(manualProgress * 1000);
+  }
+
+  function easeInOutCubic(t){
+    return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  }
+
+  function coverRect(cw, ch, iw, ih){
+    const scale = Math.max(cw / iw, ch / ih);
+    const sw = cw / scale;
+    const sh = ch / scale;
+    return {
+      sx: (iw - sw) * .5,
+      sy: (ih - sh) * .5,
+      sw,
+      sh
+    };
+  }
+
+  function clamp(value, min, max){
+    return Math.max(min, Math.min(max, value));
+  }
+
+  function sampleColor(x, y){
+    const ix = clamp(Math.floor(x), 0, img.naturalWidth - 1);
+    const iy = clamp(Math.floor(y), 0, img.naturalHeight - 1);
+    const i = (iy * img.naturalWidth + ix) * 4;
+    return [
+      sourceData.data[i],
+      sourceData.data[i + 1],
+      sourceData.data[i + 2]
+    ];
+  }
+
+  function drawGrain(){
+    grainCtx.clearRect(0, 0, renderW, renderH);
+    const imageData = grainCtx.createImageData(renderW, renderH);
+    const d = imageData.data;
+    for(let i = 0; i < d.length; i += 4){
+      const v = Math.random() * 255;
+      d[i] = v;
+      d[i + 1] = v;
+      d[i + 2] = v;
+      d[i + 3] = 40;
+    }
+    grainCtx.putImageData(imageData, 0, 0);
+  }
+
+  function resize(){
+    const rect = stage.getBoundingClientRect();
+    const scale = Math.min(window.devicePixelRatio || 1, 1.35);
+    renderW = Math.max(1, Math.floor(rect.width * scale));
+    renderH = Math.max(1, Math.floor(rect.height * scale));
+    canvas.width = renderW;
+    canvas.height = renderH;
+    grain.width = renderW;
+    grain.height = renderH;
+    drawGrain();
+  }
+
+  function draw(progress){
+    const eased = easeInOutCubic(progress);
+    const tile = settings.coarse * Math.pow(settings.fine / settings.coarse, eased);
+    const block = Math.max(settings.fine, tile);
+    const rect = coverRect(renderW, renderH, img.naturalWidth, img.naturalHeight);
+
+    ctx.fillStyle = "#060606";
+    ctx.fillRect(0, 0, renderW, renderH);
+
+    const finalFade = clamp((progress - settings.finalImageFadeStart) / (1 - settings.finalImageFadeStart), 0, 1);
+    const rows = Math.ceil(renderH / block);
+    const cols = Math.ceil(renderW / block);
+
+    for(let y = 0; y < rows; y++){
+      for(let x = 0; x < cols; x++){
+        const px = x * block;
+        const py = y * block;
+        const jitter = ((x * 17 + y * 29) % 11) / 10 - .5;
+        const sampleX = rect.sx + ((px + block * (.5 + jitter * settings.blockJitter)) / renderW) * rect.sw;
+        const sampleY = rect.sy + ((py + block * (.5 - jitter * settings.blockJitter)) / renderH) * rect.sh;
+        const [r, g, b] = sampleColor(sampleX, sampleY);
+        const lift = 1 + progress * .08;
+        ctx.fillStyle = `rgb(${Math.min(255, r * lift)}, ${Math.min(255, g * lift)}, ${Math.min(255, b * lift)})`;
+        ctx.globalAlpha = settings.alpha;
+        ctx.fillRect(
+          Math.floor(px),
+          Math.floor(py),
+          Math.ceil(block - settings.gap),
+          Math.ceil(block - settings.gap)
+        );
+      }
+    }
+
+    if(finalFade > 0){
+      ctx.globalAlpha = finalFade;
+      ctx.drawImage(
+        img,
+        rect.sx,
+        rect.sy,
+        rect.sw,
+        rect.sh,
+        0,
+        0,
+        renderW,
+        renderH
+      );
+    }
+
+    ctx.globalAlpha = .16;
+    ctx.fillStyle = "#ffffff";
+    for(let x = 0; x < renderW; x += 64){
+      ctx.fillRect(x, 0, 1, renderH);
+    }
+    for(let y = 0; y < renderH; y += 64){
+      ctx.fillRect(0, y, renderW, 1);
+    }
+    ctx.globalAlpha = 1;
+
+    const label = `tile ${Math.round(block)}`;
+    readout.textContent = label;
+    tileReadout.textContent = label;
+    meter.style.setProperty("--meter", `${Math.round(progress * 100)}%`);
+    scrub.value = Math.round(progress * 1000);
+  }
+
+  function tick(now){
+    const progress = manual ? manualProgress : ((now - start) % settings.duration) / settings.duration;
+    draw(progress);
+    if(!paused) raf = requestAnimationFrame(tick);
+  }
+
+  toggle.addEventListener("click", () => {
+    paused = !paused;
+    toggle.textContent = paused ? "PLAY" : "PAUSE";
+    if(!paused){
+      start = performance.now() - (manualProgress * settings.duration);
+      manual = false;
+      raf = requestAnimationFrame(tick);
+    } else {
+      cancelAnimationFrame(raf);
+    }
+  });
+
+  restart.addEventListener("click", () => {
+    manual = false;
+    manualProgress = 0;
+    start = performance.now();
+    if(paused){
+      paused = false;
+      toggle.textContent = "PAUSE";
+      raf = requestAnimationFrame(tick);
+    }
+  });
+
+  scrub.addEventListener("input", () => {
+    manual = true;
+    manualProgress = Number(scrub.value) / 1000;
+    draw(manualProgress);
+  });
+
+  scrub.addEventListener("change", () => {
+    start = performance.now() - (manualProgress * settings.duration);
+    manual = false;
+  });
+
+  img.onload = async () => {
+    if(img.decode){
+      await img.decode().catch(() => {});
+    }
+    source.width = img.naturalWidth;
+    source.height = img.naturalHeight;
+    sourceCtx.drawImage(img, 0, 0);
+    sourceData = sourceCtx.getImageData(0, 0, source.width, source.height);
+    resize();
+    if(manual && paused){
+      draw(manualProgress);
+    } else {
+      raf = requestAnimationFrame(tick);
+    }
+  };
+
+  new ResizeObserver(resize).observe(stage);
+  img.src = imageSrc;
+})();
+</script>
+</body>
+</html>

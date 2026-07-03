@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>programmatic grid — prototype browser</title>
+<style>
+  :root{ --bg:#e7e1d4; --ink:#1c1c1a; --soft:#8a857a; }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{background:var(--bg);font-family:"Helvetica Neue",Arial,sans-serif;overflow:hidden}
+  #bar{position:fixed;top:0;left:0;right:0;height:46px;z-index:10;display:flex;align-items:center;
+    gap:14px;padding:0 18px;background:rgba(231,225,212,.92);backdrop-filter:blur(6px);
+    border-bottom:1px solid #cfccc4}
+  #bar b{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+  select{font:inherit;font-size:13px;padding:5px 10px;border:1px solid #b3afa4;border-radius:6px;
+    background:#fbfaf7;color:var(--ink);cursor:pointer}
+  #desc{font-size:11px;color:var(--soft);letter-spacing:.03em}
+  iframe{position:fixed;top:46px;left:0;right:0;bottom:0;width:100%;height:calc(100% - 46px);border:0;background:var(--bg)}
+</style>
+</head>
+<body>
+  <div id="bar">
+    <b>grid prototypes</b>
+    <select id="pick"></select>
+    <span id="desc"></span>
+  </div>
+  <iframe id="view" title="prototype"></iframe>
+
+<script>
+  const V=[
+    {f:'grid-engine-prototype_versionA_final.html',     n:'A — autonomous engine (rows/cols migrate, click)', d:'self-recomposing; click to advance'},
+    {f:'grid-engine-prototype_versionB_hover-square.html',n:'B — hover squares a field (adaptive)',           d:'first square experiment'},
+    {f:'grid-engine-prototype_versionC_center-square.html',n:'C — square scales from its own centre',          d:'centre-fixed, in place'},
+    {f:'grid-engine-prototype_versionD-04_reactive.html',n:'D-04 — golden field radiates from the highlight  ◆ current',d:'square is a centre of gravity; cells reorganise in golden ratio around it'},
+    {f:'grid-engine-prototype_versionD-03_reactive.html',n:'D-03 — golden-ratio seed · drifting · never repeats',d:'elegant asymmetric seed, proportions drift, min size, board-wide'},
+    {f:'grid-engine-prototype_versionD-02_reactive.html',n:'D-02 — robust rollover · min size · board-wide',  d:'hit-test activation, min cell size, autonomous subdivision'},
+    {f:'grid-engine-prototype_versionD_reactive.html',  n:'D — square on cursor + reactive churn',             d:'previous D (per-activation ripple)'},
+    {f:'grid-engine-prototype_versionE_cursor-square.html',n:'E — square follows cursor (set aside)',          d:'sticky-follow — frame model, rejected'},
+    {f:'grid-engine-prototype_versionF_frame-hybrid.html',n:'F — fields reorganise into bands (set aside)',    d:'same frame model as E — rejected'},
+  ];
+  const pick=document.getElementById('pick'), view=document.getElementById('view'), desc=document.getElementById('desc');
+  V.forEach((v,i)=>{ const o=document.createElement('option'); o.value=i; o.textContent=v.n; pick.appendChild(o); });
+  function show(i){ view.src=V[i].f; desc.textContent=V[i].d; }
+  pick.addEventListener('change', e=> show(+e.target.value));
+  pick.value=3; show(3);   // open on D-02 (current)
+</script>
+</body>
+</html>

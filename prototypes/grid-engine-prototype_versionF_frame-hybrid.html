@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>programmatic grid — version F (frame-hybrid: real fields reorganize around a cursor square)</title>
+<style>
+  :root{ --bg:#e7e1d4; --cell:#bdb6a6; --edge:#111110; --accent:#c2502f; }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{background:var(--bg);color:#5b574d;
+       font-family:"Helvetica Neue",Arial,sans-serif;overflow:hidden}
+  #stage{position:fixed;inset:3.2vmin}
+  #frames{position:absolute;inset:0}
+  .frame{position:absolute;background:var(--cell);border:0.5px solid var(--edge);
+    transition:background 450ms ease}
+  .frame.accent{background:var(--accent)}
+  .hud{position:fixed;left:3.4vmin;bottom:3.0vmin;font-size:11px;letter-spacing:.06em;
+    color:#8a857a;text-transform:lowercase;user-select:none}
+  .hud b{color:#5b574d;font-weight:500}
+</style>
+</head>
+<body>
+  <div id="stage"><div id="frames"></div></div>
+  <div class="hud"><b>programmatic grid · version F</b> &nbsp; real fields at rest — hover one's inner zone:
+    it becomes a true square exactly at your cursor, the rest reorganise into bands around it &nbsp;·&nbsp; click = reseed</div>
+
+<script>
+/* Frame-hybrid. At rest the canvas is a guillotine grid of real fields (kept identity).
+   On hover, the hovered field becomes a FIXED square centred on the cursor; the other fields
+   reorganise into the four bands (top/bottom full width, left/right beside the square) around
+   it and ease there. Guarantees: true square, exactly at the cursor, no slivers.            */
+
+const N=14, SQ_FRAC=0.27, HOTZONE=0.62, EASE=0.18;
+
+// fixed resting grid (guillotine) -> each field keeps identity
+function unitPartition(k){
+  let cells=[{x:0,y:0,w:1,h:1}];
+  while(cells.length<k){
+    cells.sort((a,b)=>b.w*b.h-a.w*a.h);
+    const c=cells.shift(), t=0.36+Math.random()*0.28;
+    if(c.w>=c.h) cells.push({x:c.x,y:c.y,w:c.w*t,h:c.h},{x:c.x+c.w*t,y:c.y,w:c.w*(1-t),h:c.h});
+    else         cells.push({x:c.x,y:c.y,w:c.w,h:c.h*t},{x:c.x,y:c.y+c.h*t,w:c.w,h:c.h*(1-t)});
+  }
+  return cells;
+}
+let cells=[];
+function seed(){
+  cells = unitPartition(N).map((u,i)=>{
+    const rest={x:u.x*100,y:u.y*100,w:u.w*100,h:u.h*100};
+    return {id:i, rest, cur:{...rest}, tgt:{...rest}};
+  });
+}
+seed();
+
+let ownerId=null, active=false, sqCx=50, sqCy=50;
+const clamp=(v,a,b)=>v<a?a:v>b?b:v;
+const cen=c=>({x:c.rest.x+c.rest.w/2, y:c.rest.y+c.rest.h/2});
+
+function computeTargets(SW,SH){
+  if(!active || ownerId==null){ cells.forEach(c=> c.tgt={...c.rest}); return; }
+  const SQx=Math.min(SW,SH)*SQ_FRAC/SW*100, SQy=Math.min(SW,SH)*SQ_FRAC/SH*100;
+  const sx=clamp(sqCx-SQx/2,0,100-SQx), sy=clamp(sqCy-SQy/2,0,100-SQy);
+  const owner=cells.find(c=>c.id===ownerId);
+  owner.tgt={x:sx,y:sy,w:SQx,h:SQy};
+  // assign the others to bands by their resting position relative to the square
+  const bandsList={top:[],bottom:[],left:[],right:[]};
+  cells.filter(c=>c.id!==ownerId).forEach(c=>{
+    const p=cen(c);
+    if(p.y<sy) bandsList.top.push(c);
+    else if(p.y>sy+SQy) bandsList.bottom.push(c);
+    else if(p.x<sx) bandsList.left.push(c);
+    else bandsList.right.push(c);
+  });
+  const band={ top:{x:0,y:0,w:100,h:sy}, bottom:{x:0,y:sy+SQy,w:100,h:100-sy-SQy},
+               left:{x:0,y:sy,w:sx,h:SQy}, right:{x:sx+SQx,y:sy,w:100-sx-SQx,h:SQy} };
+  // lay each band's fields equally along its long axis (no slivers within a band)
+  const place=(list,b,horiz)=>{
+    list.sort((p,q)=> horiz ? cen(p).x-cen(q).x : cen(p).y-cen(q).y);
+    const n=list.length; if(!n) return;
+    list.forEach((c,i)=>{
+      if(horiz) c.tgt={x:b.x+b.w*i/n, y:b.y, w:b.w/n, h:b.h};
+      else      c.tgt={x:b.x, y:b.y+b.h*i/n, w:b.w, h:b.h/n};
+    });
+  };
+  place(bandsList.top,band.top,true);
+  place(bandsList.bottom,band.bottom,true);
+  place(bandsList.left,band.left,false);
+  place(bandsList.right,band.right,false);
+}
+
+const stageEl=document.getElementById('stage');
+const framesEl=document.getElementById('frames');
+const divs={};
+function loop(){
+  const sr=stageEl.getBoundingClientRect();
+  computeTargets(sr.width, sr.height);
+  cells.forEach(c=>{
+    c.cur.x+=(c.tgt.x-c.cur.x)*EASE; c.cur.y+=(c.tgt.y-c.cur.y)*EASE;
+    c.cur.w+=(c.tgt.w-c.cur.w)*EASE; c.cur.h+=(c.tgt.h-c.cur.h)*EASE;
+    let d=divs[c.id];
+    if(!d){ d=document.createElement('div'); d.className='frame'; d.dataset.id=c.id;
+      framesEl.appendChild(d); divs[c.id]=d; }
+    d.style.left=c.cur.x+'%'; d.style.top=c.cur.y+'%';
+    d.style.width=Math.max(c.cur.w,0)+'%'; d.style.height=Math.max(c.cur.h,0)+'%';
+    d.classList.toggle('accent', active && c.id===ownerId);
+  });
+  requestAnimationFrame(loop);
+}
+loop();
+
+stageEl.addEventListener('pointermove', e=>{
+  const d=e.target.closest('.frame'); if(!d){ return; }
+  const r=d.getBoundingClientRect();
+  const mx=e.clientX-r.left, my=e.clientY-r.top;
+  const Mx=r.width*(1-HOTZONE)/2, My=r.height*(1-HOTZONE)/2;
+  if(mx>Mx && mx<r.width-Mx && my>My && my<r.height-My){
+    const id=+d.dataset.id;
+    if(id!==ownerId || !active){
+      const sr=stageEl.getBoundingClientRect();
+      sqCx=(e.clientX-sr.left)/sr.width*100; sqCy=(e.clientY-sr.top)/sr.height*100;
+      ownerId=id; active=true;
+    }
+  }
+});
+stageEl.addEventListener('pointerleave', ()=>{ active=false; ownerId=null; });
+stageEl.addEventListener('click', ()=>{ seed(); for(const k in divs){ divs[k].remove(); delete divs[k]; } });
+</script>
+</body>
+</html>

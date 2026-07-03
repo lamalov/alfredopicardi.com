@@ -1,0 +1,1523 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Line Art Ocean Cube</title>
+<style>
+  @font-face {
+    font-family: "Bitcount Grid Single";
+    src: url("../assets/fonts/BitcountGridSingle-Regular.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Source Code Pro";
+    src: url("../assets/fonts/Source_Code_Pro/static/SourceCodePro-Regular.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Source Code Pro";
+    src: url("../assets/fonts/Source_Code_Pro/static/SourceCodePro-Bold.ttf") format("truetype");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+  }
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html,
+  body {
+    margin: 0;
+    min-height: 100%;
+    background: #000;
+    color: #eafaff;
+    font-family: "Source Code Pro", monospace;
+  }
+  body {
+    overflow-x: hidden;
+    scrollbar-width: none;
+  }
+  body::-webkit-scrollbar { display: none; }
+  #stage {
+    position: fixed;
+    inset: 0;
+    background: #000;
+  }
+  canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  main {
+    position: relative;
+    z-index: 2;
+    min-height: 1280vh;
+    pointer-events: none;
+  }
+  .intro { min-height: 100vh; }
+  .tail { height: 1180vh; }
+  .copy-layer {
+    position: fixed;
+    z-index: 3;
+    left: clamp(30px, 3.7vw, 70px);
+    top: clamp(30px, 5.2vh, 64px);
+    width: min(588px, 41vw);
+    pointer-events: none;
+    color: #a9d6e8;
+    text-shadow: 0 0 11px rgba(103, 218, 255, 0.26);
+    transition: opacity 180ms linear;
+  }
+  .echolot-static-layer {
+    position: fixed;
+    inset: clamp(18px, 3.2vw, 56px);
+    z-index: 5;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(44px) scale(0.985);
+    transition: opacity 120ms linear, transform 120ms linear;
+    background:
+      radial-gradient(circle at 50% 44%, rgba(126, 220, 255, 0.08), transparent 42%),
+      rgba(0, 0, 0, 0.92);
+    border: 1px solid rgba(177, 231, 247, 0.14);
+    box-shadow:
+      0 0 0 1px rgba(0, 0, 0, 0.86),
+      0 30px 90px rgba(0, 0, 0, 0.86),
+      inset 0 0 70px rgba(72, 210, 255, 0.045);
+    overflow: hidden;
+  }
+  .echolot-static-layer::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background:
+      linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+    background-size: 40px 40px;
+    opacity: 0.26;
+    mix-blend-mode: screen;
+  }
+  .echolot-static-frame {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: #000;
+  }
+  .project-title {
+    margin: 0 0 4px;
+    min-height: 1.05em;
+    color: #b9e7de;
+    font-family: "Bitcount Grid Single", "Source Code Pro", monospace;
+    font-size: clamp(32px, 2.34vw, 43px);
+    font-weight: 400;
+    line-height: 0.9;
+    letter-spacing: 0;
+    text-shadow:
+      0 0 7px rgba(189, 255, 243, 0.38),
+      0 0 19px rgba(72, 220, 255, 0.12);
+  }
+  .project-kicker,
+  .copy-body {
+    font-family: "Source Code Pro", monospace;
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+  .project-kicker {
+    margin: 0;
+    min-height: 1.45em;
+    color: #b7def2;
+    font-size: clamp(10px, 0.72vw, 13px);
+    line-height: 1.18;
+  }
+  .copy-body {
+    margin-top: clamp(54px, 5.1vh, 64px);
+    color: #b9e7f7;
+    font-size: clamp(12px, 0.78vw, 14px);
+    line-height: 1.62;
+  }
+  .copy-line {
+    white-space: pre-wrap;
+    background: rgba(11, 15, 18, 0.82);
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+    padding: 0.05em 0.2em 0.08em;
+  }
+  .project-kicker .copy-line {
+    background: rgba(53, 55, 59, 0.82);
+    padding-block: 0.02em 0.07em;
+  }
+  .copy-body .copy-line:empty,
+  .project-title:empty,
+  .project-kicker .copy-line:empty {
+    background: transparent;
+    padding: 0;
+  }
+  .typed-caret::after {
+    content: "";
+    display: inline-block;
+    width: 0.62ch;
+    height: 1.05em;
+    margin-left: 0.08ch;
+    transform: translateY(0.16em);
+    background: currentColor;
+    opacity: 0.72;
+    animation: caret-blink 0.78s steps(1) infinite;
+  }
+  @keyframes caret-blink {
+    50% { opacity: 0; }
+  }
+  .vignette {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at 50% 38%, transparent 0 34%, rgba(0, 0, 0, 0.16) 58%, rgba(0, 0, 0, 0.92) 100%),
+      radial-gradient(circle at 50% 34%, rgba(255, 255, 255, 0.035), transparent 26%);
+    mix-blend-mode: screen;
+  }
+  @media (max-width: 700px) {
+    main { min-height: 1320vh; }
+    .intro { min-height: 96vh; }
+    .copy-layer {
+      left: 20px;
+      right: 20px;
+      top: 24px;
+      width: auto;
+    }
+    .project-title { font-size: 32px; }
+    .copy-body {
+      margin-top: 42px;
+      max-width: 35em;
+      font-size: 11px;
+      line-height: 1.52;
+    }
+    .echolot-static-layer {
+      inset: 14px;
+    }
+  }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js"
+  }
+}
+</script>
+</head>
+<body>
+  <div id="stage" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+  <aside class="copy-layer" aria-label="Echolot project text">
+    <h1 class="project-title" data-type-title></h1>
+    <p class="project-kicker"><span class="copy-line" data-type-kicker></span></p>
+    <p class="copy-body"><span class="copy-line typed-caret" data-type-body></span></p>
+  </aside>
+  <section class="echolot-static-layer" data-echolot-layer aria-label="Static Echolot resonance map">
+    <iframe
+      class="echolot-static-frame"
+      title="Echolot static resonance map"
+      data-echolot-frame
+      loading="eager"
+    ></iframe>
+  </section>
+  <main aria-label="Line art ocean cube">
+    <section class="intro"></section>
+    <section class="tail"></section>
+  </main>
+
+<script type="module">
+import * as THREE from "three";
+
+const stage = document.getElementById("stage");
+const copyLayer = document.querySelector(".copy-layer");
+const echolotLayer = document.querySelector("[data-echolot-layer]");
+const echolotFrame = document.querySelector("[data-echolot-frame]");
+const typeTitleEl = document.querySelector("[data-type-title]");
+const typeKickerEl = document.querySelector("[data-type-kicker]");
+const typeBodyEl = document.querySelector("[data-type-body]");
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const rippleControls = {
+  amount: 12.85,
+  scale: 7.0,
+  speed: 0.2
+};
+const titleText = "Echolot";
+const kickerText = "Wie tief geht ein Gedanke? A tool that reads downward";
+const bodyText = `The feed is a surface. A war, an election, a kiss at a concert - all of it moves through the same format, handled the same way, cut loose from where it happened and passed around until it's light enough for everyone to play with. The further a moment travels, the less it belongs to anyone.
+
+That shallowness is algorithmic. The feed polarizes because only the lightest version of a thought travels, arriving without its ground: where it comes from, who carried it, what it stands on. People don't disagree more than they did before social media.
+
+Texts once had to be written, printed, carried; agreement gathered slowly enough to take a shape. Depth had time to form.
+
+An echo sounder measures depth with sound. Echolot does it with texts. You put one in and it drops a line under each argument - down to the thinkers, the philosophers, the essays that shaped it long before it surfaced.
+
+We're not short on opinions. We're short on context. And I want my own thinking to have roots.
+
+The following demo is a frozen fragment — a few maps, hard-coded, nothing live. The real thing is on my GitHub, @lamalov — or write me. Better on a desktop than on a phone.
+
+//ECHOLOT / OWN WORK / 2025`;
+let lastTitleCount = -1;
+let lastKickerCount = -1;
+let lastBodyCount = -1;
+let echolotWasInteractive = false;
+
+function makeEcholotFrameUrl() {
+  const mapPath = "../echolot/Online_Dating_Emily-Witt_RESONANCE-MAP_02.json";
+  const staticVersion = "20260702-colleen-safe";
+  const query = `static=1&v=${encodeURIComponent(staticVersion)}&map=${encodeURIComponent(mapPath)}`;
+  const frameUrl = new URL("../assets/echolot-app/index.html", window.location.href);
+  frameUrl.search = query;
+  frameUrl.searchParams.set("embed", "20260703-d06");
+  return frameUrl.href;
+}
+
+if (echolotFrame instanceof HTMLIFrameElement) {
+  echolotFrame.src = makeEcholotFrameUrl();
+}
+
+const renderer = new THREE.WebGLRenderer({
+  antialias: true,
+  alpha: false,
+  powerPreference: "high-performance"
+});
+renderer.setClearColor(0x000000, 1);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.65));
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.2;
+stage.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.fog = new THREE.FogExp2(0x000000, 0.014);
+
+const camera = new THREE.PerspectiveCamera(40, window.innerWidth / window.innerHeight, 0.05, 160);
+const clock = new THREE.Clock();
+const scroll = { target: 0, current: 0 };
+const pointer = new THREE.Vector2();
+
+const waterGroup = new THREE.Group();
+scene.add(waterGroup);
+const anchorGroup = new THREE.Group();
+waterGroup.add(anchorGroup);
+
+const size = 3.675;
+const topY = 0.82;
+const cubeHeight = 2.3625;
+const bottomY = topY - cubeHeight;
+const gridSize = 118;
+const sideRows = 28;
+const half = size * 0.5;
+
+const deepColor = new THREE.Color(0x073c56);
+const midColor = new THREE.Color(0x5bdcff);
+const crestColor = new THREE.Color(0xf3fdff);
+const tmpColor = new THREE.Color();
+const tmpColorB = new THREE.Color();
+const tmpVec = new THREE.Vector3();
+const upVec = new THREE.Vector3(0, 1, 0);
+
+const oceanWaves = [
+  { dir: new THREE.Vector2(1.0, 0.18).normalize(), amp: 0.18, len: 3.6, speed: 0.72, phase: 0.0, steep: 0.16 },
+  { dir: new THREE.Vector2(0.76, 0.64).normalize(), amp: 0.12, len: 2.35, speed: 0.94, phase: 1.7, steep: 0.12 },
+  { dir: new THREE.Vector2(-0.22, 0.98).normalize(), amp: 0.085, len: 1.42, speed: 1.25, phase: 4.1, steep: 0.08 },
+  { dir: new THREE.Vector2(0.94, -0.34).normalize(), amp: 0.06, len: 0.82, speed: 1.65, phase: 2.8, steep: 0.045 },
+  { dir: new THREE.Vector2(-0.72, 0.42).normalize(), amp: 0.04, len: 0.54, speed: 1.95, phase: 5.2, steep: 0.025 }
+];
+
+function oceanAt(x, z, time) {
+  let h = 0;
+  let dx = 0;
+  let dz = 0;
+  for (const wave of oceanWaves) {
+    const k = (Math.PI * 2) / wave.len;
+    const p = k * (wave.dir.x * x + wave.dir.y * z) - time * wave.speed + wave.phase;
+    const s = Math.sin(p);
+    const c = Math.cos(p);
+    h += wave.amp * s;
+    dx += wave.dir.x * wave.amp * wave.steep * c;
+    dz += wave.dir.y * wave.amp * wave.steep * c;
+  }
+  h += Math.sin(x * 3.8 - z * 1.7 + time * 1.55) * 0.018;
+  h += Math.sin(x * 6.4 + z * 4.1 - time * 2.1) * 0.011;
+  return { h, dx, dz };
+}
+
+function fract(value) {
+  return value - Math.floor(value);
+}
+
+function noiseHash(x, z) {
+  return fract(Math.sin(x * 127.1 + z * 311.7) * 43758.5453123);
+}
+
+function valueNoise(x, z) {
+  const x0 = Math.floor(x);
+  const z0 = Math.floor(z);
+  const fx = x - x0;
+  const fz = z - z0;
+  const ux = fx * fx * (3 - fx * 2);
+  const uz = fz * fz * (3 - fz * 2);
+  const a = noiseHash(x0, z0);
+  const b = noiseHash(x0 + 1, z0);
+  const c = noiseHash(x0, z0 + 1);
+  const d = noiseHash(x0 + 1, z0 + 1);
+  return THREE.MathUtils.lerp(
+    THREE.MathUtils.lerp(a, b, ux),
+    THREE.MathUtils.lerp(c, d, ux),
+    uz
+  );
+}
+
+function hardenNoise(value, power = 0.48) {
+  const centered = value * 2 - 1;
+  return Math.sign(centered) * Math.pow(Math.abs(centered), power) * 0.5;
+}
+
+function windRippleAt(x, z, time) {
+  const amount = rippleControls.amount;
+  if (amount <= 0) return 0;
+  const s = Math.max(0.05, rippleControls.scale);
+  const t = time * rippleControls.speed;
+  const freq = 3.0 + s * 1.22;
+  const advX = x * freq + z * 0.44 + t * 1.25;
+  const advZ = z * freq * 0.72 - x * 0.29 - t * 0.86;
+  const patch = hardenNoise(valueNoise(advX * 0.58 + 19.4, advZ * 0.52 - 7.1), 0.36);
+  const ridgeA = 0.5 - Math.abs(valueNoise(advX * 1.42, advZ * 1.08) - 0.5);
+  const ridgeB = 0.5 - Math.abs(valueNoise(advX * 2.72 + 13.7, advZ * 2.05 - 8.1) - 0.5);
+  const n1 = hardenNoise(valueNoise(advX, advZ), 0.42);
+  const n2 = hardenNoise(valueNoise(advX * 2.08 + 13.7, advZ * 1.54 - 8.1), 0.5);
+  const n3 = hardenNoise(valueNoise(advX * 3.84 - 4.6, advZ * 2.86 + 19.2), 0.58);
+  const streak =
+    Math.sin((x * 3.4 + z * 0.95) * (1.45 + s * 0.12) - t * 4.1 + patch * 5.6) * 0.18;
+  const ridged = (ridgeA * 0.62 + ridgeB * 0.38 - 0.25) * 1.35;
+  const chop = patch * 0.5 + n1 * 0.28 + n2 * 0.18 + n3 * 0.1 + ridged * 0.26 + streak;
+  return chop * amount * 0.0135;
+}
+
+function oceanHeight(x, z, time) {
+  return oceanAt(x, z, time).h + windRippleAt(x, z, time) + sim.sample(x, z) * 0.34;
+}
+
+function makeCausticTexture() {
+  const canvas = document.createElement("canvas");
+  canvas.width = 1024;
+  canvas.height = 1024;
+  const ctx = canvas.getContext("2d");
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.globalCompositeOperation = "lighter";
+
+  for (let i = 0; i < 260; i += 1) {
+    const x = Math.abs(hash2(i * 17.1, 2.4)) * canvas.width;
+    const y = Math.abs(hash2(3.7, i * 21.9)) * canvas.height;
+    const r = 20 + Math.abs(hash2(i * 9.3, i)) * 90;
+    const squish = 0.28 + Math.abs(hash2(i, 12.8)) * 0.9;
+    const rot = hash2(i * 4.4, 8.8) * Math.PI;
+    const alpha = 0.018 + Math.abs(hash2(i, 44.0)) * 0.05;
+
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(rot);
+    ctx.scale(1, squish);
+    ctx.strokeStyle = `rgba(170,245,255,${alpha})`;
+    ctx.lineWidth = 1.4 + Math.abs(hash2(i, 9.0)) * 2.8;
+    ctx.beginPath();
+    for (let a = 0; a <= Math.PI * 2 + 0.1; a += 0.18) {
+      const wobble = 0.72 + Math.sin(a * 3.0 + i) * 0.18 + Math.sin(a * 7.0 + i * 1.7) * 0.1;
+      const px = Math.cos(a) * r * wobble;
+      const py = Math.sin(a) * r * wobble;
+      if (a === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+    ctx.closePath();
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  for (let i = 0; i < 80; i += 1) {
+    const x0 = Math.abs(hash2(i, 33.0)) * canvas.width;
+    const y0 = Math.abs(hash2(15.0, i)) * canvas.height;
+    ctx.strokeStyle = `rgba(230,255,255,${0.025 + Math.abs(hash2(i, 19.0)) * 0.06})`;
+    ctx.lineWidth = 1.0 + Math.abs(hash2(i, 27.0)) * 2.0;
+    ctx.beginPath();
+    ctx.moveTo(x0, y0);
+    for (let j = 1; j < 6; j += 1) {
+      const x = x0 + (hash2(i * 3.0, j * 7.0) - 0.5) * 260;
+      const y = y0 + (hash2(j * 5.0, i * 11.0) - 0.5) * 180;
+      ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+  }
+
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.wrapS = THREE.RepeatWrapping;
+  texture.wrapT = THREE.RepeatWrapping;
+  texture.repeat.set(1.35, 1.35);
+  texture.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+  return texture;
+}
+
+function clamp(value, min, max) {
+  return Math.max(min, Math.min(max, value));
+}
+
+function smoothstep(edge0, edge1, x) {
+  const t = clamp((x - edge0) / (edge1 - edge0), 0, 1);
+  return t * t * (3 - 2 * t);
+}
+
+function hash2(x, y) {
+  return (Math.sin(x * 127.1 + y * 311.7) * 43758.5453123) % 1;
+}
+
+class WaterSim {
+  constructor(n, worldSize) {
+    this.n = n;
+    this.size = worldSize;
+    this.count = n * n;
+    this.h = new Float32Array(this.count);
+    this.v = new Float32Array(this.count);
+    this.nextV = new Float32Array(this.count);
+    this.normal = new Float32Array(this.count * 3);
+    this.stepScale = worldSize / (n - 1);
+    this.tick = 0;
+
+    for (let z = 0; z < n; z += 1) {
+      for (let x = 0; x < n; x += 1) {
+        const wx = this.toWorld(x);
+        const wz = this.toWorld(z);
+        const i = this.index(x, z);
+        const grain = (hash2(x * 3.17, z * 5.91) - 0.5) * 0.045;
+        this.h[i] =
+          Math.sin(wx * 1.17 + wz * 0.39) * 0.09 +
+          Math.sin(wz * 1.74 - wx * 0.23) * 0.07 +
+          Math.sin((wx + wz) * 2.33 + Math.sin(wx * 0.8) * 1.7) * 0.045 +
+          grain;
+      }
+    }
+  }
+
+  index(x, z) {
+    return z * this.n + x;
+  }
+
+  toWorld(i) {
+    return (i / (this.n - 1) - 0.5) * this.size;
+  }
+
+  toGrid(value) {
+    return (value / this.size + 0.5) * (this.n - 1);
+  }
+
+  sample(x, z) {
+    const gx = clamp(this.toGrid(x), 0, this.n - 1.001);
+    const gz = clamp(this.toGrid(z), 0, this.n - 1.001);
+    const x0 = Math.floor(gx);
+    const z0 = Math.floor(gz);
+    const x1 = Math.min(this.n - 1, x0 + 1);
+    const z1 = Math.min(this.n - 1, z0 + 1);
+    const tx = gx - x0;
+    const tz = gz - z0;
+    const h00 = this.h[this.index(x0, z0)];
+    const h10 = this.h[this.index(x1, z0)];
+    const h01 = this.h[this.index(x0, z1)];
+    const h11 = this.h[this.index(x1, z1)];
+    const h0 = h00 + (h10 - h00) * tx;
+    const h1 = h01 + (h11 - h01) * tx;
+    return h0 + (h1 - h0) * tz;
+  }
+
+  normalAt(x, z, out) {
+    const eps = this.stepScale * 1.5;
+    const hx = this.sample(x - eps, z) - this.sample(x + eps, z);
+    const hz = this.sample(x, z - eps) - this.sample(x, z + eps);
+    out.set(hx, eps * 2.0, hz).normalize();
+    return out;
+  }
+
+  addDrop(x, z, radius, strength) {
+    const gx = this.toGrid(x);
+    const gz = this.toGrid(z);
+    const r = Math.max(1, radius / this.stepScale);
+    const minX = Math.max(1, Math.floor(gx - r));
+    const maxX = Math.min(this.n - 2, Math.ceil(gx + r));
+    const minZ = Math.max(1, Math.floor(gz - r));
+    const maxZ = Math.min(this.n - 2, Math.ceil(gz + r));
+    for (let zi = minZ; zi <= maxZ; zi += 1) {
+      for (let xi = minX; xi <= maxX; xi += 1) {
+        const dx = (xi - gx) / r;
+        const dz = (zi - gz) / r;
+        const d2 = dx * dx + dz * dz;
+        if (d2 < 1) {
+          const bell = Math.cos(Math.sqrt(d2) * Math.PI) * 0.5 + 0.5;
+          this.v[this.index(xi, zi)] += bell * strength;
+        }
+      }
+    }
+  }
+
+  addStorm(time) {
+    const wind = Math.sin(time * 0.6) * 0.012;
+    for (let z = 3; z < this.n - 3; z += 13) {
+      for (let x = 3; x < this.n - 3; x += 17) {
+        const i = this.index(x, z);
+        this.v[i] += Math.sin(time * 1.8 + x * 0.31 + z * 0.19) * 0.004 + wind * 0.1;
+      }
+    }
+    if (this.tick % 8 === 0) {
+      const x = (hash2(this.tick, 4.2) - 0.5) * this.size * 0.8;
+      const z = (hash2(9.1, this.tick) - 0.5) * this.size * 0.8;
+      this.addDrop(x, z, 0.18 + Math.abs(hash2(x, z)) * 0.36, 0.014 + Math.abs(hash2(z, x)) * 0.032);
+    }
+    if (this.tick % 13 === 0) {
+      const x = (hash2(this.tick * 2.7, 11.4) - 0.5) * this.size * 0.88;
+      const z = (hash2(5.8, this.tick * 1.9) - 0.5) * this.size * 0.88;
+      this.addDrop(x, z, 0.12 + Math.abs(hash2(x * 2.0, z)) * 0.18, -0.012 - Math.abs(hash2(z, x * 2.0)) * 0.018);
+    }
+  }
+
+  step(time) {
+    this.tick += 1;
+    this.addStorm(time);
+    const n = this.n;
+    for (let z = 1; z < n - 1; z += 1) {
+      for (let x = 1; x < n - 1; x += 1) {
+        const i = this.index(x, z);
+        const avg =
+          (this.h[i - 1] + this.h[i + 1] + this.h[i - n] + this.h[i + n]) * 0.25;
+        const lap = avg - this.h[i];
+        const gustA = hash2(x + Math.floor(time * 9.0), z * 1.73) - 0.5;
+        const gustB = hash2(x * 0.51 - Math.floor(time * 6.0), z + 19.3) - 0.5;
+        const broad =
+          Math.sin(x * 0.11 + time * 0.83) * 0.00035 +
+          Math.sin(z * 0.16 - time * 0.67) * 0.00028;
+        const windForce = broad + (gustA * 0.00075 + gustB * 0.00045);
+        this.nextV[i] = (this.v[i] + lap * 0.86 + windForce) * 0.993;
+      }
+    }
+    for (let z = 1; z < n - 1; z += 1) {
+      for (let x = 1; x < n - 1; x += 1) {
+        const i = this.index(x, z);
+        this.v[i] = this.nextV[i];
+        this.h[i] += this.v[i];
+        if (this.h[i] > 0.68) {
+          this.h[i] = 0.68;
+          this.v[i] *= -0.28;
+        } else if (this.h[i] < -0.48) {
+          this.h[i] = -0.48;
+          this.v[i] *= -0.22;
+        }
+        this.h[i] *= 0.9995;
+      }
+    }
+
+    for (let i = 0; i < n; i += 1) {
+      this.h[this.index(0, i)] = this.h[this.index(1, i)] * 0.96;
+      this.h[this.index(n - 1, i)] = this.h[this.index(n - 2, i)] * 0.96;
+      this.h[this.index(i, 0)] = this.h[this.index(i, 1)] * 0.96;
+      this.h[this.index(i, n - 1)] = this.h[this.index(i, n - 2)] * 0.96;
+    }
+  }
+}
+
+const sim = new WaterSim(gridSize, size);
+
+function makeWaterGeometry() {
+  const positions = new Float32Array(gridSize * gridSize * 3);
+  const colors = new Float32Array(gridSize * gridSize * 3);
+  const uvs = new Float32Array(gridSize * gridSize * 2);
+  const indices = [];
+
+  for (let z = 0; z < gridSize; z += 1) {
+    for (let x = 0; x < gridSize; x += 1) {
+      const i = z * gridSize + x;
+      positions[i * 3] = sim.toWorld(x);
+      positions[i * 3 + 1] = topY;
+      positions[i * 3 + 2] = sim.toWorld(z);
+      colors[i * 3] = 0.1;
+      colors[i * 3 + 1] = 0.74;
+      colors[i * 3 + 2] = 0.92;
+      uvs[i * 2] = x / (gridSize - 1);
+      uvs[i * 2 + 1] = z / (gridSize - 1);
+    }
+  }
+
+  for (let z = 0; z < gridSize - 1; z += 1) {
+    for (let x = 0; x < gridSize - 1; x += 1) {
+      const a = z * gridSize + x;
+      indices.push(a, a + 1, a + gridSize, a + 1, a + gridSize + 1, a + gridSize);
+    }
+  }
+
+  const geometry = new THREE.BufferGeometry();
+  geometry.setIndex(indices);
+  geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3).setUsage(THREE.DynamicDrawUsage));
+  geometry.setAttribute("color", new THREE.BufferAttribute(colors, 3).setUsage(THREE.DynamicDrawUsage));
+  geometry.setAttribute("uv", new THREE.BufferAttribute(uvs, 2));
+  return geometry;
+}
+
+const waterMaterial = new THREE.MeshPhysicalMaterial({
+  vertexColors: true,
+  roughness: 0.12,
+  metalness: 0.0,
+  clearcoat: 0.55,
+  clearcoatRoughness: 0.12,
+  transmission: 0,
+  thickness: 0,
+  transparent: true,
+  opacity: 0.22,
+  emissive: 0x0a8fb6,
+  emissiveIntensity: 0.14,
+  side: THREE.DoubleSide,
+  envMapIntensity: 0.18,
+  depthWrite: false
+});
+
+const waterMesh = new THREE.Mesh(makeWaterGeometry(), waterMaterial);
+waterMesh.renderOrder = 8;
+waterGroup.add(waterMesh);
+
+const causticTexture = makeCausticTexture();
+const surfaceCaustics = new THREE.Mesh(
+  waterMesh.geometry,
+  new THREE.MeshBasicMaterial({
+    map: causticTexture,
+    color: 0x9ff4ff,
+    transparent: true,
+    opacity: 0.16,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false,
+    toneMapped: false
+  })
+);
+surfaceCaustics.renderOrder = 9;
+surfaceCaustics.visible = false;
+waterGroup.add(surfaceCaustics);
+
+const sideMaterial = new THREE.MeshPhysicalMaterial({
+  color: 0x4bdcff,
+  roughness: 0.22,
+  metalness: 0.0,
+  clearcoat: 0.2,
+  clearcoatRoughness: 0.22,
+  transmission: 0,
+  thickness: 0,
+  transparent: true,
+  opacity: 0.0,
+  emissive: 0x0b7696,
+  emissiveIntensity: 0.05,
+  side: THREE.DoubleSide,
+  depthWrite: false,
+  envMapIntensity: 0.15
+});
+
+function makeSide(edge) {
+  const columns = gridSize;
+  const rows = sideRows;
+  const positions = new Float32Array(columns * rows * 3);
+  const colors = new Float32Array(columns * rows * 3);
+  const indices = [];
+  for (let r = 0; r < rows; r += 1) {
+    for (let c = 0; c < columns; c += 1) {
+      const i = r * columns + c;
+      const t = c / (columns - 1);
+      const v = r / (rows - 1);
+      let x = -half + t * size;
+      let z = half;
+      if (edge === "back") z = -half;
+      if (edge === "left") {
+        z = -half + t * size;
+        x = -half;
+      }
+      if (edge === "right") {
+        z = -half + t * size;
+        x = half;
+      }
+      positions[i * 3] = x;
+      positions[i * 3 + 1] = topY - v * cubeHeight;
+      positions[i * 3 + 2] = z;
+      colors[i * 3] = 0.08;
+      colors[i * 3 + 1] = 0.72;
+      colors[i * 3 + 2] = 0.95;
+    }
+  }
+  for (let r = 0; r < rows - 1; r += 1) {
+    for (let c = 0; c < columns - 1; c += 1) {
+      const a = r * columns + c;
+      indices.push(a, a + columns, a + 1, a + 1, a + columns, a + columns + 1);
+    }
+  }
+  const geometry = new THREE.BufferGeometry();
+  geometry.setIndex(indices);
+  geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3).setUsage(THREE.DynamicDrawUsage));
+  geometry.setAttribute("color", new THREE.BufferAttribute(colors, 3).setUsage(THREE.DynamicDrawUsage));
+  geometry.computeVertexNormals();
+  const mesh = new THREE.Mesh(geometry, sideMaterial);
+  waterGroup.add(mesh);
+  return { mesh, edge, columns, rows };
+}
+
+const sides = ["front", "back", "left", "right"].map(makeSide);
+
+const bottomMaterial = new THREE.MeshPhysicalMaterial({
+  color: 0x2bd3f8,
+  roughness: 0.32,
+  transparent: true,
+  opacity: 0.12,
+  transmission: 0,
+  side: THREE.DoubleSide,
+  depthWrite: false
+});
+const bottom = new THREE.Mesh(new THREE.PlaneGeometry(size, size, 24, 24), bottomMaterial);
+bottom.rotation.x = -Math.PI / 2;
+bottom.position.y = bottomY;
+bottom.visible = false;
+waterGroup.add(bottom);
+
+const edgeLines = new THREE.LineSegments(
+  new THREE.BufferGeometry().setFromPoints([
+    new THREE.Vector3(-half, bottomY, -half), new THREE.Vector3(-half, topY, -half),
+    new THREE.Vector3(half, bottomY, -half), new THREE.Vector3(half, topY, -half),
+    new THREE.Vector3(-half, bottomY, half), new THREE.Vector3(-half, topY, half),
+    new THREE.Vector3(half, bottomY, half), new THREE.Vector3(half, topY, half),
+    new THREE.Vector3(-half, bottomY, -half), new THREE.Vector3(half, bottomY, -half),
+    new THREE.Vector3(half, bottomY, -half), new THREE.Vector3(half, bottomY, half),
+    new THREE.Vector3(half, bottomY, half), new THREE.Vector3(-half, bottomY, half),
+    new THREE.Vector3(-half, bottomY, half), new THREE.Vector3(-half, bottomY, -half)
+  ]),
+  new THREE.LineBasicMaterial({
+    color: 0xffffff,
+    transparent: true,
+    opacity: 0.72,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false
+  })
+);
+waterGroup.add(edgeLines);
+
+const depthGuideGroup = new THREE.Group();
+depthGuideGroup.renderOrder = 38;
+waterGroup.add(depthGuideGroup);
+const guideDepth = 11.2 * 0.66;
+const guideSpacing = guideDepth / 4;
+const guideOpacity = [0.46, 0.34, 0.24, 0.14];
+for (let i = 0; i < 4; i += 1) {
+  const y = bottomY - guideSpacing * (i + 1);
+  const guide = new THREE.LineLoop(
+    new THREE.BufferGeometry().setFromPoints([
+      new THREE.Vector3(-half, y, -half),
+      new THREE.Vector3(half, y, -half),
+      new THREE.Vector3(half, y, half),
+      new THREE.Vector3(-half, y, half)
+    ]),
+    new THREE.LineBasicMaterial({
+      color: 0xffffff,
+      transparent: true,
+      opacity: guideOpacity[i],
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+      depthTest: false,
+      toneMapped: false
+    })
+  );
+  guide.renderOrder = 38;
+  depthGuideGroup.add(guide);
+}
+
+const sketchLineMaterial = new THREE.LineBasicMaterial({
+  color: 0xffffff,
+  transparent: true,
+  opacity: 0.72,
+  blending: THREE.AdditiveBlending,
+  depthWrite: false,
+  depthTest: false,
+  toneMapped: false
+});
+const surfaceSketchGroup = new THREE.Group();
+surfaceSketchGroup.renderOrder = 60;
+waterGroup.add(surfaceSketchGroup);
+const surfaceSketchLines = [];
+
+function makeSketchLine(direction, offset, start, span, points, opacity, lift, seed) {
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute("position", new THREE.BufferAttribute(new Float32Array(points * 3), 3).setUsage(THREE.DynamicDrawUsage));
+  const material = sketchLineMaterial.clone();
+  material.opacity = opacity;
+  const line = new THREE.Line(geometry, material);
+  line.renderOrder = 62;
+  surfaceSketchGroup.add(line);
+  surfaceSketchLines.push({ direction, offset, start, span, points, opacity, lift, seed, line });
+}
+
+for (let i = 0; i < 34; i += 1) {
+  const z = -half + (i / 33) * size;
+  const wobble = hash2(i * 8.1, 3.4) - 0.5;
+  const start = -half + Math.max(0, wobble) * 0.5;
+  const span = size * (0.78 + Math.abs(hash2(i * 1.9, 8.2)) * 0.28);
+  makeSketchLine("x", z, start, span, 86, 0.18 + Math.abs(hash2(i, 4.2)) * 0.38, 0.012, i * 1.73);
+}
+for (let i = 0; i < 18; i += 1) {
+  const x = -half + (i / 17) * size;
+  makeSketchLine("z", x, -half, size, 70, 0.025 + Math.abs(hash2(5.3, i)) * 0.055, 0.016, 20 + i * 2.17);
+}
+for (let i = 0; i < 46; i += 1) {
+  const z = -half + Math.abs(hash2(i * 0.7, 12.1)) * size;
+  const start = -half + Math.abs(hash2(4.8, i * 1.2)) * size * 0.76;
+  const span = 0.18 + Math.abs(hash2(i * 2.6, 9.5)) * 0.54;
+  makeSketchLine("x", z, start, span, 18, 0.28 + Math.abs(hash2(i, 17.0)) * 0.36, 0.026, 100 + i * 3.1);
+}
+makeSketchLine("x", -half, -half, size, 96, 0.86, 0.02, 301);
+makeSketchLine("x", half, -half, size, 96, 0.86, 0.02, 302);
+makeSketchLine("z", -half, -half, size, 96, 0.78, 0.02, 303);
+makeSketchLine("z", half, -half, size, 96, 0.78, 0.02, 304);
+
+const causticGroup = new THREE.Group();
+causticGroup.visible = false;
+waterGroup.add(causticGroup);
+for (let i = 0; i < 24; i += 1) {
+  const points = [];
+  const cx = (hash2(i * 3.3, 7.1) - 0.5) * size * 0.86;
+  const cz = (hash2(8.2, i * 5.7) - 0.5) * size * 0.86;
+  const radius = 0.14 + Math.abs(hash2(i, i * 2.0)) * 0.36;
+  for (let j = 0; j < 36; j += 1) {
+    const a = (j / 35) * Math.PI * 2;
+    const wobble = 0.65 + Math.abs(hash2(i * 4.0, j * 1.7)) * 0.55;
+    const x = cx + Math.cos(a) * radius * wobble;
+    const z = cz + Math.sin(a) * radius * (1.4 - wobble * 0.45);
+    points.push(new THREE.Vector3(x, bottomY + 0.018, z));
+  }
+  const line = new THREE.Line(
+    new THREE.BufferGeometry().setFromPoints(points),
+    new THREE.LineBasicMaterial({
+      color: 0x8eedff,
+      transparent: true,
+      opacity: i % 4 === 0 ? 0.1 : 0.045,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false
+    })
+  );
+  causticGroup.add(line);
+}
+
+function roundedRectPath(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.lineTo(x + w - r, y);
+  ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+  ctx.lineTo(x + w, y + h - r);
+  ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  ctx.lineTo(x + r, y + h);
+  ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+  ctx.lineTo(x, y + r);
+  ctx.quadraticCurveTo(x, y, x + r, y);
+  ctx.closePath();
+}
+
+function makeIconTexture(kind) {
+  const canvas = document.createElement("canvas");
+  canvas.width = 512;
+  canvas.height = 512;
+  const ctx = canvas.getContext("2d");
+  ctx.clearRect(0, 0, 512, 512);
+  roundedRectPath(ctx, 24, 24, 464, 464, 96);
+  ctx.clip();
+  if (kind === "instagram") {
+    const g = ctx.createLinearGradient(40, 460, 460, 40);
+    g.addColorStop(0, "#ffd34d");
+    g.addColorStop(0.35, "#ef3f74");
+    g.addColorStop(0.72, "#9d38f0");
+    g.addColorStop(1, "#36a5ff");
+    ctx.fillStyle = g;
+    ctx.fillRect(24, 24, 464, 464);
+    ctx.strokeStyle = "#fff";
+    ctx.lineWidth = 34;
+    roundedRectPath(ctx, 142, 142, 228, 228, 64);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(256, 256, 58, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(335, 176, 17, 0, Math.PI * 2);
+    ctx.fillStyle = "#fff";
+    ctx.fill();
+  } else if (kind === "youtube") {
+    ctx.fillStyle = "#e6382d";
+    ctx.fillRect(24, 24, 464, 464);
+    ctx.fillStyle = "#fff";
+    roundedRectPath(ctx, 118, 166, 276, 180, 42);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(238, 211);
+    ctx.lineTo(238, 301);
+    ctx.lineTo(314, 256);
+    ctx.closePath();
+    ctx.fillStyle = "#e6382d";
+    ctx.fill();
+  } else {
+    ctx.fillStyle = "#0f1116";
+    ctx.fillRect(24, 24, 464, 464);
+    ctx.strokeStyle = "#f3fbff";
+    ctx.lineWidth = 34;
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(164, 152);
+    ctx.lineTo(350, 360);
+    ctx.moveTo(350, 152);
+    ctx.lineTo(164, 360);
+    ctx.stroke();
+  }
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+  return texture;
+}
+
+function makeIconBlock(kind, bodyColor) {
+  const group = new THREE.Group();
+  const bodyWidth = 0.37;
+  const bodyHeight = 0.09;
+  const radius = 0.055;
+  const shape = new THREE.Shape();
+  shape.moveTo(-bodyWidth * 0.5 + radius, -bodyWidth * 0.5);
+  shape.lineTo(bodyWidth * 0.5 - radius, -bodyWidth * 0.5);
+  shape.quadraticCurveTo(bodyWidth * 0.5, -bodyWidth * 0.5, bodyWidth * 0.5, -bodyWidth * 0.5 + radius);
+  shape.lineTo(bodyWidth * 0.5, bodyWidth * 0.5 - radius);
+  shape.quadraticCurveTo(bodyWidth * 0.5, bodyWidth * 0.5, bodyWidth * 0.5 - radius, bodyWidth * 0.5);
+  shape.lineTo(-bodyWidth * 0.5 + radius, bodyWidth * 0.5);
+  shape.quadraticCurveTo(-bodyWidth * 0.5, bodyWidth * 0.5, -bodyWidth * 0.5, bodyWidth * 0.5 - radius);
+  shape.lineTo(-bodyWidth * 0.5, -bodyWidth * 0.5 + radius);
+  shape.quadraticCurveTo(-bodyWidth * 0.5, -bodyWidth * 0.5, -bodyWidth * 0.5 + radius, -bodyWidth * 0.5);
+
+  const bodyGeometry = new THREE.ExtrudeGeometry(shape, {
+    depth: bodyHeight,
+    bevelEnabled: true,
+    bevelSize: 0.014,
+    bevelThickness: 0.014,
+    bevelSegments: 5,
+    curveSegments: 12
+  });
+  const bodyPositions = bodyGeometry.attributes.position;
+  for (let i = 0; i < bodyPositions.count; i += 1) {
+    const x = bodyPositions.getX(i);
+    const y = bodyPositions.getY(i);
+    const z = bodyPositions.getZ(i);
+    bodyPositions.setXYZ(i, x, z - bodyHeight * 0.5, y);
+  }
+  bodyPositions.needsUpdate = true;
+  bodyGeometry.computeVertexNormals();
+
+  const body = new THREE.Mesh(
+    bodyGeometry,
+    new THREE.MeshPhysicalMaterial({
+      color: bodyColor,
+      roughness: 0.18,
+      metalness: 0.1,
+      clearcoat: 1,
+      clearcoatRoughness: 0.08
+    })
+  );
+  group.add(body);
+  const face = new THREE.Mesh(
+    new THREE.PlaneGeometry(0.36, 0.36),
+    new THREE.MeshBasicMaterial({
+      map: makeIconTexture(kind),
+      transparent: true,
+      toneMapped: false,
+      side: THREE.DoubleSide,
+      depthWrite: false
+    })
+  );
+  face.rotation.x = -Math.PI / 2;
+  face.position.y = 0.049;
+  face.renderOrder = 20;
+  group.add(face);
+  return group;
+}
+
+const cableLineMaterial = new THREE.LineBasicMaterial({
+  vertexColors: true,
+  transparent: true,
+  opacity: 0.95,
+  blending: THREE.AdditiveBlending,
+  depthWrite: false
+});
+const wakeMaterial = new THREE.LineBasicMaterial({
+  color: 0xffffff,
+  transparent: true,
+  opacity: 0.42,
+  blending: THREE.AdditiveBlending,
+  depthWrite: false
+});
+const depthSphereMaterial = new THREE.MeshPhysicalMaterial({
+  color: 0x111719,
+  roughness: 0.26,
+  metalness: 0,
+  clearcoat: 0.45,
+  clearcoatRoughness: 0.18,
+  transparent: true,
+  opacity: 0.5,
+  emissive: 0x051316,
+  emissiveIntensity: 0.2,
+  blending: THREE.NormalBlending,
+  depthWrite: false
+});
+const depthSphereGeometry = new THREE.SphereGeometry(0.08, 32, 18);
+const ropeDepth = 11.2;
+
+function makeAuraTexture(seed) {
+  const canvas = document.createElement("canvas");
+  canvas.width = 512;
+  canvas.height = 512;
+  const ctx = canvas.getContext("2d");
+  const center = 256;
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.translate(center, center);
+  ctx.lineCap = "butt";
+
+  for (let i = 0; i < 240; i += 1) {
+    const t = i / 240;
+    const angle = t * Math.PI * 2;
+    const wave =
+      Math.sin(angle * 3.0 + seed) * 18 +
+      Math.sin(angle * 7.0 - seed * 1.7) * 10 +
+      (hash2(i * 1.91, seed) - 0.5) * 18;
+    const inner = 59 + Math.sin(angle * 5.0 + seed * 0.3) * 2;
+    const outer = Math.min(250, inner + 138 + wave * 1.7);
+    const alpha = 0.24 + Math.max(0, Math.sin(angle * 2.0 + seed)) * 0.42;
+    ctx.strokeStyle = `rgba(255,255,255,${alpha})`;
+    ctx.lineWidth = 1.15 + Math.abs(hash2(seed, i * 0.37)) * 0.65;
+    ctx.beginPath();
+    ctx.moveTo(Math.cos(angle) * inner, Math.sin(angle) * inner);
+    ctx.lineTo(Math.cos(angle) * outer, Math.sin(angle) * outer);
+    ctx.stroke();
+  }
+
+  for (let i = 0; i < 84; i += 1) {
+    const t = i / 84;
+    const angle = t * Math.PI * 2 + seed * 0.25;
+    const inner = 49 + Math.sin(angle * 4.0) * 1.5;
+    const outer = Math.min(250, inner + 178 + Math.sin(angle * 3.0 + seed) * 22);
+    ctx.strokeStyle = `rgba(255,255,255,${0.055 + Math.abs(hash2(i, seed)) * 0.09})`;
+    ctx.lineWidth = 0.8;
+    ctx.beginPath();
+    ctx.moveTo(Math.cos(angle) * inner, Math.sin(angle) * inner);
+    ctx.lineTo(Math.cos(angle) * outer, Math.sin(angle) * outer);
+    ctx.stroke();
+  }
+
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.needsUpdate = true;
+  return texture;
+}
+
+function makeAuraSprite(seed, opacity, scale) {
+  const sprite = new THREE.Sprite(
+    new THREE.SpriteMaterial({
+      map: makeAuraTexture(seed),
+      color: 0xffffff,
+      transparent: true,
+      opacity,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+      depthTest: false,
+      toneMapped: false
+    })
+  );
+  sprite.scale.set(scale, scale, scale);
+  sprite.renderOrder = 70;
+  return sprite;
+}
+
+const floaters = [
+  { kind: "x", color: 0x101218, x: -1.28, z: -0.54, yaw: -0.28, depth: 1 / 3 },
+  { kind: "instagram", color: 0x8e43df, x: 0.02, z: 0.06, yaw: 0.04, depth: 1 },
+  { kind: "youtube", color: 0xc92e27, x: 1.32, z: -0.42, yaw: 0.24, depth: 2 / 3 }
+].map((config, index) => {
+  const object = makeIconBlock(config.kind, config.color);
+  object.position.set(config.x, topY + sim.sample(config.x, config.z) + 0.045, config.z);
+  waterGroup.add(object);
+
+  const depthSphere = new THREE.Mesh(depthSphereGeometry, depthSphereMaterial.clone());
+  const depthY = bottomY - ropeDepth * config.depth;
+  depthSphere.position.set(config.x, depthY, config.z);
+  depthSphere.renderOrder = 42;
+  depthSphere.visible = false;
+
+  const aura = makeAuraSprite(index * 6.7 + 1.4, 0.62, 1.1);
+  aura.position.set(config.x, depthY, config.z);
+  anchorGroup.add(aura);
+
+  const auraGhost = makeAuraSprite(index * 7.9 + 9.2, 0.28, 1.36);
+  auraGhost.position.set(config.x, depthY, config.z);
+  anchorGroup.add(auraGhost);
+
+  const cableGeometry = new THREE.BufferGeometry();
+  cableGeometry.setAttribute("position", new THREE.BufferAttribute(new Float32Array(8 * 3), 3).setUsage(THREE.DynamicDrawUsage));
+  cableGeometry.setAttribute("color", new THREE.BufferAttribute(new Float32Array(8 * 3), 3).setUsage(THREE.DynamicDrawUsage));
+  const cable = new THREE.Line(cableGeometry, cableLineMaterial.clone());
+  cable.renderOrder = 40;
+  anchorGroup.add(cable);
+
+  const wakePoints = 72;
+  const wakeGeometry = new THREE.BufferGeometry();
+  wakeGeometry.setAttribute("position", new THREE.BufferAttribute(new Float32Array(wakePoints * 3), 3).setUsage(THREE.DynamicDrawUsage));
+  const wake = new THREE.LineLoop(wakeGeometry, wakeMaterial.clone());
+  wake.renderOrder = 30;
+  waterGroup.add(wake);
+
+  return {
+    ...config,
+    anchorX: config.x,
+    anchorZ: config.z,
+    y: object.position.y,
+    vy: 0,
+    roll: 0,
+    pitch: 0,
+    object,
+    depthSphere,
+    aura,
+    auraGhost,
+    cable,
+    wake,
+    wakePoints,
+    depthY
+  };
+});
+
+const key = new THREE.DirectionalLight(0xdaf9ff, 3.8);
+key.position.set(-3.6, 5.8, 3.4);
+scene.add(key);
+const fill = new THREE.DirectionalLight(0x35d5ff, 1.2);
+fill.position.set(3.0, -1.2, -3.0);
+scene.add(fill);
+const ambient = new THREE.AmbientLight(0x7adfff, 0.38);
+scene.add(ambient);
+
+function updateWaterMesh(time) {
+  causticTexture.offset.set(Math.sin(time * 0.05) * 0.035, Math.cos(time * 0.04) * 0.035);
+  causticTexture.rotation = Math.sin(time * 0.025) * 0.08;
+
+  const position = waterMesh.geometry.attributes.position;
+  const color = waterMesh.geometry.attributes.color;
+  for (let z = 0; z < gridSize; z += 1) {
+    for (let x = 0; x < gridSize; x += 1) {
+      const i = sim.index(x, z);
+      const idx3 = i * 3;
+      const baseX = sim.toWorld(x);
+      const baseZ = sim.toWorld(z);
+      const ocean = oceanAt(baseX, baseZ, time);
+      const windRipple = windRippleAt(baseX, baseZ, time);
+      const ripple = sim.h[i] * 0.34;
+      const height = ocean.h + windRipple + ripple;
+      position.array[idx3] = baseX + ocean.dx;
+      position.array[idx3 + 1] = topY + height;
+      position.array[idx3 + 2] = baseZ + ocean.dz;
+      const left = oceanHeight(sim.toWorld(Math.max(0, x - 1)), baseZ, time);
+      const right = oceanHeight(sim.toWorld(Math.min(gridSize - 1, x + 1)), baseZ, time);
+      const down = oceanHeight(baseX, sim.toWorld(Math.max(0, z - 1)), time);
+      const up = oceanHeight(baseX, sim.toWorld(Math.min(gridSize - 1, z + 1)), time);
+      const slope = Math.abs(right - left) + Math.abs(up - down);
+      const fineSparkle = Math.pow(smoothstep(0.045, 0.135, Math.abs(windRipple)), 1.8);
+      const foam = smoothstep(0.2, 0.62, height + slope * 1.25);
+      tmpColor.copy(deepColor).lerp(midColor, smoothstep(-0.35, 0.42, height));
+      tmpColorB.copy(tmpColor).lerp(crestColor, foam * 0.28 + fineSparkle * 0.04);
+      color.array[idx3] = tmpColorB.r;
+      color.array[idx3 + 1] = tmpColorB.g;
+      color.array[idx3 + 2] = tmpColorB.b;
+    }
+  }
+  position.needsUpdate = true;
+  color.needsUpdate = true;
+  waterMesh.geometry.computeVertexNormals();
+
+  causticGroup.rotation.y = Math.sin(time * 0.16) * 0.05;
+  causticGroup.children.forEach((line, i) => {
+    line.position.x = Math.sin(time * 0.55 + i * 0.22) * 0.025;
+    line.material.opacity = (i % 4 === 0 ? 0.14 : 0.055) + Math.sin(time * 0.7 + i) * 0.025;
+  });
+}
+
+function updateSides(time) {
+  sides.forEach((side) => {
+    const attr = side.mesh.geometry.attributes.position;
+    const colors = side.mesh.geometry.attributes.color;
+    for (let r = 0; r < side.rows; r += 1) {
+      const v = r / (side.rows - 1);
+      for (let c = 0; c < side.columns; c += 1) {
+        const i = r * side.columns + c;
+        const idx = i * 3;
+        let x = attr.array[idx];
+        let z = attr.array[idx + 2];
+        if (side.edge === "front") z = half;
+        if (side.edge === "back") z = -half;
+        if (side.edge === "left") x = -half;
+        if (side.edge === "right") x = half;
+        const h = oceanHeight(x, z, time);
+        attr.array[idx + 1] = topY + h - v * (cubeHeight + h);
+        const glow = smoothstep(0.78, 1.0, v);
+        const edgeBright = r === 0 || c === 0 || c === side.columns - 1 ? 0.22 : 0;
+        colors.array[idx] = 0.05 + glow * 0.03 + edgeBright;
+        colors.array[idx + 1] = 0.45 + glow * 0.34 + edgeBright;
+        colors.array[idx + 2] = 0.68 + glow * 0.3 + edgeBright;
+      }
+    }
+    attr.needsUpdate = true;
+    colors.needsUpdate = true;
+    side.mesh.geometry.computeVertexNormals();
+  });
+}
+
+function updateSketchLines(time) {
+  const edgeAttr = edgeLines.geometry.attributes.position;
+  const cornerPairs = [
+    [-half, -half],
+    [half, -half],
+    [-half, half],
+    [half, half]
+  ];
+  cornerPairs.forEach(([x, z], i) => {
+    edgeAttr.setY(i * 2 + 1, topY + oceanHeight(x, z, time) + 0.016);
+  });
+  edgeAttr.needsUpdate = true;
+
+  surfaceSketchLines.forEach((sketch, sketchIndex) => {
+    const attr = sketch.line.geometry.attributes.position;
+    let crestEnergy = 0;
+    for (let i = 0; i < sketch.points; i += 1) {
+      const t = i / (sketch.points - 1);
+      const lateral =
+        Math.sin(t * Math.PI * 8.0 + time * 0.18 + sketch.seed) * 0.008 +
+        (hash2(sketch.seed, i * 1.91) - 0.5) * 0.018;
+      const along = sketch.start + sketch.span * t;
+      let x = sketch.direction === "x" ? along : sketch.offset + lateral;
+      let z = sketch.direction === "x" ? sketch.offset + lateral : along;
+      x = clamp(x, -half, half);
+      z = clamp(z, -half, half);
+      const ocean = oceanAt(x, z, time);
+      const height = oceanHeight(x, z, time);
+      const cut = Math.sin(t * Math.PI * 11.0 + sketch.seed * 2.1 + time * 0.42);
+      const scratchLift = cut > 0.72 ? sketch.lift * 1.8 : sketch.lift;
+      attr.setXYZ(i, x + ocean.dx * 0.45, topY + height + scratchLift, z + ocean.dz * 0.45);
+      crestEnergy += smoothstep(0.05, 0.34, height);
+    }
+    attr.needsUpdate = true;
+    const shimmer = 0.72 + Math.sin(time * 0.9 + sketch.seed + sketchIndex * 0.17) * 0.18;
+    const crestBoost = clamp(crestEnergy / sketch.points, 0, 1) * 0.28;
+    sketch.line.material.opacity = clamp(sketch.opacity * shimmer + crestBoost, 0.04, 0.96);
+  });
+}
+
+function updateFloaters(time) {
+  floaters.forEach((floater, index) => {
+    floater.x = floater.anchorX;
+    floater.z = floater.anchorZ;
+
+    const wave = oceanAt(floater.x, floater.z, time);
+    const waterY = topY + wave.h + sim.sample(floater.x, floater.z) * 0.34;
+    const targetY = waterY + 0.045;
+    const immersion = targetY - floater.y;
+    floater.vy += immersion * 0.032;
+    floater.vy *= 0.935;
+    floater.y += floater.vy;
+
+    sim.addDrop(floater.x, floater.z, 0.28, -0.009 - Math.max(0, -immersion) * 0.012);
+    if (Math.abs(floater.vy) > 0.006) {
+      sim.addDrop(floater.x, floater.z, 0.22, floater.vy * 0.018);
+    }
+
+    const eps = 0.08;
+    const hx = oceanHeight(floater.x - eps, floater.z, time) - oceanHeight(floater.x + eps, floater.z, time);
+    const hz = oceanHeight(floater.x, floater.z - eps, time) - oceanHeight(floater.x, floater.z + eps, time);
+    const normal = tmpVec.set(hx, eps * 2.0, hz).normalize().lerp(upVec, 0.42).normalize();
+    const tilt = new THREE.Quaternion().setFromUnitVectors(upVec, normal);
+    const yaw = new THREE.Quaternion().setFromAxisAngle(upVec, floater.yaw + Math.sin(time * 0.22 + index) * 0.035);
+    const targetQuat = tilt.multiply(yaw);
+    floater.object.quaternion.slerp(targetQuat, 0.055);
+    floater.object.position.set(floater.x, floater.y, floater.z);
+
+    floater.depthSphere.position.x = floater.x;
+    floater.depthSphere.position.z = floater.z;
+    floater.depthSphere.rotation.x += 0.012 + index * 0.002;
+    floater.depthSphere.rotation.y += 0.017;
+    floater.aura.position.set(floater.x, floater.depthY, floater.z);
+    floater.auraGhost.position.set(floater.x, floater.depthY, floater.z);
+    floater.aura.material.rotation = time * (0.34 + index * 0.03) + index * 0.7;
+    floater.auraGhost.material.rotation = -time * (0.18 + index * 0.025) + index * 1.1;
+    const auraPulse = 1 + Math.sin(time * 1.15 + index * 1.9) * 0.075;
+    const ghostPulse = 1 + Math.sin(time * 0.72 + index * 2.3) * 0.12;
+    floater.aura.scale.setScalar(1.1 * auraPulse);
+    floater.auraGhost.scale.setScalar(1.36 * ghostPulse);
+    floater.aura.material.opacity = 0.56 + Math.sin(time * 0.88 + index) * 0.1;
+    floater.auraGhost.material.opacity = 0.22 + Math.sin(time * 0.61 + index * 1.7) * 0.065;
+
+    const topPoint = new THREE.Vector3(floater.x, floater.y - 0.035, floater.z);
+    const bottomPoint = new THREE.Vector3(floater.x, floater.depthY + 0.16, floater.z);
+    const cablePositions = floater.cable.geometry.attributes.position;
+    const cableColors = floater.cable.geometry.attributes.color;
+    const segments = cablePositions.count;
+    for (let i = 0; i < segments; i += 1) {
+      const t = i / (segments - 1);
+      const y = topPoint.y + (bottomPoint.y - topPoint.y) * t;
+      const fadeIn = smoothstep(topY - cubeHeight * 0.55, bottomY - 0.65, y);
+      const bottomBright = smoothstep(bottomY - 2.0, floater.depthY + 0.16, y);
+      const intensity = clamp(0.02 + fadeIn * 0.42 + bottomBright * 0.65, 0.02, 1.0);
+      cablePositions.setXYZ(i, floater.x, y, floater.z);
+      cableColors.setXYZ(i, intensity, intensity * 0.98, intensity * 0.92);
+    }
+    cablePositions.needsUpdate = true;
+    cableColors.needsUpdate = true;
+
+    const wakeAttr = floater.wake.geometry.attributes.position;
+    const hullLoad = clamp(Math.abs(immersion) * 1.8 + Math.abs(floater.vy) * 4.0, 0, 1);
+    const radiusX = 0.31 + hullLoad * 0.16;
+    const radiusZ = 0.27 + hullLoad * 0.13;
+    for (let i = 0; i < floater.wakePoints; i += 1) {
+      const a = (i / floater.wakePoints) * Math.PI * 2;
+      const x = floater.x + Math.cos(a) * radiusX;
+      const z = floater.z + Math.sin(a) * radiusZ;
+      const h = oceanHeight(x, z, time);
+      wakeAttr.setXYZ(i, x, topY + h + 0.035, z);
+    }
+    wakeAttr.needsUpdate = true;
+    floater.wake.material.opacity = 0.12 + hullLoad * 0.22;
+  });
+}
+
+function updateScroll() {
+  const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+  const raw = clamp(window.scrollY / max, 0, 1);
+  scroll.target = Math.pow(raw, 0.78);
+}
+
+function setCamera(progress, dt) {
+  const eased = THREE.MathUtils.smootherstep(progress, 0, 1);
+  const p = THREE.MathUtils.lerp(progress, eased, 0.58);
+  const narrow = window.innerWidth < 700;
+  const angle = THREE.MathUtils.lerp(Math.PI * 0.18, Math.PI * 1.22, p);
+  const radius = THREE.MathUtils.lerp(narrow ? 8.8 : 7.25, narrow ? 12.6 : 10.8, p);
+  const heightPos = THREE.MathUtils.lerp(narrow ? 4.5 : 4.05, narrow ? -16.2 : -14.4, p);
+  const centerY = THREE.MathUtils.lerp(0.0, -6.2, p);
+  const orbitDrift = pointer.x * 0.22;
+  camera.position.x = Math.cos(angle + orbitDrift) * radius;
+  camera.position.z = Math.sin(angle + orbitDrift) * radius;
+  camera.position.y = heightPos + pointer.y * 0.22;
+  camera.fov = THREE.MathUtils.lerp(narrow ? 50 : 39, narrow ? 72 : 66, p);
+  camera.updateProjectionMatrix();
+  camera.lookAt(0, centerY, 0);
+  waterGroup.position.y = THREE.MathUtils.lerp(0, 3.0, p);
+}
+
+function setTypedText(element, text, count, lastCountName) {
+  const safeCount = clamp(count, 0, text.length);
+  if (lastCountName === "title" && safeCount === lastTitleCount) return;
+  if (lastCountName === "kicker" && safeCount === lastKickerCount) return;
+  if (lastCountName === "body" && safeCount === lastBodyCount) return;
+  element.textContent = text.slice(0, safeCount);
+  if (lastCountName === "title") lastTitleCount = safeCount;
+  if (lastCountName === "kicker") lastKickerCount = safeCount;
+  if (lastCountName === "body") lastBodyCount = safeCount;
+}
+
+function updateCopy(time) {
+  if (reducedMotion) {
+    setTypedText(typeTitleEl, titleText, titleText.length, "title");
+    setTypedText(typeKickerEl, kickerText, kickerText.length, "kicker");
+    setTypedText(typeBodyEl, bodyText, bodyText.length, "body");
+    typeBodyEl.classList.remove("typed-caret");
+    return;
+  }
+
+  const titleProgress = smoothstep(0.34, 1.18, time);
+  const kickerProgress = smoothstep(1.02, 2.08, time);
+  const bodyProgress = smoothstep(0.018, 0.74, scroll.current);
+  const bodyCount = Math.floor(bodyText.length * Math.pow(bodyProgress, 0.92));
+
+  setTypedText(typeTitleEl, titleText, Math.floor(titleText.length * titleProgress), "title");
+  setTypedText(typeKickerEl, kickerText, Math.floor(kickerText.length * kickerProgress), "kicker");
+  setTypedText(typeBodyEl, bodyText, bodyCount, "body");
+  typeBodyEl.classList.toggle("typed-caret", bodyCount > 0 && bodyCount < bodyText.length);
+}
+
+function updateEcholotReveal() {
+  const reveal = smoothstep(0.89, 0.985, scroll.current);
+  const copyFade = 1 - smoothstep(0.76, 0.88, scroll.current) * 0.88;
+
+  if (copyLayer instanceof HTMLElement) {
+    copyLayer.style.opacity = copyFade.toFixed(3);
+  }
+  if (echolotLayer instanceof HTMLElement) {
+    const isInteractive = reveal > 0.86;
+    echolotLayer.style.opacity = reveal.toFixed(3);
+    echolotLayer.style.transform = `translateY(${(1 - reveal) * 44}px) scale(${0.985 + reveal * 0.015})`;
+    echolotLayer.style.pointerEvents = isInteractive ? "auto" : "none";
+    if (isInteractive && !echolotWasInteractive && echolotFrame instanceof HTMLIFrameElement) {
+      echolotFrame.contentWindow?.postMessage({ type: "echolot:reset-scroll" }, "*");
+    }
+    echolotWasInteractive = isInteractive;
+  }
+}
+
+function render() {
+  const dt = Math.min(clock.getDelta(), 0.05);
+  const time = reducedMotion ? 1.0 : clock.elapsedTime;
+  if (reducedMotion) {
+    scroll.current = scroll.target;
+  } else {
+    const follow = 1 - Math.pow(0.981, dt * 60);
+    scroll.current += (scroll.target - scroll.current) * follow;
+  }
+  if (!Number.isFinite(scroll.current) || !Number.isFinite(scroll.target)) {
+    updateScroll();
+    scroll.current = Number.isFinite(scroll.target) ? scroll.target : 0;
+  }
+
+  const steps = reducedMotion ? 1 : 2;
+  for (let i = 0; i < steps; i += 1) sim.step(time + i * 0.016);
+  updateFloaters(time);
+  updateWaterMesh(time);
+  updateSides(time);
+  updateSketchLines(time);
+  setCamera(scroll.current, dt);
+  updateCopy(time);
+  updateEcholotReveal();
+
+  renderer.render(scene, camera);
+  requestAnimationFrame(render);
+}
+
+function onResize() {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.65));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  updateScroll();
+}
+
+window.addEventListener("resize", onResize, { passive: true });
+window.addEventListener("scroll", updateScroll, { passive: true });
+window.addEventListener("pointermove", (event) => {
+  pointer.x = (event.clientX / window.innerWidth - 0.5) * 2;
+  pointer.y = (event.clientY / window.innerHeight - 0.5) * -2;
+}, { passive: true });
+window.addEventListener("pointerdown", (event) => {
+  const nx = event.clientX / window.innerWidth - 0.5;
+  const nz = event.clientY / window.innerHeight - 0.5;
+  sim.addDrop(nx * size * 0.9, nz * size * 0.65, 0.36, 0.09);
+}, { passive: true });
+
+updateScroll();
+render();
+</script>
+</body>
+</html>

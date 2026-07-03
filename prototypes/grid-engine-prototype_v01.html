@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>programmatic grid — v0.1</title>
+<style>
+  :root{
+    --bg:#0e0e0d; --ink:#f4f1ea; --soft:#7d7a72;
+    --line:#7a2c1c;            /* faint Brockmann-red grid lines */
+    --gap:0.7;                 /* % inset around each frame */
+    --ease:cubic-bezier(.7,0,.18,1);
+    --dur:1100ms;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{background:var(--bg);color:var(--ink);font-family:"Helvetica Neue",Arial,sans-serif;overflow:hidden}
+  #stage{position:fixed;inset:3.2vmin;}
+  #frames,#grid{position:absolute;inset:0}
+  #grid{pointer-events:none;opacity:0;transition:opacity 300ms}
+  #grid.on{opacity:.55}
+  .gl{position:absolute;background:var(--line)}
+  .gl.v{width:1px;top:0;bottom:0}
+  .gl.h{height:1px;left:0;right:0}
+  .frame{
+    position:absolute;border:1px solid rgba(255,255,255,.10);
+    transition:left var(--dur) var(--ease),top var(--dur) var(--ease),
+               width var(--dur) var(--ease),height var(--dur) var(--ease),
+               opacity 600ms ease;
+    overflow:hidden;
+  }
+  .frame::after{content:"";position:absolute;inset:0;
+    background:radial-gradient(120% 120% at 30% 25%,rgba(255,255,255,.05),transparent 60%);}
+  .hud{position:fixed;left:3.4vmin;bottom:3.0vmin;font-size:11px;letter-spacing:.06em;
+    color:var(--soft);text-transform:lowercase;user-select:none}
+  .hud b{color:var(--ink);font-weight:500}
+  .num{position:fixed;top:1.0vmin;font-size:12px;color:var(--soft);transform:translateX(-50%)}
+</style>
+</head>
+<body>
+  <div id="stage">
+    <div id="grid"></div>
+    <div id="frames"></div>
+  </div>
+  <div class="hud"><b>programmatic grid · v0.1</b> &nbsp; click / tap = reseed &nbsp;·&nbsp; press <b>g</b> = grid lines</div>
+
+<script>
+// ---- asymmetric (Brockmann-ish) track ratios -------------------------------
+const COLS = [8,5,3,2,1,3,5];        // 7 unequal columns -> 8 lines
+const ROWS = [3,5,8,3,2,5,3,2];      // 8 unequal rows     -> 9 lines
+
+const cum = arr => { const s=arr.reduce((a,b)=>a+b,0); let a=0;
+  return [0,...arr.map(v=>(a+=v, a/s*100))]; };
+const colLines = cum(COLS), rowLines = cum(ROWS);
+const NC = COLS.length, NR = ROWS.length;
+
+// palette — mostly muted, occasional accent
+const PAL = ['#1b1b19','#232320','#2c2b27','#1f211f','#262320','#33312b','#3a352d'];
+const ACCENT = '#c2502f';
+
+// ---- generative guillotine subdivision -------------------------------------
+function generate(){
+  const leaves=[];
+  (function rec(c0,c1,r0,r1,d){
+    const wT=c1-c0, hT=r1-r0;
+    const wP=colLines[c1]-colLines[c0], hP=rowLines[r1]-rowLines[r0];
+    const canC=wT>=2, canR=hT>=2;
+    const stop = (!canC&&!canR) || d>=5 || (d>=2 && Math.random()<0.30);
+    if(stop){ leaves.push({c0,c1,r0,r1}); return; }
+    let splitC;
+    if(canC&&canR) splitC = (wP>hP) ? Math.random()<0.82 : Math.random()<0.18;
+    else splitC = canC;
+    if(splitC){ const s=c0+1+Math.floor(Math.random()*(c1-c0-1));
+      rec(c0,s,r0,r1,d+1); rec(s,c1,r0,r1,d+1); }
+    else { const s=r0+1+Math.floor(Math.random()*(r1-r0-1));
+      rec(c0,c1,r0,s,d+1); rec(c0,c1,s,r1,d+1); }
+  })(0,NC,0,NR,0);
+  return leaves;
+}
+
+// ---- render / coordinated motion -------------------------------------------
+const framesEl = document.getElementById('frames');
+const gridEl   = document.getElementById('grid');
+const pool=[];
+const G=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--gap'));
+
+function frameAt(i){
+  if(pool[i]) return pool[i];
+  const d=document.createElement('div'); d.className='frame';
+  d.style.background = (i%6===2) ? ACCENT : PAL[i%PAL.length];
+  if(i%6===2) d.style.opacity='0'; // accent fades in/out with placement too
+  framesEl.appendChild(d); pool[i]=d; return d;
+}
+
+function place(d, L){
+  const left = colLines[L.c0]+G, top = rowLines[L.r0]+G;
+  const w = (colLines[L.c1]-colLines[L.c0])-2*G, h=(rowLines[L.r1]-rowLines[L.r0])-2*G;
+  d.style.left=left+'%'; d.style.top=top+'%';
+  d.style.width=Math.max(w,0)+'%'; d.style.height=Math.max(h,0)+'%';
+  d.style.opacity='1';
+}
+
+function reseed(){
+  const leaves=generate();
+  leaves.forEach((L,i)=>place(frameAt(i),L));
+  for(let i=leaves.length;i<pool.length;i++) pool[i].style.opacity='0';
+}
+
+// faint grid-line overlay
+colLines.forEach(x=>{const g=document.createElement('div');g.className='gl v';g.style.left=x+'%';gridEl.appendChild(g);});
+rowLines.forEach(y=>{const g=document.createElement('div');g.className='gl h';g.style.top=y+'%';gridEl.appendChild(g);});
+// top column-ratio markers (the 8 5 3 2 1 idea)
+COLS.forEach((v,i)=>{const m=document.createElement('div');m.className='num';
+  m.style.left=((colLines[i]+colLines[i+1])/2)+'%'; m.textContent=v; document.body.appendChild(m);});
+
+// drive
+let timer;
+function tick(){ reseed(); clearTimeout(timer); timer=setTimeout(tick,3800); }
+addEventListener('click',()=>{ reseed(); clearTimeout(timer); timer=setTimeout(tick,3800); });
+addEventListener('keydown',e=>{ if(e.key==='g') gridEl.classList.toggle('on'); });
+addEventListener('resize',()=>{}); // %-based: reflows free
+tick();
+</script>
+</body>
+</html>

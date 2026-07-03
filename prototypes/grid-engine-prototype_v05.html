@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>programmatic grid — v0.5 (clocked)</title>
+<style>
+  :root{ --bg:#e7e1d4; --cell:#bdb6a6; --edge:#111110; --accent:#c2502f; }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{background:var(--bg);color:#5b574d;
+       font-family:"Helvetica Neue",Arial,sans-serif;overflow:hidden}
+  #stage{position:fixed;inset:3.2vmin}
+  #frames{position:absolute;inset:0}
+  .frame{position:absolute;background:var(--cell);border:1.5px solid var(--edge);
+    opacity:0;transition:opacity 900ms ease, background 700ms ease}
+  .frame.accent{background:var(--accent)}
+  .hud{position:fixed;left:3.4vmin;bottom:3.0vmin;font-size:11px;letter-spacing:.06em;
+    color:#8a857a;text-transform:lowercase;user-select:none}
+  .hud b{color:#5b574d;font-weight:500}
+</style>
+</head>
+<body>
+  <div id="stage"><div id="frames"></div></div>
+  <div class="hud"><b>programmatic grid · v0.5</b> &nbsp; 20+ cells · one division per tick ·
+    every 5s · soft settle &nbsp;·&nbsp; click = tick now</div>
+
+<script>
+/* BSP tree. Clocked motion:
+   every 5s a TICK fires -> one division (a cell splits, the new one grows from an edge),
+   and EVERY boundary re-proportions at once. Then a very soft ease-out settles it to rest
+   until the next tick. Cells only resize against shared edges -> never overlap.        */
+
+let nextId=0;
+const leaf = () => ({id: nextId++});
+const isLeaf = n => n.id!==undefined;
+const clamp=(v,a,b)=>v<a?a:v>b?b:v;
+const EASE=0.045;                       // low = very soft, long settle
+
+let root = leaf();
+let accentId = 0;
+
+const findParent=(node,target)=>{
+  if(node===target) return {parent:null,side:null};
+  if(isLeaf(node)) return null;
+  if(node.a===target) return {parent:node,side:'a'};
+  if(node.b===target) return {parent:node,side:'b'};
+  return findParent(node.a,target)||findParent(node.b,target);
+};
+const leavesOf=(n,o=[])=>{ isLeaf(n)?o.push(n):(leavesOf(n.a,o),leavesOf(n.b,o)); return o; };
+function internalsBothLeaf(n,o=[]){ if(isLeaf(n))return o;
+  if(isLeaf(n.a)&&isLeaf(n.b))o.push(n); internalsBothLeaf(n.a,o); internalsBothLeaf(n.b,o); return o; }
+function rects(n,x,y,w,h,out){
+  if(isLeaf(n)){ out[n.id]={x,y,w,h}; return; }
+  const t=n.tCur;
+  if(n.axis==='v'){ rects(n.a,x,y,w*t,h,out); rects(n.b,x+w*t,y,w*(1-t),h,out); }
+  else{ rects(n.a,x,y,w,h*t,out); rects(n.b,x,y+h*t,w,h*(1-t),out); }
+}
+const compute=()=>{ const R={}; rects(root,0,0,100,100,R); return R; };
+
+function splitLeaf(target, instant, R){
+  const r=R[target.id];
+  const axis=(r.w>=r.h*1.05)?'v':(r.h>=r.w*1.05?'h':(Math.random()<0.5?'v':'h'));
+  const base=0.40+Math.random()*0.20;
+  const node={axis, a:target, b:leaf(), base, k:EASE+Math.random()*0.008};
+  node.tTgt=base; node.tCur=instant?base:0.996;     // new child grows from the edge
+  const f=findParent(root,target);
+  if(f.parent===null) root=node; else f.parent[f.side]=node;
+}
+function mergeOne(){
+  const c=internalsBothLeaf(root).filter(n=>!n.merge);
+  if(!c.length) return;
+  const node=c[(Math.random()*c.length)|0];
+  node.merge = Math.random()<0.5?'a':'b';
+  node.tTgt  = node.merge==='a'?1:0;
+}
+// re-proportion every (non-merging) boundary at once — the synchronized "push"
+function retargetAll(n){
+  if(isLeaf(n)) return;
+  if(!n.merge) n.tTgt = 0.30 + Math.random()*0.40;
+  retargetAll(n.a); retargetAll(n.b);
+}
+
+const framesEl=document.getElementById('frames');
+const divs={};
+function ease(n){ if(isLeaf(n))return; n.tCur+=(n.tTgt-n.tCur)*n.k; ease(n.a); ease(n.b); }
+
+function loop(){
+  ease(root);
+  internalsBothLeaf(root).forEach(n=>{
+    if(!n.merge) return;
+    const done=(n.merge==='a'&&n.tCur>0.985)||(n.merge==='b'&&n.tCur<0.015);
+    if(done){
+      const survivor=n[n.merge], gone=n.merge==='a'?n.b:n.a, f=findParent(root,n);
+      if(f.parent===null) root=survivor; else f.parent[f.side]=survivor;
+      if(divs[gone.id]){ divs[gone.id].remove(); delete divs[gone.id]; }
+    }
+  });
+  const R=compute();
+  if(!(accentId in R)){ const ids=Object.keys(R); accentId=+ids[(Math.random()*ids.length)|0]; }
+  for(const id in R){
+    let d=divs[id];
+    if(!d){ d=document.createElement('div'); d.className='frame';
+      framesEl.appendChild(d); divs[id]=d; requestAnimationFrame(()=>d.style.opacity='1'); }
+    const r=R[id];
+    d.style.left=r.x+'%'; d.style.top=r.y+'%'; d.style.width=r.w+'%'; d.style.height=r.h+'%';
+    d.classList.toggle('accent', +id===accentId);
+  }
+  for(const id in divs){ if(!(id in R)){ divs[id].remove(); delete divs[id]; } }
+  requestAnimationFrame(loop);
+}
+
+// seed ~20 cells at rest
+for(let i=0;i<19;i++){ const ls=leavesOf(root); splitLeaf(ls[(Math.random()*ls.length)|0], true, compute()); }
+accentId = leavesOf(root)[3].id;
+loop();
+
+// ---- the clock -------------------------------------------------------------
+function tick(){
+  const ls=leavesOf(root), R=compute();
+  const elig=ls.filter(l=>{const r=R[l.id]; return r.w>12||r.h>10;});
+  if(ls.length>=26 || elig.length===0){ if(ls.length>20) mergeOne(); }
+  else { splitLeaf(elig[(Math.random()*elig.length)|0], false, R); }
+  retargetAll(root);                       // every boundary moves on the beat
+}
+let clock=setInterval(tick, 5000);
+addEventListener('click',()=>{ tick(); clearInterval(clock); clock=setInterval(tick,5000); });
+</script>
+</body>
+</html>

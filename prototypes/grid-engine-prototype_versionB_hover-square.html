@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>programmatic grid — version B (hover squares a field, fixed size)</title>
+<style>
+  :root{ --bg:#e7e1d4; --cell:#bdb6a6; --edge:#111110; --accent:#c2502f; }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{background:var(--bg);color:#5b574d;
+       font-family:"Helvetica Neue",Arial,sans-serif;overflow:hidden}
+  #stage{position:fixed;inset:3.2vmin}
+  #frames{position:absolute;inset:0}
+  .frame{position:absolute;background:var(--cell);border:0.5px solid var(--edge);
+    opacity:0;transition:opacity 800ms ease, background 450ms ease}
+  .frame.accent{background:var(--accent)}
+  .hud{position:fixed;left:3.4vmin;bottom:3.0vmin;font-size:11px;letter-spacing:.06em;
+    color:#8a857a;text-transform:lowercase;user-select:none}
+  .hud b{color:#5b574d;font-weight:500}
+</style>
+</head>
+<body>
+  <div id="stage"><div id="frames"></div></div>
+  <div class="hud"><b>programmatic grid · version B</b> &nbsp; hover frankly inside a field — it snaps to a
+    fixed-size orange square, the rest flows around &nbsp;·&nbsp; click = reseed</div>
+
+<script>
+/* BSP tiling (never overlaps). At rest until you hover INSIDE a field (an edge deadzone
+   prevents flicker on the lines). The hovered cell is driven to a FIXED square size by
+   scaling its ancestor splits; neighbours reflow through the shared edges.               */
+
+const SQ_FRAC = 0.30;   // square side = this fraction of the smaller stage dimension
+const DEADZONE = 16;    // px from a cell's edge that will NOT activate (anti-flicker)
+const EASE = 0.085;
+
+let nextId=0;
+const leaf = () => ({id: nextId++});
+const isLeaf = n => n.id!==undefined;
+const clamp=(v,a,b)=>v<a?a:v>b?b:v;
+
+let root = leaf();
+let hoveredId = null;
+
+const findParent=(node,target)=>{
+  if(node===target) return {parent:null,side:null};
+  if(isLeaf(node)) return null;
+  if(node.a===target) return {parent:node,side:'a'};
+  if(node.b===target) return {parent:node,side:'b'};
+  return findParent(node.a,target)||findParent(node.b,target);
+};
+const leavesOf=(n,o=[])=>{ isLeaf(n)?o.push(n):(leavesOf(n.a,o),leavesOf(n.b,o)); return o; };
+const internals=(n,o=[])=>{ if(!isLeaf(n)){ o.push(n); internals(n.a,o); internals(n.b,o);} return o; };
+function rects(n,x,y,w,h,out){
+  if(isLeaf(n)){ out[n.id]={x,y,w,h}; return; }
+  const t=n.tCur;
+  if(n.axis==='v'){ rects(n.a,x,y,w*t,h,out); rects(n.b,x+w*t,y,w*(1-t),h,out); }
+  else{ rects(n.a,x,y,w,h*t,out); rects(n.b,x,y+h*t,w,h*(1-t),out); }
+}
+const compute=()=>{ const R={}; rects(root,0,0,100,100,R); return R; };
+const kv=()=>EASE+Math.random()*0.01;
+function pathTo(node,target,acc=[]){
+  if(node===target) return acc;
+  if(isLeaf(node)) return null;
+  return pathTo(node.a,target,[...acc,{node,side:'a'}])
+      || pathTo(node.b,target,[...acc,{node,side:'b'}]);
+}
+
+function seed(){
+  root=leaf();
+  for(let i=0;i<15;i++){
+    const ls=leavesOf(root), t=ls[(Math.random()*ls.length)|0], R=compute(), r=R[t.id];
+    const axis=(r.w>=r.h)?'v':'h', base=0.4+Math.random()*0.2;
+    const node={axis,a:t,b:leaf(),base,tTgt:base,tCur:base,k:kv()};
+    const f=findParent(root,t); if(f.parent===null) root=node; else f.parent[f.side]=node;
+  }
+}
+seed();
+
+const stageEl=document.getElementById('stage');
+const framesEl=document.getElementById('frames');
+const divs={};
+function ease(n){ if(isLeaf(n))return; n.tCur+=(n.tTgt-n.tCur)*n.k; ease(n.a); ease(n.b); }
+
+function loop(){
+  const sr=stageEl.getBoundingClientRect(), SW=sr.width, SH=sr.height;
+  const SQ=Math.min(SW,SH)*SQ_FRAC;
+  internals(root).forEach(n=>{ n.tTgt = n.base; });          // default: relax to base
+
+  const hov = (hoveredId!=null) ? leavesOf(root).find(l=>l.id===hoveredId) : null;
+  if(hov){
+    const R0=compute(), r=R0[hov.id];
+    const wpx=Math.max(r.w/100*SW,1), hpx=Math.max(r.h/100*SH,1);
+    const path=pathTo(root,hov)||[];
+    const vs=path.filter(p=>p.node.axis==='v'), hs=path.filter(p=>p.node.axis==='h');
+    // scale every v-ancestor so leaf width -> SQ; every h-ancestor so height -> SQ
+    if(vs.length){ const F=Math.pow(SQ/wpx, 1/vs.length);
+      vs.forEach(p=>{ const f=p.side==='a'?p.node.tCur:1-p.node.tCur;
+        const nf=clamp(f*F,0.06,0.94); p.node.tTgt=p.side==='a'?nf:1-nf; }); }
+    if(hs.length){ const F=Math.pow(SQ/hpx, 1/hs.length);
+      hs.forEach(p=>{ const f=p.side==='a'?p.node.tCur:1-p.node.tCur;
+        const nf=clamp(f*F,0.06,0.94); p.node.tTgt=p.side==='a'?nf:1-nf; }); }
+  }
+  ease(root);
+
+  const R=compute();
+  for(const id in R){
+    let d=divs[id];
+    if(!d){ d=document.createElement('div'); d.className='frame'; d.dataset.id=id;
+      framesEl.appendChild(d); divs[id]=d; requestAnimationFrame(()=>d.style.opacity='1'); }
+    const r=R[id];
+    d.style.left=r.x+'%'; d.style.top=r.y+'%'; d.style.width=r.w+'%'; d.style.height=r.h+'%';
+    d.classList.toggle('accent', hov && +id===hov.id);
+  }
+  for(const id in divs){ if(!(id in R)){ divs[id].remove(); delete divs[id]; } }
+  requestAnimationFrame(loop);
+}
+loop();
+
+// activate only when the pointer is FRANKLY inside a field (edge deadzone => no flicker)
+framesEl.addEventListener('pointermove', e=>{
+  const d=e.target.closest('.frame'); if(!d) return;
+  const r=d.getBoundingClientRect();
+  const mx=e.clientX-r.left, my=e.clientY-r.top;
+  const M=Math.min(DEADZONE, r.width*0.32, r.height*0.32);
+  if(mx>M && mx<r.width-M && my>M && my<r.height-M) hoveredId=+d.dataset.id;
+  // inside the edge margin -> leave hoveredId unchanged (no flicker on the lines)
+});
+framesEl.addEventListener('pointerleave', ()=>{ hoveredId=null; });
+addEventListener('click', ()=>{ seed(); });
+</script>
+</body>
+</html>

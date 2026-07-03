@@ -1,0 +1,341 @@
+{
+  "textType": "project statement",
+  "evaluation": "The text argues that social feeds flatten events and arguments into frictionless surface objects. Its central move is spatial: what looks like a timeline is treated as water, and the missing task is sounding depth beneath each statement.",
+  "passages": [
+    {
+      "text": "The feed is a surface. A war, an election, a kiss at a concert - all of it moves through the same format, handled the same way, cut loose from where it happened and passed around until it's light enough for everyone to play with.",
+      "weight": 0.92,
+      "reason": "Establishes the governing metaphor and the central critique: format strips context from unlike events."
+    },
+    {
+      "text": "The further a moment travels, the less it belongs to anyone.",
+      "weight": 0.74,
+      "reason": "Condenses the ownership and context problem into a single claim."
+    },
+    {
+      "text": "That shallowness is algorithmic. The feed polarizes because only the lightest version of a thought travels, arriving without its ground: where it comes from, who carried it, what it stands on.",
+      "weight": 0.96,
+      "reason": "Names the mechanism and links virality to loss of intellectual ground."
+    },
+    {
+      "text": "People don't disagree more than they did before social media.",
+      "weight": 0.46,
+      "reason": "A provocative counterclaim, but it depends on evidence outside the statement."
+    },
+    {
+      "text": "Texts once had to be written, printed, carried; agreement gathered slowly enough to take a shape. Depth had time to form.",
+      "weight": 0.83,
+      "reason": "Creates the historical contrast: slower transmission produced structure and accountability."
+    },
+    {
+      "text": "An echo sounder measures depth with sound. Echolot does it with texts.",
+      "weight": 0.91,
+      "reason": "Turns the metaphor into the product principle."
+    },
+    {
+      "text": "You put one in and it drops a line under each argument - down to the thinkers, the philosophers, the essays that shaped it long before it surfaced.",
+      "weight": 0.94,
+      "reason": "Defines the interaction model and the desired output of the tool."
+    },
+    {
+      "text": "We're not short on opinions. We're short on context. And I want my own thinking to have roots.",
+      "weight": 0.89,
+      "reason": "Gives the project its personal stake and ethical motivation."
+    }
+  ],
+  "concepts": [
+    {
+      "id": "surface-feed",
+      "label": "surface feed",
+      "importance": 0.96,
+      "category": "concept",
+      "description": "The feed as a flat medium where unrelated events are made equivalent by format.",
+      "relatedPassages": [0, 1],
+      "expansions": {
+        "relatedIdeas": [
+          {
+            "label": "format equivalence",
+            "description": "Different events become comparable because the interface handles them identically."
+          },
+          {
+            "label": "loss of situatedness",
+            "description": "A moment moves away from the conditions that made it meaningful."
+          }
+        ],
+        "thinkers": [
+          {
+            "name": "Marshall McLuhan",
+            "field": "media theory",
+            "relevance": "Medium and message collapse into each other when format reorganizes perception."
+          },
+          {
+            "name": "Walter Benjamin",
+            "field": "aesthetics",
+            "relevance": "Reproduction changes aura, ownership, distance, and the social life of images."
+          }
+        ],
+        "explanation": "The feed does not only distribute content; it standardizes the conditions under which content can be read."
+      }
+    },
+    {
+      "id": "algorithmic-shallowness",
+      "label": "algorithmic shallowness",
+      "importance": 0.98,
+      "category": "claim",
+      "description": "Polarization comes from thoughts traveling as stripped-down, lightweight fragments.",
+      "relatedPassages": [2, 3],
+      "expansions": {
+        "relatedIdeas": [
+          {
+            "label": "frictionless transmission",
+            "description": "The easiest version of an argument travels farther than the grounded version."
+          },
+          {
+            "label": "context collapse",
+            "description": "Different audiences and origins are flattened into a single reception surface."
+          }
+        ],
+        "thinkers": [
+          {
+            "name": "danah boyd",
+            "field": "networked publics",
+            "relevance": "Context collapse describes how networked circulation merges social situations."
+          },
+          {
+            "name": "Byung-Chul Han",
+            "field": "philosophy",
+            "relevance": "Frictionless positivity and speed reduce the resistance needed for thought."
+          }
+        ],
+        "explanation": "The argument does not claim that disagreement is new; it claims the circulation system removes the supports that let disagreement stay intelligible."
+      }
+    },
+    {
+      "id": "slow-agreement",
+      "label": "slow agreement",
+      "importance": 0.78,
+      "category": "concept",
+      "description": "Older textual cultures gave agreement time to gather, harden, and become legible.",
+      "relatedPassages": [4],
+      "expansions": {
+        "relatedIdeas": [
+          {
+            "label": "material circulation",
+            "description": "Writing, printing, and carrying impose delays that create social form."
+          },
+          {
+            "label": "formed consensus",
+            "description": "Agreement becomes visible through repeated, durable acts of transmission."
+          }
+        ],
+        "thinkers": [
+          {
+            "name": "Elizabeth Eisenstein",
+            "field": "print history",
+            "relevance": "Print culture reorganized knowledge by stabilizing and circulating texts."
+          }
+        ],
+        "explanation": "The text contrasts platform speed with older friction, where the labor of circulation helped ideas take shape."
+      }
+    },
+    {
+      "id": "echolot-method",
+      "label": "echolot method",
+      "importance": 1,
+      "category": "concept",
+      "description": "A tool that sounds the depth of a text by dropping lines beneath its arguments.",
+      "relatedPassages": [5, 6],
+      "expansions": {
+        "relatedIdeas": [
+          {
+            "label": "argument sounding",
+            "description": "Each claim is treated as a surface coordinate with roots below it."
+          },
+          {
+            "label": "intellectual bathymetry",
+            "description": "The map reveals depth contours under a piece of writing."
+          }
+        ],
+        "thinkers": [
+          {
+            "name": "Hans Blumenberg",
+            "field": "metaphorology",
+            "relevance": "Concepts carry hidden histories that can be sounded through their metaphors."
+          },
+          {
+            "name": "Aby Warburg",
+            "field": "cultural memory",
+            "relevance": "Images and ideas survive by carrying older energies into new arrangements."
+          }
+        ],
+        "explanation": "Echolot turns reading into a vertical operation: not more content, but a descent into the supports beneath a statement."
+      }
+    },
+    {
+      "id": "thinking-with-roots",
+      "label": "thinking with roots",
+      "importance": 0.9,
+      "category": "claim",
+      "description": "The project is motivated by a desire for context rather than more opinions.",
+      "relatedPassages": [7],
+      "expansions": {
+        "relatedIdeas": [
+          {
+            "label": "context hunger",
+            "description": "The scarcity is not expression but orientation."
+          },
+          {
+            "label": "private epistemic discipline",
+            "description": "The tool is also a way to test one's own thought before publishing it."
+          }
+        ],
+        "thinkers": [
+          {
+            "name": "Simone Weil",
+            "field": "philosophy",
+            "relevance": "Attention is treated as an ethical discipline, not just a cognitive act."
+          }
+        ],
+        "explanation": "The final claim shifts the project from critique to practice: a tool for giving one's own thinking roots."
+      }
+    }
+  ],
+  "clusters": [
+    {
+      "label": "Surface",
+      "conceptIds": ["surface-feed", "algorithmic-shallowness"]
+    },
+    {
+      "label": "Depth",
+      "conceptIds": ["slow-agreement", "echolot-method", "thinking-with-roots"]
+    }
+  ],
+  "strongestClaims": [
+    {
+      "claim": "The feed polarizes because the lightest version of a thought travels without its ground.",
+      "basedOn": "Algorithmic shallowness"
+    },
+    {
+      "claim": "Echolot reads downward: it maps the thinkers and texts under an argument.",
+      "basedOn": "Echolot method"
+    }
+  ],
+  "weakPoints": [
+    {
+      "text": "People don't disagree more than they did before social media.",
+      "issue": "Strong as a rhetorical turn, but it would need historical or empirical support if used as an analytical claim."
+    }
+  ],
+  "expansions": {
+    "ideas": {
+      "format equivalence": {
+        "summary": "Platform design can make unlike things feel equivalent by placing them inside the same gestures, metrics, and frames.",
+        "keyPoints": ["Interface format is an argument.", "Equivalence is produced before interpretation begins."],
+        "connections": ["surface feed", "context collapse"]
+      },
+      "loss of situatedness": {
+        "summary": "As an event circulates, it often detaches from origin, responsibility, and local meaning.",
+        "keyPoints": ["Circulation removes ground.", "Distance changes ownership."],
+        "connections": ["surface feed", "intellectual bathymetry"]
+      },
+      "frictionless transmission": {
+        "summary": "The version of a thought that travels best is usually shorter, simpler, and less accountable to its conditions.",
+        "keyPoints": ["Speed privileges lightness.", "Friction can preserve nuance."],
+        "connections": ["algorithmic shallowness", "slow agreement"]
+      },
+      "context collapse": {
+        "summary": "Different audiences and circumstances are compressed into one public surface.",
+        "keyPoints": ["Audience boundaries blur.", "Statements lose their original social frame."],
+        "connections": ["algorithmic shallowness", "loss of situatedness"]
+      },
+      "material circulation": {
+        "summary": "Texts once moved through material channels that made transmission slower and more selective.",
+        "keyPoints": ["Material delay shapes ideas.", "Carrying a text creates commitment."],
+        "connections": ["slow agreement"]
+      },
+      "formed consensus": {
+        "summary": "Agreement gains shape when it accumulates through slow acts of reading, copying, printing, and citation.",
+        "keyPoints": ["Consensus is temporal.", "Durability is a form of depth."],
+        "connections": ["slow agreement", "thinking with roots"]
+      },
+      "argument sounding": {
+        "summary": "A claim can be treated as a surface signal whose depth is measured by tracing its underlying concepts and references.",
+        "keyPoints": ["Arguments have vertical structure.", "Reading can become a sounding operation."],
+        "connections": ["echolot method", "intellectual bathymetry"]
+      },
+      "intellectual bathymetry": {
+        "summary": "The map shows where a text is shallow, dense, rooted, or unsupported.",
+        "keyPoints": ["Depth can be visualized.", "A text has terrain beneath its surface."],
+        "connections": ["echolot method", "context hunger"]
+      },
+      "context hunger": {
+        "summary": "The motivating lack is orientation: not more expression, but better grounding.",
+        "keyPoints": ["Opinions are abundant.", "Context is scarce."],
+        "connections": ["thinking with roots", "algorithmic shallowness"]
+      },
+      "private epistemic discipline": {
+        "summary": "Echolot is positioned as a tool for testing one's own thinking before releasing it into circulation.",
+        "keyPoints": ["The user turns the critique inward.", "Publishing becomes accountable to depth."],
+        "connections": ["thinking with roots", "argument sounding"]
+      }
+    },
+    "thinkers": {
+      "Marshall McLuhan": {
+        "overview": "McLuhan's media theory helps frame the feed as an environment that shapes perception before content is interpreted.",
+        "keyWorks": [{ "title": "Understanding Media", "relevance": "The medium reorganizes social and sensory relations." }],
+        "keyArguments": ["Media are active environments.", "Form is never neutral."],
+        "intellectualContext": "Mid-century media theory and communication studies.",
+        "connections": ["surface feed", "format equivalence"]
+      },
+      "Walter Benjamin": {
+        "overview": "Benjamin's account of reproduction clarifies how circulation changes distance, aura, and ownership.",
+        "keyWorks": [{ "title": "The Work of Art in the Age of Mechanical Reproduction", "relevance": "Reproduction changes an object's social and perceptual status." }],
+        "keyArguments": ["Reproduction transforms aura.", "Circulation changes political possibility."],
+        "intellectualContext": "Critical theory and aesthetics.",
+        "connections": ["loss of situatedness", "surface feed"]
+      },
+      "danah boyd": {
+        "overview": "boyd's work on networked publics names the social compression that platforms produce.",
+        "keyWorks": [{ "title": "It's Complicated", "relevance": "Explains how networked contexts merge and persist." }],
+        "keyArguments": ["Networked publics collapse contexts.", "Visibility changes social behavior."],
+        "intellectualContext": "Digital sociology and youth media studies.",
+        "connections": ["context collapse", "algorithmic shallowness"]
+      },
+      "Byung-Chul Han": {
+        "overview": "Han's critique of frictionless positivity aligns with the text's suspicion of speed and smoothness.",
+        "keyWorks": [{ "title": "The Transparency Society", "relevance": "Analyzes how transparency and speed flatten social life." }],
+        "keyArguments": ["Friction is necessary for thought.", "Smooth circulation can become coercive."],
+        "intellectualContext": "Contemporary philosophy and media critique.",
+        "connections": ["frictionless transmission", "algorithmic shallowness"]
+      },
+      "Elizabeth Eisenstein": {
+        "overview": "Eisenstein's history of print helps explain how material text circulation created stable knowledge forms.",
+        "keyWorks": [{ "title": "The Printing Press as an Agent of Change", "relevance": "Shows how print stabilized and disseminated knowledge." }],
+        "keyArguments": ["Print standardizes knowledge.", "Circulation reshapes intellectual communities."],
+        "intellectualContext": "History of print culture.",
+        "connections": ["material circulation", "slow agreement"]
+      },
+      "Hans Blumenberg": {
+        "overview": "Blumenberg's metaphorology supports Echolot's descent into the hidden histories carried by concepts.",
+        "keyWorks": [{ "title": "Paradigms for a Metaphorology", "relevance": "Metaphors preserve conceptual histories that direct thought." }],
+        "keyArguments": ["Metaphors are reservoirs of thought.", "Concepts have historical depth."],
+        "intellectualContext": "Philosophy, intellectual history, metaphor theory.",
+        "connections": ["echolot method", "argument sounding"]
+      },
+      "Aby Warburg": {
+        "overview": "Warburg's attention to survival, memory, and visual arrangement resonates with Echolot's mapping impulse.",
+        "keyWorks": [{ "title": "Mnemosyne Atlas", "relevance": "Maps cultural memory through image constellations." }],
+        "keyArguments": ["Ideas and images carry afterlives.", "Arrangement can reveal hidden relations."],
+        "intellectualContext": "Art history and cultural memory.",
+        "connections": ["intellectual bathymetry", "echolot method"]
+      },
+      "Simone Weil": {
+        "overview": "Weil's idea of attention as discipline gives ethical weight to the final desire for rooted thought.",
+        "keyWorks": [{ "title": "Gravity and Grace", "relevance": "Treats attention as a moral and spiritual practice." }],
+        "keyArguments": ["Attention is a form of care.", "Rootedness resists distraction."],
+        "intellectualContext": "Philosophy, ethics, mysticism.",
+        "connections": ["thinking with roots", "context hunger"]
+      }
+    }
+  }
+}

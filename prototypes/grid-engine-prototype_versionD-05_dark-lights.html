@@ -16,21 +16,6 @@
   html,body{height:100%}
   body{background:var(--bg);color:var(--ink);font-family:"Helvetica Neue",Arial,sans-serif;
        overflow:hidden;-webkit-user-select:none;user-select:none;touch-action:manipulation}
-  a{color:inherit}
-  .skip{position:fixed;left:12px;top:12px;z-index:80;transform:translateY(-160%);
-    background:#f4efe5;color:#050505;padding:10px 12px;border-radius:4px;font:12px/1 var(--mono);text-decoration:none}
-  .skip:focus{transform:none}
-  .siteHeader{position:fixed;z-index:12;left:calc(3.2vmin + 14px);right:calc(3.2vmin + 14px);top:calc(3.2vmin + 12px);
-    display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:start;pointer-events:none;color:#f5f1e9;mix-blend-mode:difference}
-  .brand{font-family:var(--display);font-size:clamp(25px,5.9vw,86px);line-height:.82;letter-spacing:0;text-transform:uppercase}
-  .claim{max-width:38ch;font:12px/1.35 var(--mono);color:#ded7ca;padding-top:4px}
-  .topNav{display:flex;gap:8px;align-items:center;justify-self:end;pointer-events:auto}
-  .topNav a,.worldLink{display:inline-flex;min-height:36px;align-items:center;justify-content:center;
-    border:1px solid rgba(255,255,255,.36);background:rgba(0,0,0,.26);color:#f7f2e8;
-    padding:8px 10px;text-decoration:none;font:11px/1 var(--mono);text-transform:lowercase;
-    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:background .2s,border-color .2s,color .2s}
-  .topNav a:hover,.topNav a:focus-visible,.worldLink:hover,.worldLink:focus-visible{
-    background:rgba(255,106,18,.20);border-color:rgba(255,180,120,.72);outline:none}
   #stage{position:fixed;inset:3.2vmin;overflow:hidden;
     background:
       radial-gradient(circle at var(--orange-x,62%) var(--orange-y,20%), rgba(255,106,18,.26) 0%, rgba(255,106,18,.14) 24%, rgba(255,106,18,0) 55%),
@@ -69,7 +54,6 @@
   #world h2{font-family:var(--display);font-size:clamp(34px,8vmin,104px);font-weight:400;line-height:.86;letter-spacing:0;margin-bottom:14px;text-transform:uppercase;
     text-shadow:0 2px 14px rgba(0,0,0,.4)}
   #world p{max-width:46ch;font-size:14px;line-height:1.6;color:#e9e5db;text-shadow:0 1px 8px rgba(0,0,0,.4)}
-  .worldActions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
   .hud{position:fixed;left:3.4vmin;bottom:3.0vmin;font-size:11px;letter-spacing:.06em;
     color:#6f6a5f;text-transform:lowercase;pointer-events:none;mix-blend-mode:difference}
   .hud b{font-weight:600}
@@ -84,15 +68,9 @@
   .row label b{color:#f4f1ea;font-weight:500}
   .row input[type=range]{width:100%;height:3px;accent-color:#c2502f;cursor:pointer}
   #panel.min .row{display:none}
-  #panel{display:none}
-  body.debug #panel{display:block}
+  #panel{display:block}
   @media (max-width:760px){
     #stage{inset:10px}
-    .siteHeader{left:22px;right:22px;top:21px;grid-template-columns:1fr auto;gap:10px}
-    .brand{font-size:clamp(32px,12vw,58px)}
-    .claim{grid-column:1 / -1;max-width:30ch;font-size:11px;order:3}
-    .topNav{align-self:start}
-    .topNav a{min-height:34px;padding:8px;font-size:10px}
     .hud{left:20px;right:20px;bottom:16px;font-size:9px;line-height:1.35}
     #world{padding:20vmin 24px 20vmin 24px}
     #world p{font-size:13px}
@@ -103,15 +81,6 @@
 </style>
 </head>
 <body>
-  <a class="skip" href="../assets/echolot-app/index.html?static=1" data-route="echolot">Open Echolot</a>
-  <header class="siteHeader" aria-label="Site header">
-    <h1 class="brand">Alfredo<br>Picardi</h1>
-    <p class="claim">Creative direction, cinematic systems, spatial media, and AI-native prototypes.</p>
-    <nav class="topNav" aria-label="Primary">
-      <a href="../assets/echolot-app/index.html?static=1" data-route="echolot">Echolot</a>
-      <a href="mailto:hello@alfredopicardi.com">Contact</a>
-    </nav>
-  </header>
   <div id="stage"><canvas id="bg"></canvas><div id="frames"></div><div id="world"></div><div id="rail"><div id="railBack">&larr;</div></div></div>
   <div class="hud"><b>grid engine</b> &nbsp; roll over / slide = highlight square · click / tap = enter &nbsp;·&nbsp; <span id="status"></span></div>
   <div id="panel"><h4>parameters <span id="tog">–</span></h4><div id="rows"></div></div>
@@ -120,16 +89,12 @@
 /* Swarm background + golden-ratio hover-square. Click/tap on the highlighted square = ENTER
    (navigation hook — wire to the sub-page expand). No pinning. */
 const SITE_ROOT=location.pathname.includes('/prototypes/')?'../':'./';
-const ECHOLOT_URL=SITE_ROOT+'assets/echolot-app/index.html?static=1';
-document.querySelectorAll('[data-route="echolot"]').forEach(a=>{a.href=ECHOLOT_URL;});
+const ECHOLOT_URL=SITE_ROOT+'prototypes/water-cube-onepager-lineart.html';
 if(new URLSearchParams(location.search).has('debug')) document.body.classList.add('debug');
-const prefersReduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const compactScreen=matchMedia('(max-width: 760px), (pointer: coarse)').matches;
-const P = { SQ_FRAC:0.275, HOTZONE:0.950, RADIUS:90, JIT:0.040, PHI_NEAR:0.200, PHI_FAR:0.625,
-            EASE:0.060, MAXCELLS:19, MIN_PX:25, churnMs:5000, driftMag:0.140,
-            SWARM_N:compactScreen?36000:76000, DOT_PX:1, SPEED:prefersReduced?0.08:0.5, FLOW_SCALE:0.8, FLOW_SPEED:prefersReduced?0.12:0.4,
+const P = { SQ_FRAC:0.24, HOTZONE:0.95, RADIUS:90, JIT:0.04, PHI_NEAR:0.34, PHI_FAR:0.625,
+            EASE:0.075, MAXCELLS:12, MIN_PX:25, churnMs:3100, driftMag:0.14,
+            SWARM_N:76000, DOT_PX:1, SPEED:0.5, FLOW_SCALE:0.8, FLOW_SPEED:0.4,
             DENS_SCALE:1.3, CONTRAST:0.9, MUTE:0.55, HOVER_BLUR:7 };
-if(prefersReduced){ P.churnMs=9000; P.EASE=0.035; P.MAXCELLS=14; }
 const CTRL = [
   ['SQ_FRAC',0.05,0.45,0.005],['HOTZONE',0.30,0.98,0.01],['RADIUS',15,120,1],['JIT',0,0.25,0.005],
   ['PHI_NEAR',0.15,0.50,0.005],['PHI_FAR',0.50,0.85,0.005],['EASE',0.02,0.25,0.005],['MAXCELLS',6,28,1],
@@ -180,7 +145,7 @@ seed();
 
 // ---- doors: stable, content-bearing cells (rest stay inert placeholders) ---
 const DOORS_CONTENT=[
-  {title:'Echolot',     body:'A text-resonance engine — words rendered as pressure waves, not lines.', href:ECHOLOT_URL, cta:'Open Echolot'},
+  {title:'Echolot',     body:'A text-resonance engine — words rendered as pressure waves, not lines.', href:ECHOLOT_URL},
   {title:'Field Notes', body:'Loose essays and half-finished thoughts, posted as they are.'},
   {title:'Splat',       body:'A Gaussian-splat capture, walked around rather than viewed.'},
   {title:'Now',         body:'What Alfredo is actually doing this month.'},
@@ -215,14 +180,15 @@ function activate(id,px,py){ clearInjected(); const h=leavesOf(root).find(l=>l.i
 const stageEl=document.getElementById('stage');
 function exIds(){const s=new Set(injectedFillers);if(hoveredId!=null)s.add(hoveredId);return s;}
 function exNodes(){if(hoveredId==null)return[];const h=leavesOf(root).find(l=>l.id===hoveredId);return h?(pathTo(root,h)||[]).map(p=>p.node):[];}
+function doorNodes(){const s=new Set();doorIds.forEach(id=>{const h=leavesOf(root).find(l=>l.id===id);if(h)(pathTo(root,h)||[]).forEach(p=>s.add(p.node));});return s;}
 function boardChurn(){ if(state!=='grid')return; const sr=stageEl.getBoundingClientRect(),SW=sr.width,SH=sr.height,R=compute();
-  const ei=new Set([...exIds(),...doorIds]),en=exNodes();
+  const ei=new Set([...exIds(),...doorIds]),en=new Set([...exNodes(),...doorNodes()]);
   if(hoveredId==null){ internals(root).forEach(n=>{ if(!n.merge&&!n.filler&&Math.random()<0.30)
     n.base=clamp(n.base+(Math.random()-0.5)*P.driftMag,0.22,0.78); }); }
   const thin=leavesOf(root).find(l=>!ei.has(l.id)&&(R[l.id].w/100*SW<P.MIN_PX||R[l.id].h/100*SH<P.MIN_PX));
   if(thin){const f=findParent(root,thin);
-    if(f.parent&&!f.parent.merge&&!f.parent.filler&&!en.includes(f.parent)){const k=f.side==='a'?'b':'a';f.parent.merge=k;f.parent.tTgt=k==='a'?1:0;return;}}
-  if(countLeaves(root)>P.MAXCELLS){ const c=bothLeaf(root).filter(n=>!n.merge&&!n.filler&&!en.includes(n)&&!ei.has(n.a.id)&&!ei.has(n.b.id));
+    if(f.parent&&!f.parent.merge&&!f.parent.filler&&!en.has(f.parent)){const k=f.side==='a'?'b':'a';f.parent.merge=k;f.parent.tTgt=k==='a'?1:0;return;}}
+  if(countLeaves(root)>P.MAXCELLS){ const c=bothLeaf(root).filter(n=>!n.merge&&!n.filler&&!en.has(n)&&!ei.has(n.a.id)&&!ei.has(n.b.id));
     if(c.length){const n=c[(Math.random()*c.length)|0];n.merge=Math.random()<0.5?'a':'b';n.tTgt=n.merge==='a'?1:0;} return; }
   const el=leavesOf(root).filter(l=>{if(ei.has(l.id))return false;const r=R[l.id];return r.w/100*SW>=2.5*P.MIN_PX||r.h/100*SH>=2.5*P.MIN_PX;});
   if(!el.length)return; const t=el[(Math.random()*el.length)|0],r=R[t.id],wp=r.w/100*SW,hp=r.h/100*SH;
@@ -381,13 +347,14 @@ function loop(){ if(state!=='grid'){requestAnimationFrame(loop);return;}
   if(document.hidden){requestAnimationFrame(loop);return;}
   const sr=stageEl.getBoundingClientRect(),SW=sr.width,SH=sr.height;
   const SQx=Math.min(SW,SH)*P.SQ_FRAC/SW*100,SQy=Math.min(SW,SH)*P.SQ_FRAC/SH*100;
-  internals(root).forEach(n=>{if(!n.merge&&!n.filler)n.tTgt=n.base;});
+  const stableDoorNodes=doorNodes();
+  internals(root).forEach(n=>{if(!n.merge&&!n.filler&&!stableDoorNodes.has(n))n.tTgt=n.base;});
   const hov=(hoveredId!=null)?leavesOf(root).find(l=>l.id===hoveredId):null;
   if(hov){ const R0=compute(),regs=new Map();regions(root,0,0,100,100,regs);
     const r=R0[hov.id],path=pathTo(root,hov)||[],ps=new Set(path.map(p=>p.node));
     path.forEach(p=>{if(!p.node.merge)p.node.tTgt=p.node.tCur;});
     const ccx=clamp(sqCx,SQx/2,100-SQx/2),ccy=clamp(sqCy,SQy/2,100-SQy/2);
-    internals(root).forEach(n=>{if(ps.has(n)||n.merge||n.filler)return;const rg=regs.get(n);if(rg)n.tTgt=fieldTarget(n,rg,ccx,ccy);});
+    internals(root).forEach(n=>{if(ps.has(n)||stableDoorNodes.has(n)||n.merge||n.filler)return;const rg=regs.get(n);if(rg)n.tTgt=fieldTarget(n,rg,ccx,ccy);});
     squareAxis(path,true,ccx,SQx,r.x,r.x+r.w,regs,SW,SH);squareAxis(path,false,ccy,SQy,r.y,r.y+r.h,regs,SW,SH); }
   ease(root);
   internals(root).filter(n=>n.merge&&((n.merge==='a'&&n.tCur>0.985)||(n.merge==='b'&&n.tCur<0.015)))
@@ -417,13 +384,22 @@ function highlight(e){ if(state!=='grid')return; const[px,py]=ptPct(e); if(px<0|
   if(id==null||injectedFillers.has(id)){ if(hoveredId!=null){clearInjected();hoveredId=null;} return; }
   const mx=(1-P.HOTZONE)/2*hr.w,my=(1-P.HOTZONE)/2*hr.h;
   if(px>hr.x+mx&&px<hr.x+hr.w-mx&&py>hr.y+my&&py<hr.y+hr.h-my){ if(id!==hoveredId)activate(id,px,py); } }
-function enter(){ if(state!=='grid'||hoveredId==null||!doorIds.has(hoveredId))return; openDoor(hoveredId); }
+function enter(e){ if(state!=='grid')return;
+  let id=hoveredId;
+  if(e){ const[px,py]=ptPct(e),R=compute();
+    for(const k in R){const r=R[k];if(px>=r.x&&px<r.x+r.w&&py>=r.y&&py<r.y+r.h){id=+k;break;}} }
+  if(id==null||!doorIds.has(id))return;
+  const dc=doors.get(id); if(dc?.href){ location.href=dc.href; return; }
+  openDoor(id);
+}
 stageEl.addEventListener('pointermove',highlight);
 stageEl.addEventListener('pointerleave',()=>{if(state==='grid'){clearInjected();hoveredId=null;}});
 let down=null;
 stageEl.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];highlight(e);});
 stageEl.addEventListener('pointerup',e=>{ if(!down)return; const moved=Math.hypot(e.clientX-down[0],e.clientY-down[1]);
-  highlight(e); if(moved<14) enter(); down=null; });
+  highlight(e); if(moved<14) enter(e); down=null; });
+stageEl.addEventListener('mouseup',e=>enter(e));
+stageEl.addEventListener('click',e=>enter(e));
 
 // ---- expand / collapse: ENTER = grow to fill stage, rest collapse to a left rail
 const worldEl=document.getElementById('world'),railEl=document.getElementById('rail');
@@ -454,8 +430,7 @@ function openDoor(id){ if(state!=='grid')return; state='opening'; openId=id;
   divs[id].classList.add('expanding');
   animateFrames(targets,650,()=>{ state='open'; railEl.style.width=RAIL_W+'%';
     const dc=doors.get(id);
-    const actions=dc.href?`<div class="worldActions"><a class="worldLink" href="${dc.href}">${dc.cta||'Open'}</a></div>`:'';
-    worldEl.innerHTML=`<h2>${dc.title}</h2><p>${dc.body}</p>${actions}`;
+    worldEl.innerHTML=`<h2>${dc.title}</h2><p>${dc.body}</p>`;
     worldEl.style.display='flex'; requestAnimationFrame(()=>worldEl.classList.add('show')); });
 }
 function closeDoor(){ if(state!=='open')return; state='closing';
@@ -486,6 +461,7 @@ function respawn(){ clearInjected(); hoveredId=null;
   g=0; while(countLeaves(root)<P.MAXCELLS && g++<300){ const R=compute();
     const big=leavesOf(root).slice().sort((a,b)=>(R[b.id].w*R[b.id].h)-(R[a.id].w*R[a.id].h))[0]; if(!big)break;
     splitLeaf(big); }
+  internals(root).forEach(n=>{ if(!n.merge&&!n.filler) n.tCur=n.tTgt; });
   assignDoors();
   for(const id in divs){divs[id].remove();delete divs[id];}
 }

@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>programmatic grid — version C (square scales from its center)</title>
+<style>
+  :root{ --bg:#e7e1d4; --cell:#bdb6a6; --edge:#111110; --accent:#c2502f; }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{background:var(--bg);color:#5b574d;
+       font-family:"Helvetica Neue",Arial,sans-serif;overflow:hidden}
+  #stage{position:fixed;inset:3.2vmin}
+  #frames{position:absolute;inset:0}
+  .frame{position:absolute;background:var(--cell);border:0.5px solid var(--edge);
+    opacity:0;transition:opacity 800ms ease, background 450ms ease}
+  .frame.accent{background:var(--accent)}
+  .hud{position:fixed;left:3.4vmin;bottom:3.0vmin;font-size:11px;letter-spacing:.06em;
+    color:#8a857a;text-transform:lowercase;user-select:none}
+  .hud b{color:#5b574d;font-weight:500}
+</style>
+</head>
+<body>
+  <div id="stage"><div id="frames"></div></div>
+  <div class="hud"><b>programmatic grid · version C</b> &nbsp; hover inside a field — it scales from its
+    own centre into a fixed orange square (centre stays put), the rest flows around &nbsp;·&nbsp; click = reseed</div>
+
+<script>
+/* BSP tiling (never overlaps). Hovering a field scales it to a FIXED square.
+   A cell's four edges are each set by a different ancestor split:
+     left  edge = deepest v-ancestor it is on the 'b' (right) side of
+     right edge = deepest v-ancestor it is on the 'a' (left)  side of   (top/bottom = h)
+   We move each pair symmetrically about the cell's current centre, and FREEZE the rest of
+   its ancestry, so the square grows from its centre without moving. Neighbours reflow.   */
+
+const SQ_FRAC = 0.30;   // square side = fraction of the smaller stage dimension
+const DEADZONE = 16;    // px edge margin that won't activate (anti-flicker)
+const EASE = 0.10;
+
+let nextId=0;
+const leaf = () => ({id: nextId++});
+const isLeaf = n => n.id!==undefined;
+const clamp=(v,a,b)=>v<a?a:v>b?b:v;
+
+let root = leaf();
+let hoveredId = null;
+
+const findParent=(node,target)=>{
+  if(node===target) return {parent:null,side:null};
+  if(isLeaf(node)) return null;
+  if(node.a===target) return {parent:node,side:'a'};
+  if(node.b===target) return {parent:node,side:'b'};
+  return findParent(node.a,target)||findParent(node.b,target);
+};
+const leavesOf=(n,o=[])=>{ isLeaf(n)?o.push(n):(leavesOf(n.a,o),leavesOf(n.b,o)); return o; };
+const internals=(n,o=[])=>{ if(!isLeaf(n)){ o.push(n); internals(n.a,o); internals(n.b,o);} return o; };
+function rects(n,x,y,w,h,out){
+  if(isLeaf(n)){ out[n.id]={x,y,w,h}; return; }
+  const t=n.tCur;
+  if(n.axis==='v'){ rects(n.a,x,y,w*t,h,out); rects(n.b,x+w*t,y,w*(1-t),h,out); }
+  else{ rects(n.a,x,y,w,h*t,out); rects(n.b,x,y+h*t,w,h*(1-t),out); }
+}
+function regions(n,x,y,w,h,out){
+  if(isLeaf(n)) return;
+  out.set(n,{x,y,w,h}); const t=n.tCur;
+  if(n.axis==='v'){ regions(n.a,x,y,w*t,h,out); regions(n.b,x+w*t,y,w*(1-t),h,out); }
+  else{ regions(n.a,x,y,w,h*t,out); regions(n.b,x,y+h*t,w,h*(1-t),out); }
+}
+const compute=()=>{ const R={}; rects(root,0,0,100,100,R); return R; };
+const kv=()=>EASE+Math.random()*0.01;
+function pathTo(node,target,acc=[]){
+  if(node===target) return acc;
+  if(isLeaf(node)) return null;
+  return pathTo(node.a,target,[...acc,{node,side:'a'}])
+      || pathTo(node.b,target,[...acc,{node,side:'b'}]);
+}
+const edgeSplit=(path,axis,side)=>{ for(let i=path.length-1;i>=0;i--){
+  const p=path[i]; if(p.node.axis===axis && p.side===side) return p; } return null; };
+
+function seed(){
+  root=leaf();
+  for(let i=0;i<15;i++){
+    const ls=leavesOf(root), t=ls[(Math.random()*ls.length)|0], R=compute(), r=R[t.id];
+    const axis=(r.w>=r.h)?'v':'h', base=0.4+Math.random()*0.2;
+    const node={axis,a:t,b:leaf(),base,tTgt:base,tCur:base,k:kv()};
+    const f=findParent(root,t); if(f.parent===null) root=node; else f.parent[f.side]=node;
+  }
+}
+seed();
+
+const stageEl=document.getElementById('stage');
+const framesEl=document.getElementById('frames');
+const divs={};
+function ease(n){ if(isLeaf(n))return; n.tCur+=(n.tTgt-n.tCur)*n.k; ease(n.a); ease(n.b); }
+
+// set the two edge-splits for one axis so the cell becomes 'size' centred on 'centre'
+function squareAxis(path, isV, centre, size, lo, hi, regs){
+  const axis = isV?'v':'h';
+  const loSplit = edgeSplit(path, axis, 'b');   // defines low edge (left / top)
+  const hiSplit = edgeSplit(path, axis, 'a');   // defines high edge (right / bottom)
+  let tLo, tHi;
+  if(loSplit && hiSplit){ tLo = centre - size/2; tHi = centre + size/2; }  // centre fixed
+  else if(hiSplit){ tLo = lo; tHi = lo + size; }                            // low at wall
+  else if(loSplit){ tHi = hi; tLo = hi - size; }                           // high at wall
+  if(loSplit){ const rg=regs.get(loSplit.node), o=isV?rg.x:rg.y, sp=isV?rg.w:rg.h;
+    loSplit.node.tTgt = clamp((tLo-o)/sp, 0.04, 0.96); }
+  if(hiSplit){ const rg=regs.get(hiSplit.node), o=isV?rg.x:rg.y, sp=isV?rg.w:rg.h;
+    hiSplit.node.tTgt = clamp((tHi-o)/sp, 0.04, 0.96); }
+}
+
+function loop(){
+  const sr=stageEl.getBoundingClientRect(), SW=sr.width, SH=sr.height;
+  const SQx = Math.min(SW,SH)*SQ_FRAC / SW * 100;   // square side as % of width
+  const SQy = Math.min(SW,SH)*SQ_FRAC / SH * 100;   // ... and of height (true pixel square)
+  internals(root).forEach(n=>{ n.tTgt = n.base; });  // default: relax to base
+
+  const hov = (hoveredId!=null) ? leavesOf(root).find(l=>l.id===hoveredId) : null;
+  if(hov){
+    const R0=compute(), regs=new Map(); regions(root,0,0,100,100,regs);
+    const r=R0[hov.id], path=pathTo(root,hov)||[];
+    path.forEach(p=> p.node.tTgt = p.node.tCur);     // FREEZE the cell's ancestry...
+    // ...then move only the four edge-splits, symmetrically about the current centre
+    squareAxis(path, true,  r.x+r.w/2, SQx, r.x, r.x+r.w, regs);
+    squareAxis(path, false, r.y+r.h/2, SQy, r.y, r.y+r.h, regs);
+  }
+  ease(root);
+
+  const R=compute();
+  for(const id in R){
+    let d=divs[id];
+    if(!d){ d=document.createElement('div'); d.className='frame'; d.dataset.id=id;
+      framesEl.appendChild(d); divs[id]=d; requestAnimationFrame(()=>d.style.opacity='1'); }
+    const r=R[id];
+    d.style.left=r.x+'%'; d.style.top=r.y+'%'; d.style.width=r.w+'%'; d.style.height=r.h+'%';
+    d.classList.toggle('accent', hov && +id===hov.id);
+  }
+  for(const id in divs){ if(!(id in R)){ divs[id].remove(); delete divs[id]; } }
+  requestAnimationFrame(loop);
+}
+loop();
+
+framesEl.addEventListener('pointermove', e=>{
+  const d=e.target.closest('.frame'); if(!d) return;
+  const r=d.getBoundingClientRect();
+  const mx=e.clientX-r.left, my=e.clientY-r.top;
+  const M=Math.min(DEADZONE, r.width*0.32, r.height*0.32);
+  if(mx>M && mx<r.width-M && my>M && my<r.height-M) hoveredId=+d.dataset.id;
+});
+framesEl.addEventListener('pointerleave', ()=>{ hoveredId=null; });
+addEventListener('click', ()=>{ seed(); });
+</script>
+</body>
+</html>

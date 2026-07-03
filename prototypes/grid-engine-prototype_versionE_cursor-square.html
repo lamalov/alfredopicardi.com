@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>programmatic grid — version E (square follows the cursor)</title>
+<style>
+  :root{ --bg:#e7e1d4; --cell:#bdb6a6; --edge:#111110; --accent:#c2502f; }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{background:var(--bg);color:#5b574d;
+       font-family:"Helvetica Neue",Arial,sans-serif;overflow:hidden}
+  #stage{position:fixed;inset:3.2vmin;cursor:crosshair}
+  #frames{position:absolute;inset:0}
+  .frame{position:absolute;background:var(--cell);border:0.5px solid var(--edge)}
+  .frame.accent{background:var(--accent)}
+  .hud{position:fixed;left:3.4vmin;bottom:3.0vmin;font-size:11px;letter-spacing:.06em;
+    color:#8a857a;text-transform:lowercase;user-select:none}
+  .hud b{color:#5b574d;font-weight:500}
+</style>
+</head>
+<body>
+  <div id="stage"><div id="frames"></div></div>
+  <div class="hud"><b>programmatic grid · version E</b> &nbsp; the square is centred on your cursor —
+    move the mouse, everything reorganises around it &nbsp;·&nbsp; mouse out = it returns to centre</div>
+
+<script>
+/* "Square + 4-band frame" model. A fixed-size square sits centred on the cursor; the canvas
+   minus the square is tiled by four bands (top, bottom full width; left, right beside the
+   square), each holding a fixed sub-partition of cells. Valid for ANY square position, so the
+   square roams the whole field under the mouse and the rest reflows. No overlaps.            */
+
+const SQ_FRAC = 0.27;     // square side = fraction of the smaller stage dimension
+const FOLLOW  = 0.16;     // cursor-follow easing (lower = floatier)
+
+// fixed relative sub-partitions for each band (computed once -> smooth scaling, no pop)
+function unitPartition(k){
+  let cells=[{x:0,y:0,w:1,h:1}];
+  while(cells.length<k){
+    cells.sort((a,b)=>b.w*b.h-a.w*a.h);
+    const c=cells.shift(), t=0.36+Math.random()*0.28;
+    if(c.w>=c.h) cells.push({x:c.x,y:c.y,w:c.w*t,h:c.h},{x:c.x+c.w*t,y:c.y,w:c.w*(1-t),h:c.h});
+    else         cells.push({x:c.x,y:c.y,w:c.w,h:c.h*t},{x:c.x,y:c.y+c.h*t,w:c.w,h:c.h*(1-t)});
+  }
+  return cells;
+}
+const PART = { top:unitPartition(4), bottom:unitPartition(4), left:unitPartition(3), right:unitPartition(3) };
+
+const stageEl=document.getElementById('stage');
+const framesEl=document.getElementById('frames');
+const divs={};
+let cx=50, cy=50, tx=50, ty=50;   // current & target square centre, in %
+
+function put(id, r, accent){
+  let d=divs[id];
+  if(!d){ d=document.createElement('div'); d.className='frame'+(accent?' accent':'');
+    framesEl.appendChild(d); divs[id]=d; }
+  d.style.left=r.x+'%'; d.style.top=r.y+'%';
+  d.style.width=Math.max(r.w,0)+'%'; d.style.height=Math.max(r.h,0)+'%';
+}
+function mapBand(name, band){
+  PART[name].forEach((u,i)=> put(name+i, {x:band.x+u.x*band.w, y:band.y+u.y*band.h,
+                                           w:u.w*band.w, h:u.h*band.h}, false));
+}
+
+function loop(){
+  const sr=stageEl.getBoundingClientRect(), SW=sr.width, SH=sr.height;
+  const SQx=Math.min(SW,SH)*SQ_FRAC/SW*100, SQy=Math.min(SW,SH)*SQ_FRAC/SH*100;
+  // clamp target so the square stays fully on-canvas, then ease toward it
+  const txc=Math.max(SQx/2,Math.min(100-SQx/2,tx)), tyc=Math.max(SQy/2,Math.min(100-SQy/2,ty));
+  cx+=(txc-cx)*FOLLOW; cy+=(tyc-cy)*FOLLOW;
+
+  const sx=cx-SQx/2, sy=cy-SQy/2;
+  mapBand('top',    {x:0, y:0,      w:100,        h:sy});
+  mapBand('bottom', {x:0, y:sy+SQy, w:100,        h:100-(sy+SQy)});
+  mapBand('left',   {x:0, y:sy,     w:sx,         h:SQy});
+  mapBand('right',  {x:sx+SQx, y:sy,w:100-(sx+SQx),h:SQy});
+  put('square', {x:sx, y:sy, w:SQx, h:SQy}, true);
+
+  requestAnimationFrame(loop);
+}
+loop();
+
+stageEl.addEventListener('pointermove', e=>{
+  const r=stageEl.getBoundingClientRect();
+  tx=(e.clientX-r.left)/r.width*100; ty=(e.clientY-r.top)/r.height*100;
+});
+stageEl.addEventListener('pointerleave', ()=>{ tx=50; ty=50; });
+</script>
+</body>
+</html>

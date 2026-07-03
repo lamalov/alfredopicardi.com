@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>programmatic grid — v0.4 (fluid + re-composing)</title>
+<style>
+  :root{ --bg:#e7e1d4; --cell:#bdb6a6; --edge:#111110; --accent:#c2502f; }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{background:var(--bg);color:#5b574d;
+       font-family:"Helvetica Neue",Arial,sans-serif;overflow:hidden}
+  #stage{position:fixed;inset:3.2vmin}
+  #frames{position:absolute;inset:0}
+  /* geometry set every frame (exact tiling, never overlaps); opacity eases */
+  .frame{position:absolute;background:var(--cell);border:1.5px solid var(--edge);
+    opacity:0;transition:opacity 800ms ease, background 600ms ease}
+  .frame.accent{background:var(--accent)}
+  .hud{position:fixed;left:3.4vmin;bottom:3.0vmin;font-size:11px;letter-spacing:.06em;
+    color:#8a857a;text-transform:lowercase;user-select:none}
+  .hud b{color:#5b574d;font-weight:500}
+</style>
+</head>
+<body>
+  <div id="stage"><div id="frames"></div></div>
+  <div class="hud"><b>programmatic grid · v0.4</b> &nbsp; everything flows · cells split &amp; merge ·
+    always a perfect tiling &nbsp;·&nbsp; click = force a re-composition</div>
+
+<script>
+/* BSP tree. Two motions at once:
+   1) FLUID — every internal node's ratio oscillates continuously (all edges move, always)
+   2) RE-COMPOSE — occasional split (new cell grows from an edge) / merge (cell collapses)
+   Overlap is impossible: cells are derived by subdividing the canvas, not free rects. */
+
+let nextId=0;
+const leaf = () => ({id: nextId++});
+const isLeaf = n => n.id!==undefined;
+const clamp=(v,a,b)=>v<a?a:v>b?b:v;
+
+let root = leaf();
+let accentId = 0;
+
+// ---- tree helpers ----------------------------------------------------------
+function findParent(node, target){
+  if(node===target) return {parent:null, side:null};
+  if(isLeaf(node)) return null;
+  if(node.a===target) return {parent:node, side:'a'};
+  if(node.b===target) return {parent:node, side:'b'};
+  return findParent(node.a,target) || findParent(node.b,target);
+}
+const leavesOf=(n,o=[])=>{ isLeaf(n)?o.push(n):(leavesOf(n.a,o),leavesOf(n.b,o)); return o; };
+function internalsBothLeaf(n,o=[]){ if(isLeaf(n))return o;
+  if(isLeaf(n.a)&&isLeaf(n.b))o.push(n); internalsBothLeaf(n.a,o); internalsBothLeaf(n.b,o); return o; }
+function rects(n,x,y,w,h,out){
+  if(isLeaf(n)){ out[n.id]={x,y,w,h}; return; }
+  const t=n.tCur;
+  if(n.axis==='v'){ rects(n.a,x,y,w*t,h,out); rects(n.b,x+w*t,y,w*(1-t),h,out); }
+  else{ rects(n.a,x,y,w,h*t,out); rects(n.b,x,y+h*t,w,h*(1-t),out); }
+}
+const compute=()=>{ const R={}; rects(root,0,0,100,100,R); return R; };
+
+// ---- operations ------------------------------------------------------------
+function oscParams(base){ return {base, amp:0.07+Math.random()*0.10,
+  freq:0.0004+Math.random()*0.0007, phase:Math.random()*6.283, k:0.05+Math.random()*0.03}; }
+
+function splitLeaf(target, instant, curRects){
+  const r=curRects[target.id];
+  const axis=(r.w>=r.h*1.05)?'v':(r.h>=r.w*1.05?'h':(Math.random()<0.5?'v':'h'));
+  const grown=leaf();
+  const base=0.38+Math.random()*0.24;
+  const node={axis, a:target, b:grown, ...oscParams(base)};
+  node.tTgt=base; node.tCur=instant?base:0.997;     // new child b grows from the edge
+  const f=findParent(root,target);
+  if(f.parent===null) root=node; else f.parent[f.side]=node;
+}
+function mergeNode(node){
+  if(node.merge) return;
+  node.merge = Math.random()<0.5?'a':'b';           // surviving child
+  node.tTgt  = node.merge==='a'?1:0;
+}
+
+// ---- animate / render ------------------------------------------------------
+const framesEl=document.getElementById('frames');
+const divs={};
+function update(n,now){
+  if(isLeaf(n)) return;
+  if(!n.merge) n.tTgt = clamp(n.base + n.amp*Math.sin(now*n.freq+n.phase), 0.14, 0.86);
+  n.tCur += (n.tTgt-n.tCur)*n.k;
+  update(n.a,now); update(n.b,now);
+}
+function loop(){
+  const now=performance.now();
+  update(root,now);
+  // finish collapsed merges
+  internalsBothLeaf(root).forEach(n=>{
+    if(!n.merge) return;
+    const done=(n.merge==='a'&&n.tCur>0.985)||(n.merge==='b'&&n.tCur<0.015);
+    if(done){
+      const survivor=n[n.merge], gone=n.merge==='a'?n.b:n.a;
+      const f=findParent(root,n);
+      if(f.parent===null) root=survivor; else f.parent[f.side]=survivor;
+      if(divs[gone.id]){ divs[gone.id].remove(); delete divs[gone.id]; }
+    }
+  });
+  const R=compute();
+  if(!(accentId in R)){ const ids=Object.keys(R); accentId=+ids[(Math.random()*ids.length)|0]; }
+  for(const id in R){
+    let d=divs[id];
+    if(!d){ d=document.createElement('div'); d.className='frame';
+      framesEl.appendChild(d); divs[id]=d; requestAnimationFrame(()=>d.style.opacity='1'); }
+    const r=R[id];
+    d.style.left=r.x+'%'; d.style.top=r.y+'%'; d.style.width=r.w+'%'; d.style.height=r.h+'%';
+    d.classList.toggle('accent', +id===accentId);
+  }
+  for(const id in divs){ if(!(id in R)){ divs[id].remove(); delete divs[id]; } }
+  requestAnimationFrame(loop);
+}
+
+// seed
+for(let i=0;i<6;i++){ const ls=leavesOf(root); splitLeaf(ls[(Math.random()*ls.length)|0], true, compute()); }
+accentId = leavesOf(root)[2].id;
+loop();
+
+// ---- scheduler -------------------------------------------------------------
+function step(){
+  const ls=leavesOf(root), R=compute();
+  const doSplit = ls.length<=6 ? true : ls.length>=11 ? false : Math.random()<0.5;
+  if(doSplit){
+    const elig=ls.filter(l=>{const r=R[l.id]; return r.w>16||r.h>14;});
+    if(elig.length) splitLeaf(elig[(Math.random()*elig.length)|0], false, R);
+  } else {
+    const cands=internalsBothLeaf(root).filter(n=>!n.merge);
+    if(cands.length) mergeNode(cands[(Math.random()*cands.length)|0]);
+  }
+}
+let auto=setInterval(step, 2600);
+addEventListener('click',()=>{ step(); clearInterval(auto); auto=setInterval(step,2600); });
+</script>
+</body>
+</html>

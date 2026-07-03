@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>programmatic grid — v0.3 (re-composing)</title>
+<style>
+  :root{ --bg:#0e0e0d; --ink:#f4f1ea; --soft:#7d7a72; }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{background:var(--bg);color:var(--ink);
+       font-family:"Helvetica Neue",Arial,sans-serif;overflow:hidden}
+  #stage{position:fixed;inset:3.2vmin}
+  #frames{position:absolute;inset:0}
+  /* geometry is set every frame by the rAF loop (exact tiling, no overlap ever);
+     only opacity uses a CSS transition, for grow-in / collapse-out */
+  .frame{position:absolute;border:1px solid rgba(255,255,255,.10);overflow:hidden;
+    opacity:0;transition:opacity 700ms ease}
+  .frame::after{content:"";position:absolute;inset:0;
+    background:radial-gradient(120% 120% at 30% 25%,rgba(255,255,255,.05),transparent 60%)}
+  .hud{position:fixed;left:3.4vmin;bottom:3.0vmin;font-size:11px;letter-spacing:.06em;
+    color:var(--soft);text-transform:lowercase;user-select:none}
+  .hud b{color:var(--ink);font-weight:500}
+</style>
+</head>
+<body>
+  <div id="stage"><div id="frames"></div></div>
+  <div class="hud"><b>programmatic grid · v0.3</b> &nbsp; the grid re-composes — cells split &amp; merge,
+    always a perfect tiling &nbsp;·&nbsp; click = force a change</div>
+
+<script>
+/* ---- BSP tree: a perfect guillotine tiling for ANY split ratios -----------
+   internal node = {axis:'v'|'h', tCur, tTgt, k, a, b, [merge:'a'|'b']}
+   leaf          = {id}
+   A leaf's rect is derived by recursively subdividing the root rect by each
+   node's current ratio. Overlap is therefore impossible by construction.    */
+
+let nextId=0;
+const leaf = () => ({id: nextId++});
+const isLeaf = n => n.id!==undefined;
+
+const PAL=['#1b1b19','#232320','#2c2b27','#1f211f','#262320','#33312b','#3a352d'];
+const ACCENT='#c2502f';
+const color={};                         // id -> stable color
+const colorFor = id => color[id] || (color[id] = (id%6===2)?ACCENT:PAL[id%PAL.length]);
+
+let root = leaf();
+
+// ---- tree helpers ----------------------------------------------------------
+function findParent(node, target, side){
+  if(node===target) return {parent:null, side:null};
+  if(isLeaf(node)) return null;
+  if(node.a===target) return {parent:node, side:'a'};
+  if(node.b===target) return {parent:node, side:'b'};
+  return findParent(node.a,target) || findParent(node.b,target);
+}
+function leavesOf(node, out=[]){ if(isLeaf(node)) out.push(node);
+  else { leavesOf(node.a,out); leavesOf(node.b,out);} return out; }
+function internalsBothLeaf(node, out=[]){
+  if(isLeaf(node)) return out;
+  if(isLeaf(node.a)&&isLeaf(node.b)) out.push(node);
+  internalsBothLeaf(node.a,out); internalsBothLeaf(node.b,out); return out;
+}
+
+// rects, computed fresh each frame -> id -> {x,y,w,h} in %
+function rects(node, x,y,w,h, out){
+  if(isLeaf(node)){ out[node.id]={x,y,w,h}; return; }
+  const t=node.tCur;
+  if(node.axis==='v'){ rects(node.a,x,y,w*t,h,out); rects(node.b,x+w*t,y,w*(1-t),h,out); }
+  else{ rects(node.a,x,y,w,h*t,out); rects(node.b,x,y+h*t,w,h*(1-t),out); }
+}
+
+// ---- operations ------------------------------------------------------------
+const SPEED=()=>0.045+Math.random()*0.04;
+
+function splitLeaf(target, instant, curRects){
+  const r = curRects[target.id];
+  const axis = (r.w >= r.h*1.05) ? 'v' : (r.h >= r.w*1.05 ? 'h' : (Math.random()<0.5?'v':'h'));
+  const grown = leaf();                       // the NEW cell, grows from an edge
+  const node = {axis, k:SPEED(), a:target, b:grown};
+  // start so the new child has ~zero size, then ease to a real ratio
+  node.tTgt = 0.36 + Math.random()*0.28;      // t = fraction to child a (the old leaf)
+  node.tCur = instant ? node.tTgt : 0.999;    // b (new) starts at 0 width/height
+  // splice into tree
+  const f = findParent(root, target);
+  if(f.parent===null) root=node; else f.parent[f.side]=node;
+}
+
+function mergeNode(node){                      // collapse one child into the other
+  if(node.merge) return;
+  node.merge = Math.random()<0.5 ? 'a' : 'b';  // which child SURVIVES
+  node.tTgt  = (node.merge==='a') ? 1 : 0;     // push the other to zero
+}
+
+// ---- render / animate ------------------------------------------------------
+const framesEl=document.getElementById('frames');
+const divs={};                                 // id -> element
+function loop(){
+  // ease ratios; finish any completed merges
+  (function ease(n){
+    if(isLeaf(n)) return;
+    n.tCur += (n.tTgt - n.tCur) * n.k;
+    ease(n.a); ease(n.b);
+  })(root);
+  // resolve merges that have collapsed
+  internalsBothLeaf(root).forEach(n=>{
+    if(!n.merge) return;
+    const done = (n.merge==='a' && n.tCur>0.985) || (n.merge==='b' && n.tCur<0.015);
+    if(done){
+      const survivor = n[n.merge];
+      const gone = (n.merge==='a') ? n.b : n.a;
+      const f = findParent(root, n);
+      if(f.parent===null) root=survivor; else f.parent[f.side]=survivor;
+      if(divs[gone.id]){ divs[gone.id].remove(); delete divs[gone.id]; }
+    }
+  });
+  // compute current rects and reconcile DOM
+  const R={}; rects(root,0,0,100,100,R);
+  for(const id in R){
+    let d=divs[id];
+    if(!d){ d=document.createElement('div'); d.className='frame';
+      d.style.background=colorFor(id); framesEl.appendChild(d); divs[id]=d;
+      requestAnimationFrame(()=>{ d.style.opacity='1'; }); }
+    const r=R[id];
+    d.style.left=r.x+'%'; d.style.top=r.y+'%'; d.style.width=r.w+'%'; d.style.height=r.h+'%';
+  }
+  for(const id in divs){ if(!(id in R)){ divs[id].remove(); delete divs[id]; } }
+  requestAnimationFrame(loop);
+}
+
+// seed an initial composition instantly
+function compute(){ const R={}; rects(root,0,0,100,100,R); return R; }
+for(let i=0;i<6;i++){ const ls=leavesOf(root); splitLeaf(ls[(Math.random()*ls.length)|0], true, compute()); }
+loop();
+
+// ---- scheduler: keep leaf count in a band, mix split & merge ---------------
+function step(){
+  const ls=leavesOf(root);
+  const curR=compute();
+  let doSplit = ls.length<=6 ? true : ls.length>=12 ? false : Math.random()<0.5;
+  if(doSplit){
+    const eligible=ls.filter(l=>{const r=curR[l.id]; return r.w>15||r.h>13;});
+    if(eligible.length) splitLeaf(eligible[(Math.random()*eligible.length)|0], false, curR);
+  } else {
+    const cands=internalsBothLeaf(root).filter(n=>!n.merge);
+    if(cands.length) mergeNode(cands[(Math.random()*cands.length)|0]);
+  }
+  // gentle breathing on a couple of stable nodes
+  internalsBothLeaf(root).forEach(n=>{ if(!n.merge && Math.random()<0.5)
+    n.tTgt=Math.min(0.8,Math.max(0.2, n.tTgt + (Math.random()-0.5)*0.25)); });
+}
+let auto=setInterval(step, 1700);
+addEventListener('click',()=>{ step(); clearInterval(auto); auto=setInterval(step,1700); });
+</script>
+</body>
+</html>

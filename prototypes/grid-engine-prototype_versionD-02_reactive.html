@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>programmatic grid — version D-02</title>
+<style>
+  :root{ --bg:#e7e1d4; --cell:#bdb6a6; --edge:#111110; --accent:#c2502f; }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{background:var(--bg);color:#5b574d;
+       font-family:"Helvetica Neue",Arial,sans-serif;overflow:hidden}
+  #stage{position:fixed;inset:3.2vmin}
+  #frames{position:absolute;inset:0}
+  .frame{position:absolute;background:var(--cell);border:0.5px solid var(--edge);
+    opacity:0;transition:opacity 800ms ease, background 450ms ease;pointer-events:none}
+  .frame.accent{background:var(--accent)}
+  .hud{position:fixed;left:3.4vmin;bottom:3.0vmin;font-size:11px;letter-spacing:.06em;
+    color:#8a857a;text-transform:lowercase;user-select:none;pointer-events:none}
+  .hud b{color:#5b574d;font-weight:500}
+</style>
+</head>
+<body>
+  <div id="stage"><div id="frames"></div></div>
+  <div class="hud"><b>programmatic grid · version D-02</b> &nbsp; hover a field's inner zone → square at cursor ·
+    board subdivides everywhere on its own · min cell size enforced &nbsp;·&nbsp; click = reseed</div>
+
+<script>
+/* D + three fixes:
+   1) activation by coordinate hit-test (robust to reflowing divs)
+   2) MIN_PX minimum cell size — thin cells merge away, splits never go sub-min
+   3) autonomous board-wide subdivision (timer), not tied to the active square            */
+
+const SQ_FRAC=0.30, HOTZONE=0.72, EASE=0.10, MAXCELLS=16, MIN_PX=46;
+
+let nextId=0;
+const leaf = () => ({id: nextId++});
+const isLeaf = n => n.id!==undefined;
+const clamp=(v,a,b)=>v<a?a:v>b?b:v;
+
+let root = leaf();
+let hoveredId = null;
+let sqCx = 50, sqCy = 50;
+
+const findParent=(node,target)=>{
+  if(node===target) return {parent:null,side:null};
+  if(isLeaf(node)) return null;
+  if(node.a===target) return {parent:node,side:'a'};
+  if(node.b===target) return {parent:node,side:'b'};
+  return findParent(node.a,target)||findParent(node.b,target);
+};
+const leavesOf=(n,o=[])=>{ isLeaf(n)?o.push(n):(leavesOf(n.a,o),leavesOf(n.b,o)); return o; };
+const internals=(n,o=[])=>{ if(!isLeaf(n)){ o.push(n); internals(n.a,o); internals(n.b,o);} return o; };
+const bothLeaf=(n,o=[])=>{ if(isLeaf(n))return o; if(isLeaf(n.a)&&isLeaf(n.b))o.push(n);
+  bothLeaf(n.a,o); bothLeaf(n.b,o); return o; };
+const countLeaves=n=>leavesOf(n).length;
+function rects(n,x,y,w,h,out){
+  if(isLeaf(n)){ out[n.id]={x,y,w,h}; return; }
+  const t=n.tCur;
+  if(n.axis==='v'){ rects(n.a,x,y,w*t,h,out); rects(n.b,x+w*t,y,w*(1-t),h,out); }
+  else{ rects(n.a,x,y,w,h*t,out); rects(n.b,x,y+h*t,w,h*(1-t),out); }
+}
+function regions(n,x,y,w,h,out){
+  if(isLeaf(n)) return; out.set(n,{x,y,w,h}); const t=n.tCur;
+  if(n.axis==='v'){ regions(n.a,x,y,w*t,h,out); regions(n.b,x+w*t,y,w*(1-t),h,out); }
+  else{ regions(n.a,x,y,w,h*t,out); regions(n.b,x,y+h*t,w,h*(1-t),out); }
+}
+const compute=()=>{ const R={}; rects(root,0,0,100,100,R); return R; };
+const kv=()=>EASE+Math.random()*0.01;
+function pathTo(node,target,acc=[]){
+  if(node===target) return acc;
+  if(isLeaf(node)) return null;
+  return pathTo(node.a,target,[...acc,{node,side:'a'}])
+      || pathTo(node.b,target,[...acc,{node,side:'b'}]);
+}
+const edgeSplit=(path,axis,side)=>{ for(let i=path.length-1;i>=0;i--){
+  const p=path[i]; if(p.node.axis===axis && p.side===side) return p; } return null; };
+
+function splitLeaf(target, axis){
+  const R=compute(), r=R[target.id];
+  const ax = axis || ((r.w>=r.h*1.05)?'v':(r.h>=r.w*1.05?'h':(Math.random()<0.5?'v':'h')));
+  const base=0.42+Math.random()*0.16;                  // stays near centre -> both halves sizeable
+  const node={axis:ax, a:target, b:leaf(), base, tTgt:base, tCur:0.985, k:kv()};
+  const f=findParent(root,target); if(f.parent===null) root=node; else f.parent[f.side]=node;
+  return node.b;
+}
+function seed(){
+  root=leaf();
+  for(let i=0;i<14;i++){
+    const R=compute(), ls=leavesOf(root).sort((a,b)=>(R[b.id].w*R[b.id].h)-(R[a.id].w*R[a.id].h));
+    const t=ls[0], r=R[t.id], ax=r.w>=r.h?'v':'h';
+    if((ax==='v'?r.w:r.h)<16) break;                   // no <~8% halves at seed
+    const base=0.42+Math.random()*0.16;
+    const node={axis:ax,a:t,b:leaf(),base,tTgt:base,tCur:base,k:kv()};
+    const f=findParent(root,t); if(f.parent===null) root=node; else f.parent[f.side]=node;
+  }
+}
+seed();
+
+// ---- bound active cell, square it, clean up (unchanged from D) --------------
+let injected=[], injectedFillers=new Set();
+function ensureBounds(leafNode){
+  [{axis:'v',side:'b'},{axis:'v',side:'a'},{axis:'h',side:'b'},{axis:'h',side:'a'}].forEach(req=>{
+    let path=pathTo(root,leafNode)||[];
+    if(edgeSplit(path,req.axis,req.side)) return;
+    const fillerSide=req.side==='a'?'b':'a', filler=leaf();
+    const node={axis:req.axis, base:0.5, k:kv(), filler:true, fillerSide};
+    node[req.side]=leafNode; node[fillerSide]=filler;
+    node.tCur=node.tTgt=(fillerSide==='a')?0.002:0.998;
+    const f=findParent(root,leafNode);
+    if(f.parent===null) root=node; else f.parent[f.side]=node;
+    injected.push(node); injectedFillers.add(filler.id);
+  });
+}
+function clearInjected(){
+  injected.forEach(n=>{ const keep=n.fillerSide==='a'?'b':'a', survivor=n[keep], f=findParent(root,n);
+    if(f){ if(f.parent===null) root=survivor; else f.parent[f.side]=survivor; } });
+  injected=[]; injectedFillers.clear();
+}
+function activate(id, px, py){
+  clearInjected();
+  const hov=leavesOf(root).find(l=>l.id===id); if(!hov){ hoveredId=null; return; }
+  hoveredId=id; sqCx=px; sqCy=py;
+  ensureBounds(hov);
+}
+
+// ---- autonomous, board-wide subdivision (timer) ----------------------------
+const stageEl=document.getElementById('stage');
+function excludedIds(){ const s=new Set(injectedFillers); if(hoveredId!=null) s.add(hoveredId); return s; }
+function excludedNodes(){ if(hoveredId==null) return [];
+  const h=leavesOf(root).find(l=>l.id===hoveredId); return h?(pathTo(root,h)||[]).map(p=>p.node):[]; }
+function boardChurn(){
+  const sr=stageEl.getBoundingClientRect(), SW=sr.width, SH=sr.height, R=compute();
+  const exIds=excludedIds(), exNodes=excludedNodes();
+  // 1) merge away any too-thin cell
+  const thin=leavesOf(root).find(l=>!exIds.has(l.id) &&
+    (R[l.id].w/100*SW<MIN_PX || R[l.id].h/100*SH<MIN_PX));
+  if(thin){ const f=findParent(root,thin);
+    if(f.parent && !f.parent.merge && !f.parent.filler && !exNodes.includes(f.parent)){
+      const keep=f.side==='a'?'b':'a'; f.parent.merge=keep; f.parent.tTgt=keep==='a'?1:0; return; } }
+  // 2) at cap -> merge a random pair
+  if(countLeaves(root)>MAXCELLS){
+    const c=bothLeaf(root).filter(n=>!n.merge&&!n.filler&&!exNodes.includes(n)
+      && !exIds.has(n.a.id)&&!exIds.has(n.b.id));
+    if(c.length){const n=c[(Math.random()*c.length)|0];n.merge=Math.random()<0.5?'a':'b';n.tTgt=n.merge==='a'?1:0;}
+    return;
+  }
+  // 3) split a random eligible cell ANYWHERE (only if both halves stay >= MIN)
+  const elig=leavesOf(root).filter(l=>{ if(exIds.has(l.id))return false;
+    const r=R[l.id], wpx=r.w/100*SW, hpx=r.h/100*SH; return wpx>=2.5*MIN_PX || hpx>=2.5*MIN_PX; });
+  if(!elig.length) return;
+  const t=elig[(Math.random()*elig.length)|0], r=R[t.id], wpx=r.w/100*SW, hpx=r.h/100*SH;
+  const ax=(wpx>=2.5*MIN_PX && hpx>=2.5*MIN_PX)?(Math.random()<0.5?'v':'h'):(wpx>=2.5*MIN_PX?'v':'h');
+  splitLeaf(t,ax);
+}
+setInterval(boardChurn, 2100);
+
+// ---- animate / render ------------------------------------------------------
+const framesEl=document.getElementById('frames');
+const divs={};
+function ease(n){ if(isLeaf(n))return; n.tCur+=(n.tTgt-n.tCur)*n.k; ease(n.a); ease(n.b); }
+function squareAxis(path,isV,centre,size,lo,hi,regs,SW,SH){
+  const axis=isV?'v':'h';
+  const loSplit=edgeSplit(path,axis,'b'), hiSplit=edgeSplit(path,axis,'a');
+  let tLo,tHi;
+  if(loSplit&&hiSplit){ tLo=centre-size/2; tHi=centre+size/2; }
+  else if(hiSplit){ tLo=lo; tHi=lo+size; }
+  else if(loSplit){ tHi=hi; tLo=hi-size; }
+  const setT=(split,target)=>{ if(!split)return;
+    const rg=regs.get(split.node), o=isV?rg.x:rg.y, sp=isV?rg.w:rg.h;
+    const spanPx=sp/100*(isV?SW:SH), mf=clamp(MIN_PX/Math.max(spanPx,1),0.02,0.45);
+    split.node.tTgt=clamp((target-o)/sp, mf, 1-mf); };       // min clamp -> no sliver neighbours
+  setT(loSplit,tLo); setT(hiSplit,tHi);
+}
+function loop(){
+  const sr=stageEl.getBoundingClientRect(), SW=sr.width, SH=sr.height;
+  const SQx=Math.min(SW,SH)*SQ_FRAC/SW*100, SQy=Math.min(SW,SH)*SQ_FRAC/SH*100;
+  internals(root).forEach(n=>{ if(!n.merge && !n.filler) n.tTgt=n.base; });
+
+  const hov=(hoveredId!=null)?leavesOf(root).find(l=>l.id===hoveredId):null;
+  if(hov){
+    const R0=compute(), regs=new Map(); regions(root,0,0,100,100,regs);
+    const r=R0[hov.id], path=pathTo(root,hov)||[];
+    path.forEach(p=>{ if(!p.node.merge) p.node.tTgt=p.node.tCur; });
+    const ccx=clamp(sqCx,SQx/2,100-SQx/2), ccy=clamp(sqCy,SQy/2,100-SQy/2);
+    squareAxis(path,true, ccx,SQx,r.x,r.x+r.w,regs,SW,SH);
+    squareAxis(path,false,ccy,SQy,r.y,r.y+r.h,regs,SW,SH);
+  }
+  ease(root);
+  internals(root).filter(n=>n.merge&&((n.merge==='a'&&n.tCur>0.985)||(n.merge==='b'&&n.tCur<0.015)))
+    .forEach(n=>{ const s=n[n.merge], f=findParent(root,n);
+      if(f.parent===null) root=s; else f.parent[f.side]=s; });
+
+  const R=compute();
+  for(const id in R){
+    let d=divs[id];
+    if(!d){ d=document.createElement('div'); d.className='frame'; d.dataset.id=id;
+      framesEl.appendChild(d); divs[id]=d; requestAnimationFrame(()=>d.style.opacity='1'); }
+    const r=R[id];
+    d.style.left=r.x+'%'; d.style.top=r.y+'%'; d.style.width=r.w+'%'; d.style.height=r.h+'%';
+    d.classList.toggle('accent', hov && +id===hov.id);
+  }
+  for(const id in divs){ if(!(id in R)){ divs[id].remove(); delete divs[id]; } }
+  requestAnimationFrame(loop);
+}
+loop();
+
+// ---- activation by coordinate hit-test (robust) ----------------------------
+stageEl.addEventListener('pointermove', e=>{
+  const sr=stageEl.getBoundingClientRect();
+  const px=(e.clientX-sr.left)/sr.width*100, py=(e.clientY-sr.top)/sr.height*100;
+  if(px<0||px>100||py<0||py>100) return;
+  const R=compute(); let id=null, hr=null;
+  for(const k in R){ const r=R[k]; if(px>=r.x&&px<r.x+r.w&&py>=r.y&&py<r.y+r.h){ id=+k; hr=r; break; } }
+  if(id==null || injectedFillers.has(id)) return;
+  const mx=(1-HOTZONE)/2*hr.w, my=(1-HOTZONE)/2*hr.h;
+  if(px>hr.x+mx && px<hr.x+hr.w-mx && py>hr.y+my && py<hr.y+hr.h-my){
+    if(id!==hoveredId) activate(id, px, py);
+  }
+});
+stageEl.addEventListener('pointerleave', ()=>{ clearInjected(); hoveredId=null; });
+stageEl.addEventListener('click', ()=>{ clearInjected(); hoveredId=null; seed(); });
+</script>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>grid — E-01 · doors (stable nav)</title>
+<style>
+  :root{ --bg:#e7e1d4; --edge:rgba(20,20,18,.5); --ink:#16140f; }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{background:var(--bg);font-family:"Helvetica Neue",Arial,sans-serif;overflow:hidden;
+       -webkit-user-select:none;user-select:none;touch-action:none}
+  #stage{position:fixed;inset:3.2vmin;overflow:hidden}
+  #bg{position:absolute;inset:0;width:100%;height:100%}
+  #frames{position:absolute;inset:0}
+  .frame{position:absolute;border:0.5px solid var(--edge);transition:border-color .2s, box-shadow .2s;
+    pointer-events:none;overflow:hidden}
+  .frame .lab{position:absolute;left:9px;bottom:7px;right:9px;font-size:11px;letter-spacing:.08em;
+    text-transform:uppercase;color:var(--ink);opacity:.62;transition:opacity .2s, transform .2s;
+    transform:translateY(0)}
+  .frame .idx{position:absolute;left:9px;top:7px;font:10px ui-monospace,monospace;color:var(--ink);opacity:.4}
+  .frame.door{cursor:pointer}
+  .frame.placeholder{border-color:rgba(20,20,18,.28)}
+  .frame.hot{border:1px solid rgba(255,255,255,.95);box-shadow:0 0 0 1px rgba(255,255,255,.3) inset,0 0 26px rgba(255,255,255,.2)}
+  .frame.hot .lab{opacity:1;transform:translateY(-1px);font-weight:600}
+  .hud{position:fixed;left:3.4vmin;bottom:3.0vmin;font-size:11px;letter-spacing:.06em;
+    color:#6f6a5f;text-transform:lowercase;pointer-events:none;mix-blend-mode:difference}
+  .hud b{font-weight:600}
+</style>
+</head>
+<body>
+  <div id="stage"><canvas id="bg"></canvas><div id="frames"></div></div>
+  <div class="hud"><b>E-01 · doors</b> &nbsp; slide / hover to highlight · click or tap a door to enter (expand next) ·
+    <span id="status"></span></div>
+
+<script>
+/* Stable nav grid. A golden composition of cells; ~6 are DOORS (title + teaser), the rest are
+   inert placeholders. Breathes (gentle proportion drift) when idle, CALMS when engaged so a
+   target never moves under your cursor. Hover/slide highlights; click/tap enters (phase 2 = expand). */
+
+const DOOR_TITLES=['film','installation','echolot','writing','honda — the seam','ai film','about','bmw iaa'];
+const NDOORS=6, DRIFT=0.06;
+
+let nextId=0;
+const leaf = () => ({id: nextId++});
+const isLeaf = n => n.id!==undefined;
+const clamp=(v,a,b)=>v<a?a:v>b?b:v;
+const kmul=()=>0.85+Math.random()*0.3;
+let root=leaf(), engaged=false, hotId=null, idleTimer=null;
+const meta={};   // id -> {door:bool, title, placeholder:bool}
+
+const findParent=(node,target)=>{ if(node===target)return{parent:null,side:null}; if(isLeaf(node))return null;
+  if(node.a===target)return{parent:node,side:'a'}; if(node.b===target)return{parent:node,side:'b'};
+  return findParent(node.a,target)||findParent(node.b,target); };
+const leavesOf=(n,o=[])=>{ isLeaf(n)?o.push(n):(leavesOf(n.a,o),leavesOf(n.b,o)); return o; };
+const internals=(n,o=[])=>{ if(!isLeaf(n)){o.push(n);internals(n.a,o);internals(n.b,o);} return o; };
+function rects(n,x,y,w,h,out){ if(isLeaf(n)){out[n.id]={x,y,w,h};return;} const t=n.tCur;
+  if(n.axis==='v'){rects(n.a,x,y,w*t,h,out);rects(n.b,x+w*t,y,w*(1-t),h,out);}
+  else{rects(n.a,x,y,w,h*t,out);rects(n.b,x,y+h*t,w,h*(1-t),out);} }
+const compute=()=>{const R={};rects(root,0,0,100,100,R);return R;};
+
+const RATIOS=[0.382,0.618,0.5,0.382,0.618];
+function build(x,y,w,h,d){ const area=w*h;
+  if(area<150) return leaf();
+  const stop = d<=1?0.04 : d===2?0.42 : 0.7;
+  if(Math.random()<stop) return leaf();
+  const v=(w>=h)?Math.random()<0.8:Math.random()<0.2, t=RATIOS[(Math.random()*RATIOS.length)|0];
+  const n={axis:v?'v':'h',base:t,tTgt:t,tCur:t,kmul:kmul()};
+  if(v){n.a=build(x,y,w*t,h,d+1);n.b=build(x+w*t,y,w*(1-t),h,d+1);}
+  else {n.a=build(x,y,w,h*t,d+1);n.b=build(x,y+h*t,w,h*(1-t),d+1);}
+  return n; }
+function seed(){
+  let tries=0; do{ nextId=0; root=build(0,0,100,100,0); tries++; } while(leavesOf(root).length<9 && tries<30);
+  // assign doors to the larger cells, rest placeholders
+  const R=compute(), ls=leavesOf(root).sort((a,b)=>(R[b.id].w*R[b.id].h)-(R[a.id].w*R[a.id].h));
+  ls.forEach((l,i)=>{ meta[l.id] = (i<NDOORS)
+    ? {door:true, title:DOOR_TITLES[i%DOOR_TITLES.length]}
+    : {placeholder:true}; });
+}
+seed();
+
+// ---- swarm background ------------------------------------------------------
+const bgC=document.getElementById('bg'), bx=bgC.getContext('2d'); let BW=2,BH=2;
+function sizeBg(){const r=stageEl.getBoundingClientRect();BW=bgC.width=Math.max(2,r.width|0);BH=bgC.height=Math.max(2,r.height|0);
+  bgC.style.filter=`blur(${Math.round(Math.min(BW,BH)*0.075)}px) saturate(1.5) contrast(1.06)`;}
+const hexA=(h,a)=>{const n=parseInt(h.slice(1),16);return`rgba(${n>>16&255},${n>>8&255},${n&255},${a})`;};
+const PAL=['#ff2f1d','#ff6a12','#f01486','#3531ad','#1597b6','#7b2fd6','#201634'];
+const ATTR=[0,1,2,3].map(()=>({fx:9e-5+Math.random()*9e-5,ax:.16+Math.random()*.16,px:Math.random()*6.28,
+  fy:9e-5+Math.random()*9e-5,ay:.16+Math.random()*.16,py:Math.random()*6.28,x:.5,y:.5}));
+const SW=Array.from({length:44},(_,i)=>({x:Math.random(),y:Math.random(),vx:0,vy:0,col:PAL[i%PAL.length],ai:i%ATTR.length,r:.22+Math.random()*.26}));
+function bgLoop(t){ bx.fillStyle='#e4ddcb';bx.fillRect(0,0,BW,BH);
+  ATTR.forEach(a=>{a.x=.5+Math.sin(t*a.fx+a.px)*a.ax;a.y=.5+Math.cos(t*a.fy+a.py)*a.ay;});
+  const m=Math.min(BW,BH);
+  SW.forEach(p=>{const a=ATTR[p.ai];p.vx+=(a.x-p.x)*.0011+(Math.random()-.5)*.0013;p.vy+=(a.y-p.y)*.0011+(Math.random()-.5)*.0013;
+    p.vx*=.9;p.vy*=.9;p.x+=p.vx*.5;p.y+=p.vy*.5;
+    if(p.x<0){p.x=0;p.vx*=-.5}if(p.x>1){p.x=1;p.vx*=-.5}if(p.y<0){p.y=0;p.vy*=-.5}if(p.y>1){p.y=1;p.vy*=-.5}
+    const cx=p.x*BW,cy=p.y*BH,r=p.r*m,g=bx.createRadialGradient(cx,cy,0,cx,cy,r);
+    g.addColorStop(0,hexA(p.col,.62));g.addColorStop(.55,hexA(p.col,.28));g.addColorStop(1,hexA(p.col,0));
+    bx.fillStyle=g;bx.beginPath();bx.arc(cx,cy,r,0,6.2832);bx.fill();});
+  requestAnimationFrame(bgLoop);}
+const stageEl=document.getElementById('stage'); sizeBg(); addEventListener('resize',sizeBg); requestAnimationFrame(bgLoop);
+
+// ---- gentle idle drift (calms when engaged) --------------------------------
+setInterval(()=>{ if(engaged) return;
+  internals(root).forEach(n=>{ if(Math.random()<0.25) n.base=clamp(n.base+(Math.random()-0.5)*DRIFT,0.26,0.74); });
+}, 1500);
+
+// ---- render ----------------------------------------------------------------
+const framesEl=document.getElementById('frames'); const divs={};
+function ease(n){ if(isLeaf(n))return; n.tCur+=(n.tTgt-n.tCur)*0.09*(n.kmul||1); ease(n.a); ease(n.b); }
+function loop(){
+  internals(root).forEach(n=> n.tTgt=n.base);
+  ease(root);
+  const R=compute();
+  for(const id in R){
+    let d=divs[id];
+    if(!d){ d=document.createElement('div'); d.className='frame'; d.dataset.id=id;
+      const m=meta[id]||{};
+      if(m.door){ d.classList.add('door'); d.innerHTML=`<span class="idx">${String(+id).padStart(2,'0')}</span><span class="lab">${m.title}</span>`; }
+      else { d.classList.add('placeholder'); }
+      framesEl.appendChild(d); divs[id]=d;
+    }
+    const r=R[id];
+    d.style.left=r.x+'%'; d.style.top=r.y+'%'; d.style.width=r.w+'%'; d.style.height=r.h+'%';
+    d.classList.toggle('hot', +id===hotId);
+  }
+  for(const id in divs){ if(!(id in R)){ divs[id].remove(); delete divs[id]; } }
+  requestAnimationFrame(loop);
+}
+loop();
+
+// ---- interaction (pointer = mouse + touch via Pointer Events) --------------
+const statusEl=document.getElementById('status');
+function cellAt(px,py){ const R=compute(); for(const k in R){ const r=R[k];
+  if(px>=r.x&&px<r.x+r.w&&py>=r.y&&py<r.y+r.h) return +k; } return null; }
+function setEngaged(){ engaged=true; clearTimeout(idleTimer); idleTimer=setTimeout(()=>engaged=false,1400); }
+function highlightAt(clientX,clientY){
+  const sr=stageEl.getBoundingClientRect();
+  const px=(clientX-sr.left)/sr.width*100, py=(clientY-sr.top)/sr.height*100;
+  setEngaged();
+  if(px<0||px>100||py<0||py>100){ hotId=null; statusEl.textContent=''; return; }
+  const id=cellAt(px,py);
+  const isDoor = id!=null && meta[id] && meta[id].door;
+  hotId = isDoor ? id : null;
+  statusEl.textContent = isDoor ? '→ '+meta[id].title : '';
+}
+function enter(id){ if(id==null||!meta[id]||!meta[id].door) return;
+  statusEl.textContent='entering: '+meta[id].title.toUpperCase()+'  (expand = phase 2)';
+  const d=divs[id]; if(d){ d.style.transition='box-shadow .15s'; d.classList.add('hot'); }
+}
+stageEl.addEventListener('pointermove', e=> highlightAt(e.clientX,e.clientY));
+stageEl.addEventListener('pointerleave', ()=>{ hotId=null; statusEl.textContent=''; });
+let downXY=null;
+stageEl.addEventListener('pointerdown', e=>{ downXY=[e.clientX,e.clientY]; highlightAt(e.clientX,e.clientY); });
+stageEl.addEventListener('pointerup', e=>{
+  if(!downXY) return; const moved=Math.hypot(e.clientX-downXY[0],e.clientY-downXY[1]);
+  highlightAt(e.clientX,e.clientY);
+  if(moved<14 && hotId!=null) enter(hotId);   // tap / click on a door
+  downXY=null;
+});
+</script>
+</body>
+</html>

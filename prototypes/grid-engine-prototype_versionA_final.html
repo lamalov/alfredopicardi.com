@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>programmatic grid — v0.7 (rows/columns migrate)</title>
+<style>
+  :root{ --bg:#e7e1d4; --cell:#bdb6a6; --edge:#111110; --accent:#c2502f; }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{background:var(--bg);color:#5b574d;
+       font-family:"Helvetica Neue",Arial,sans-serif;overflow:hidden}
+  #stage{position:fixed;inset:3.2vmin}
+  #frames{position:absolute;inset:0}
+  .frame{position:absolute;background:var(--cell);border:0.5px solid var(--edge);
+    opacity:0;transition:opacity 900ms ease, background 700ms ease}
+  .frame.accent{background:var(--accent)}
+  .hud{position:fixed;left:3.4vmin;bottom:3.0vmin;font-size:11px;letter-spacing:.06em;
+    color:#8a857a;text-transform:lowercase;user-select:none}
+  .hud b{color:#5b574d;font-weight:500}
+</style>
+</head>
+<body>
+  <div id="stage"><div id="frames"></div></div>
+  <div class="hud"><b>programmatic grid · v0.7</b> &nbsp; rows &amp; columns grow in / collapse out —
+    cells migrate · 15–20 · very soft settle &nbsp;·&nbsp; click to advance</div>
+
+<script>
+/* BSP tree. Click = one TICK. Operations:
+   • INSERT BAND — a full row or column (1–3 cells) grows from an edge and pushes the rest aside
+   • REMOVE BAND — a row/column collapses to zero and the rest expands back
+   • gentle re-proportion of every other boundary
+   Because cells are derived by subdividing the canvas, the tiling is always perfect — no overlap.
+   Global reflow from band insert/remove is what lets the orange cell travel around.            */
+
+let nextId=0;
+const leaf = () => ({id: nextId++});
+const isLeaf = n => n.id!==undefined;
+const clamp=(v,a,b)=>v<a?a:v>b?b:v;
+const EASE=0.022;
+
+let root = leaf();
+let accentId = 0;
+
+const findParent=(node,target)=>{
+  if(node===target) return {parent:null,side:null};
+  if(isLeaf(node)) return null;
+  if(node.a===target) return {parent:node,side:'a'};
+  if(node.b===target) return {parent:node,side:'b'};
+  return findParent(node.a,target)||findParent(node.b,target);
+};
+const leavesOf=(n,o=[])=>{ isLeaf(n)?o.push(n):(leavesOf(n.a,o),leavesOf(n.b,o)); return o; };
+const internals=(n,o=[])=>{ if(!isLeaf(n)){ o.push(n); internals(n.a,o); internals(n.b,o);} return o; };
+const countLeaves=n=>leavesOf(n).length;
+function rects(n,x,y,w,h,out){
+  if(isLeaf(n)){ out[n.id]={x,y,w,h}; return; }
+  const t=n.tCur;
+  if(n.axis==='v'){ rects(n.a,x,y,w*t,h,out); rects(n.b,x+w*t,y,w*(1-t),h,out); }
+  else{ rects(n.a,x,y,w,h*t,out); rects(n.b,x,y+h*t,w,h*(1-t),out); }
+}
+const compute=()=>{ const R={}; rects(root,0,0,100,100,R); return R; };
+const kv=()=>EASE+Math.random()*0.004;
+
+// ---- a band = a full row/col subdivided into 1..3 cells along the cross axis
+function makeBand(axis, k){
+  const inner = axis==='h' ? 'v' : 'h';
+  let node = leaf();
+  for(let i=1;i<k;i++){
+    const ls=leavesOf(node), tgt=ls[(Math.random()*ls.length)|0];
+    const base=0.34+Math.random()*0.32;
+    const nn={axis:inner, a:tgt, b:leaf(), base, tTgt:base, tCur:base, k:kv()};
+    if(node===tgt) node=nn; else { const f=findParent(node,tgt); f.parent[f.side]=nn; }
+  }
+  return node;
+}
+function insertBand(){
+  const axis = Math.random()<0.5 ? 'h' : 'v';
+  const k = 1 + ((Math.random()<0.45)?0:(Math.random()<0.6?1:2));   // 1..3
+  const band = makeBand(axis,k);
+  const base = 0.15+Math.random()*0.16;                            // the band's share
+  const node = {axis, k:kv()};
+  if(Math.random()<0.5){ node.a=band; node.b=root; node.tTgt=base;   node.tCur=0.004; }
+  else                 { node.a=root; node.b=band; node.tTgt=1-base; node.tCur=0.996; }
+  root = node;
+}
+// collapse any subtree to zero, keeping total >= 15
+function removeBand(){
+  const count=countLeaves(root);
+  const cands=[];
+  internals(root).forEach(n=>{ if(n.merge) return;
+    const ca=countLeaves(n.a), cb=countLeaves(n.b);
+    if(count-ca>=15) cands.push({n,keep:'b'});   // remove a
+    if(count-cb>=15) cands.push({n,keep:'a'});   // remove b
+  });
+  if(!cands.length) return false;
+  const c=cands[(Math.random()*cands.length)|0];
+  c.n.merge=c.keep; c.n.tTgt = c.keep==='a'?1:0;
+  return true;
+}
+// gentle re-proportion of every non-merging boundary
+function breathe(n){
+  if(isLeaf(n)) return;
+  if(!n.merge) n.tTgt = clamp(n.tCur + (Math.random()-0.5)*0.22, 0.18, 0.82);
+  breathe(n.a); breathe(n.b);
+}
+// occasional local split, for texture
+function localSplit(){
+  const R=compute(), ls=leavesOf(root);
+  const elig=ls.filter(l=>{const q=R[l.id]; return q.w>12||q.h>10;});
+  if(!elig.length) return;
+  const t=elig[(Math.random()*elig.length)|0], r=R[t.id];
+  const axis=(r.w>=r.h*1.05)?'v':(r.h>=r.w*1.05?'h':(Math.random()<0.5?'v':'h'));
+  const base=0.40+Math.random()*0.20;
+  const node={axis,a:t,b:leaf(),base,tTgt:base,tCur:0.996,k:kv()};
+  const f=findParent(root,t);
+  if(f.parent===null) root=node; else f.parent[f.side]=node;
+}
+
+const framesEl=document.getElementById('frames');
+const divs={};
+function ease(n){ if(isLeaf(n))return; n.tCur+=(n.tTgt-n.tCur)*n.k; ease(n.a); ease(n.b); }
+
+function loop(){
+  ease(root);
+  // complete collapses (any subtree)
+  internals(root).filter(n=>n.merge && ((n.merge==='a'&&n.tCur>0.985)||(n.merge==='b'&&n.tCur<0.015)))
+    .forEach(n=>{ const survivor=n[n.merge], f=findParent(root,n);
+      if(f.parent===null) root=survivor; else f.parent[f.side]=survivor; });
+  const R=compute();
+  if(!(accentId in R)){ const ids=Object.keys(R); accentId=+ids[(Math.random()*ids.length)|0]; }
+  for(const id in R){
+    let d=divs[id];
+    if(!d){ d=document.createElement('div'); d.className='frame';
+      framesEl.appendChild(d); divs[id]=d; requestAnimationFrame(()=>d.style.opacity='1'); }
+    const r=R[id];
+    d.style.left=r.x+'%'; d.style.top=r.y+'%'; d.style.width=r.w+'%'; d.style.height=r.h+'%';
+    d.classList.toggle('accent', +id===accentId);
+  }
+  for(const id in divs){ if(!(id in R)){ divs[id].remove(); delete divs[id]; } }
+  requestAnimationFrame(loop);
+}
+
+// seed ~16 cells at rest
+for(let i=0;i<15;i++){ const ls=leavesOf(root), t=ls[(Math.random()*ls.length)|0], R=compute(), r=R[t.id];
+  const axis=(r.w>=r.h)?'v':'h', base=0.4+Math.random()*0.2;
+  const node={axis,a:t,b:leaf(),base,tTgt:base,tCur:base,k:kv()};
+  const f=findParent(root,t); if(f.parent===null) root=node; else f.parent[f.side]=node; }
+accentId = leavesOf(root)[6].id;
+loop();
+
+// ---- tick (only on click) --------------------------------------------------
+function tick(){
+  const count=countLeaves(root), r=Math.random();
+  if(count<15) insertBand();
+  else if(count>20){ if(!removeBand()) insertBand(); }
+  else { if(r<0.45) insertBand(); else if(r<0.82){ if(!removeBand()) insertBand(); } else localSplit(); }
+  breathe(root);
+}
+addEventListener('click', tick);
+</script>
+</body>
+</html>

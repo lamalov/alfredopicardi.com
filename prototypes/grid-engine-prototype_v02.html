@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>programmatic grid — v0.2 (breathing lines)</title>
+<style>
+  :root{ --bg:#0e0e0d; --ink:#f4f1ea; --soft:#7d7a72; --line:#7a2c1c; }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{background:var(--bg);color:var(--ink);
+       font-family:"Helvetica Neue",Arial,sans-serif;overflow:hidden}
+  #stage{position:fixed;inset:3.2vmin}
+  #frames,#grid{position:absolute;inset:0}
+  #grid{pointer-events:none;opacity:0;transition:opacity 250ms}
+  #grid.on{opacity:.5}
+  .gl{position:absolute;background:var(--line)}
+  .gl.v{width:1px;top:0;bottom:0}
+  .gl.h{height:1px;left:0;right:0}
+  /* NO css transition on frames — the rAF loop drives every edge each frame,
+     so the tiling is exact and cells can never overlap mid-motion */
+  .frame{position:absolute;border:1px solid rgba(255,255,255,.10);overflow:hidden}
+  .frame::after{content:"";position:absolute;inset:0;
+    background:radial-gradient(120% 120% at 30% 25%,rgba(255,255,255,.05),transparent 60%)}
+  .hud{position:fixed;left:3.4vmin;bottom:3.0vmin;font-size:11px;letter-spacing:.06em;
+    color:var(--soft);text-transform:lowercase;user-select:none}
+  .hud b{color:var(--ink);font-weight:500}
+</style>
+</head>
+<body>
+  <div id="stage"><div id="grid"></div><div id="frames"></div></div>
+  <div class="hud"><b>programmatic grid · v0.2</b> &nbsp; click / tap = new proportions &nbsp;·&nbsp;
+    <b>g</b> = lines &nbsp;·&nbsp; cells only resize — shared edges, never intersect</div>
+
+<script>
+const NC=7, NR=8;                 // fixed topology: 7 columns, 8 rows of tracks
+const MIN=0.5;                    // a track never collapses below this
+// current + target track weights (the lines breathe between these)
+const colCur=[], colTgt=[], rowCur=[], rowTgt=[], colK=[], rowK=[];
+const seed=[8,5,3,2,1,3,5];
+for(let i=0;i<NC;i++){colCur[i]=seed[i%seed.length]; colTgt[i]=colCur[i]; colK[i]=0.030+Math.random()*0.030;}
+for(let i=0;i<NR;i++){rowCur[i]=3+Math.random()*5;  rowTgt[i]=rowCur[i]; rowK[i]=0.030+Math.random()*0.030;}
+
+const lines = arr => { const s=arr.reduce((a,b)=>a+b,0); let a=0;
+  return [0,...arr.map(v=>(a+=v,a/s*100))]; };
+
+// ---- one fixed partition (cells = spans between shared lines) ---------------
+function generate(){
+  const leaves=[];
+  (function rec(c0,c1,r0,r1,d){
+    const canC=(c1-c0)>=2, canR=(r1-r0)>=2;
+    const stop=(!canC&&!canR)||d>=5||(d>=2&&Math.random()<0.32);
+    if(stop){leaves.push({c0,c1,r0,r1});return;}
+    let splitC = (canC&&canR) ? Math.random()<0.5 : canC;
+    if(splitC){const s=c0+1+((Math.random()*(c1-c0-1))|0);rec(c0,s,r0,r1,d+1);rec(s,c1,r0,r1,d+1);}
+    else{const s=r0+1+((Math.random()*(r1-r0-1))|0);rec(c0,c1,r0,s,d+1);rec(c0,c1,s,r1,d+1);}
+  })(0,NC,0,NR,0);
+  return leaves;
+}
+const PAL=['#1b1b19','#232320','#2c2b27','#1f211f','#262320','#33312b','#3a352d'];
+const ACCENT='#c2502f';
+let cells=generate();
+
+const framesEl=document.getElementById('frames'), gridEl=document.getElementById('grid');
+const divs=[];
+function build(){
+  framesEl.innerHTML='';
+  divs.length=0;
+  cells.forEach((c,i)=>{const d=document.createElement('div');d.className='frame';
+    d.style.background=(i%6===2)?ACCENT:PAL[i%PAL.length];framesEl.appendChild(d);divs.push(d);});
+}
+build();
+
+// grid overlay (rebuilt each frame positions)
+const vEls=[],hEls=[];
+for(let i=0;i<=NC;i++){const g=document.createElement('div');g.className='gl v';gridEl.appendChild(g);vEls.push(g);}
+for(let i=0;i<=NR;i++){const g=document.createElement('div');g.className='gl h';gridEl.appendChild(g);hEls.push(g);}
+
+function retarget(){
+  for(let i=0;i<NC;i++) colTgt[i]=MIN+Math.random()*8;
+  for(let i=0;i<NR;i++) rowTgt[i]=MIN+Math.random()*8;
+}
+
+function loop(){
+  // ease each track weight toward its target (per-track speed = organic, non-rigid)
+  for(let i=0;i<NC;i++) colCur[i]+=(colTgt[i]-colCur[i])*colK[i];
+  for(let i=0;i<NR;i++) rowCur[i]+=(rowTgt[i]-rowCur[i])*rowK[i];
+  const C=lines(colCur), R=lines(rowCur);
+  // every cell derives from the SAME current lines -> always a perfect tiling
+  cells.forEach((c,i)=>{const d=divs[i];
+    d.style.left=C[c.c0]+'%'; d.style.top=R[c.r0]+'%';
+    d.style.width=(C[c.c1]-C[c.c0])+'%'; d.style.height=(R[c.r1]-R[c.r0])+'%';});
+  vEls.forEach((g,i)=>g.style.left=C[i]+'%');
+  hEls.forEach((g,i)=>g.style.top=R[i]+'%');
+  requestAnimationFrame(loop);
+}
+retarget(); loop();
+
+let auto=setInterval(retarget,4200);
+addEventListener('click',()=>{retarget();clearInterval(auto);auto=setInterval(retarget,4200);});
+addEventListener('keydown',e=>{if(e.key==='g')gridEl.classList.toggle('on');});
+</script>
+</body>
+</html>
