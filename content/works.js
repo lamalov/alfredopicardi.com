@@ -30,17 +30,9 @@ const WORKS = [
     title: 'Now',
     teaser: 'What Alfredo is actually doing this month.' },
 
-  { id: 'index',
-    title: 'Index',
-    teaser: 'Everything else, listed plainly.' },
-
   { id: 'about',
     title: 'About',
     teaser: 'Who is behind this, briefly.' },
-
-  { id: 'contact',
-    title: 'Contact',
-    teaser: 'A way to reach in.' },
 
   { id: 'loop',
     title: 'Loop',
