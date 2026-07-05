@@ -39,6 +39,7 @@
   body {
     overflow-x: hidden;
     scrollbar-width: none;
+    overscroll-behavior-y: contain;
   }
   body::-webkit-scrollbar { display: none; }
   #stage {
@@ -1515,6 +1516,34 @@ window.addEventListener("pointerdown", (event) => {
   const nz = event.clientY / window.innerHeight - 0.5;
   sim.addDrop(nx * size * 0.9, nz * size * 0.65, 0.36, 0.09);
 }, { passive: true });
+
+// initial push: a few seconds after the headline types on, nudge the page to
+// the end of the first paragraph so the scroll journey announces itself
+// (and iOS-in-iframe scrolling wakes up without a pull gesture).
+if (!reducedMotion) {
+  let pushCancelled = false;
+  const cancelPush = () => { pushCancelled = true; };
+  window.addEventListener("wheel", cancelPush, { passive: true, once: true });
+  window.addEventListener("touchstart", cancelPush, { passive: true, once: true });
+  window.addEventListener("keydown", cancelPush, { once: true });
+  const PUSH_FRACTION = 0.13; // ≈ end of the first typed paragraph
+  const PUSH_DELAY = 3200;
+  const PUSH_DURATION = 2200;
+  setTimeout(() => {
+    if (pushCancelled || window.scrollY > 8) return;
+    const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const from = window.scrollY;
+    const target = max * PUSH_FRACTION;
+    const t0 = performance.now();
+    (function push(now) {
+      if (pushCancelled) return;
+      const k = Math.min(1, (now - t0) / PUSH_DURATION);
+      const e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+      window.scrollTo(0, from + (target - from) * e);
+      if (k < 1) requestAnimationFrame(push);
+    })(t0);
+  }, PUSH_DELAY);
+}
 
 updateScroll();
 render();
