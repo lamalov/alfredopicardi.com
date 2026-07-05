@@ -12,11 +12,15 @@
 //   teaser  one line, shown under the title on hover and in the opened cell
 //   embed   optional page path relative to the site root, loaded in an iframe
 //           when the cell opens (pages live in works/)
+//   depth   optional grayscale depth/density map (assets/doors/<id>-depth.png,
+//           square, white = near): hovering the door condenses this image out
+//           of the background particles, with pointer parallax
 const WORKS = [
   { id: 'echolot',
     title: 'Echolot',
     teaser: 'A text-resonance engine — words rendered as pressure waves, not lines.',
-    embed: 'works/echolot.html' },
+    embed: 'works/echolot.html',
+    depth: 'assets/doors/echolot-depth.png' },
 
   { id: 'field-notes',
     title: 'Field Notes',

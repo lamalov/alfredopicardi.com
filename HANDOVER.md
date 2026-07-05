@@ -86,13 +86,15 @@ motion. `overscroll-behavior-y: contain` guards the pull-to-refresh trap.
 
 ## Open work (in rough priority)
 
-1. **Latent-image density field — the flagship.** Swap the procedural `dens()` cloud so
-   each door cell's region samples a per-door image (luminance → density): hovering a door
-   makes *its* image condense from the noise; entering completes the "denoise". Seam is the
-   `>>> DENSITY HOOK` comment. Alfredo is preparing door thumbnails: **1440×1440 square JPG,
-   sRGB, quality ~80, <400 KB, subject centered with generous margins** (cells crop-cover at
-   arbitrary aspect ratios; images render heavily stippled, so contrast matters more than
-   detail). Suggested location: `assets/doors/<id>.jpg`, keyed by registry id.
+1. **Latent-image density field — the flagship. FIRST SLICE SHIPPED 2026-07-05:** hovering
+   Echolot condenses a portrait depth map (`assets/doors/echolot-depth.png`, registry key
+   `depth`) out of the particles, full-stage contain-fit, with pointer parallax
+   (`P.PARALLAX_PX`, pivot 0.55 in `bgLoop`; density mix + flow damping in `computeField`;
+   loader `loadDepth` cuts background below 0.42 and renormalizes). Next: per-door maps for
+   the other doors, possibly scoped to the cell region instead of full stage, and the
+   "denoise completes on enter" moment. Alfredo is preparing door thumbnails: **1440×1440
+   square JPG/PNG, sRGB, <400 KB, subject centered with generous margins**; for depth maps
+   white = near on true black. Location: `assets/doors/<id>.jpg` / `<id>-depth.png`.
 2. **Real content for the 5 placeholder doors** (field-notes, splat, now, about, loop) —
    needs Alfredo's material; About text can draw on fieldwork-front-copy.md Option A/B and
    `../website-text-handoff.md` (one level up, in CarrerAdvancement/).
